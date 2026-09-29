@@ -1,0 +1,310 @@
+/* ---------- Hero: index of open roles (inside a dark device screen) ---------- */
+.index {
+  display: grid;
+}
+
+.index li + li {
+  border-top: 1px solid var(--ds-line);
+}
+
+.index a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 60px;
+  padding: 12px 6px;
+  border-radius: var(--r-sm);
+  transition: background-color var(--d-1) var(--ease), padding var(--d-2) var(--ease);
+}
+
+.index a:hover,
+.index a:focus-visible {
+  padding-inline: 14px;
+  background: var(--ds-panel);
+}
+
+.indexNo {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--ds-accent);
+}
+
+.indexText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.indexText strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.indexText span {
+  font-size: 0.85rem;
+  color: var(--ds-muted);
+}
+
+.indexArrow {
+  flex: none;
+  color: var(--ds-muted);
+  transition: color var(--d-1) var(--ease), transform var(--d-2) var(--ease);
+}
+
+.index a:hover .indexArrow {
+  color: var(--ds-accent);
+  transform: translate(3px, -3px);
+}
+
+/* ---------- 01 / Perks: one hairline grid ---------- */
+.perks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px; /* the grid background shows through as hairlines */
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--line);
+}
+
+@media (min-width: 640px) {
+  .perks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .perks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.perk {
+  display: flex;
+  flex-direction: column;
+  min-height: 230px;
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--surface);
+  transition: background-color var(--d-2) var(--ease);
+}
+
+.perk:hover {
+  background: var(--bg);
+}
+
+.perkIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: auto;
+  border-radius: 14px;
+  background: var(--volt-soft);
+  color: var(--green-deep);
+  transition: background-color var(--d-2) var(--ease), transform var(--d-2) var(--ease);
+}
+
+.perk:hover .perkIcon {
+  background: var(--volt);
+  transform: rotate(-6deg);
+}
+
+.perk h3 {
+  margin-top: 40px;
+  font-size: clamp(1.3rem, 1.8vw, 1.5rem);
+}
+
+.perk p {
+  max-width: 34ch;
+  margin-top: 10px;
+  font-size: 0.975rem;
+  line-height: 1.6;
+}
+
+/* ---------- 02 / Openings ---------- */
+.jobs {
+  display: grid;
+  gap: 14px;
+}
+
+.job {
+  scroll-margin-top: 110px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: border-color var(--d-2) var(--ease), box-shadow var(--d-2) var(--ease);
+}
+
+.job:hover,
+.jobOpen {
+  border-color: rgba(47, 125, 20, 0.32);
+}
+
+.jobOpen {
+  box-shadow: var(--shadow-lift);
+}
+
+.jobHeading {
+  font-size: inherit;
+  letter-spacing: 0;
+  line-height: inherit;
+}
+
+.jobBtn {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "no title toggle"
+    ". meta meta";
+  align-items: center;
+  gap: 12px 18px;
+  width: 100%;
+  padding: clamp(18px, 2.4vw, 28px);
+  border-radius: var(--r-lg);
+  text-align: left;
+}
+
+@media (min-width: 1000px) {
+  .jobBtn {
+    grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1.5fr) auto;
+    grid-template-areas: "no title meta toggle";
+    gap: 20px;
+  }
+}
+
+.jobNo {
+  grid-area: no;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.jobTitle {
+  grid-area: title;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.pill svg {
+  color: var(--green);
+}
+
+.pillTeam {
+  border-color: rgba(47, 125, 20, 0.2);
+  background: var(--volt-soft);
+  color: var(--green-deep);
+}
+
+.toggle {
+  grid-area: toggle;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: background-color var(--d-1) var(--ease), border-color var(--d-1) var(--ease), transform var(--d-2) var(--ease);
+}
+
+.jobBtn:hover .toggle {
+  border-color: var(--ink);
+}
+
+.jobOpen .toggle {
+  transform: rotate(45deg);
+  border-color: var(--ink);
+  background: var(--volt);
+}
+
+/* Collapsible panel: grid-rows 0fr -> 1fr animates height without measuring */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--d-3) var(--ease), visibility 0s linear var(--d-3);
+}
+
+.jobOpen .panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows var(--d-3) var(--ease), visibility 0s;
+}
+
+.panelClip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 4px clamp(18px, 2.4vw, 28px) clamp(22px, 2.6vw, 32px);
+}
+
+@media (min-width: 1000px) {
+  .panelBody {
+    padding-left: calc(48px + 20px + clamp(18px, 2.4vw, 28px));
+    padding-right: 96px;
+  }
+}
+
+.jobText {
+  max-width: 62ch;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills li {
+  padding: 8px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--ink);
+}

@@ -1,0 +1,202 @@
+.hero {
+  padding-top: calc(var(--nav-space) + 40px);
+  padding-bottom: clamp(56px, 7vw, 104px);
+  /* .bp-grid isolates its stacking context; an opaque base keeps mix-blend-mode: multiply images (white product renders) blending in */
+  background: var(--bg);
+}
+
+/* Soft mint glow (top right) + faint blue ambient (bottom left), behind the grid's content layer */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(52% 62% at 80% 24%, rgba(124, 232, 47, 0.2), transparent 72%),
+    radial-gradient(38% 44% at 4% 72%, rgba(11, 42, 111, 0.06), transparent 70%);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 56px);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.visual {
+  position: relative;
+  width: 100%;
+  max-width: 640px; /* stacked (<1000px): a comfortable width instead of full bleed */
+  min-width: 0;
+  margin-inline: auto;
+}
+
+@media (min-width: 1000px) {
+  .withVisual .inner {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(32px, 5vw, 80px);
+  }
+
+  .visual {
+    max-width: none;
+  }
+}
+
+/* ---------- Copy ---------- */
+.hero .title {
+  max-width: 14em;
+  margin-top: 26px;
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  line-height: 1;
+}
+
+/* Side by side (>=1000px) the copy column is narrower, so the headline steps down a notch */
+@media (min-width: 1000px) {
+  .withVisual .title {
+    max-width: none;
+    font-size: clamp(3rem, 4.6vw, 4.6rem);
+  }
+}
+
+/* Lime swash draws itself in under the accent word */
+.title :global(.hl) {
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  animation: swash 900ms 520ms var(--ease) forwards;
+}
+
+.hero .text {
+  max-width: 58ch;
+  margin-top: 28px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  margin-top: 36px;
+}
+
+/* ---------- Breadcrumb ---------- */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-inline: 10px;
+  color: var(--line-2);
+}
+
+.crumbs a,
+.crumbs span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* touch target */
+}
+
+.crumbs a {
+  transition: color var(--d-1) var(--ease);
+}
+
+.crumbs a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--volt);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.crumbs span[aria-current] {
+  color: var(--ink);
+}
+
+/* ---------- Centered variant ---------- */
+.center .copy {
+  align-items: center;
+  text-align: center;
+}
+
+.center .title,
+.center .text {
+  margin-inline: auto;
+}
+
+.center .actions,
+.center .crumbs ol {
+  justify-content: center;
+}
+
+.center .visual {
+  max-width: 760px;
+}
+
+/* ---------- Entrance (pure CSS; a plain fade under prefers-reduced-motion) ---------- */
+.rise {
+  /* `backwards` (not `both`): once finished the animation must drop out, or its stacking context would break multiply-blended children */
+  animation: rise 800ms var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms + 60ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes swash {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@media (max-width: 599px) {
+  .hero .title {
+    margin-top: 20px;
+  }
+
+  .hero .text {
+    margin-top: 22px;
+  }
+
+  .actions {
+    margin-top: 28px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation-name: fadeIn;
+  }
+}

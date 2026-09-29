@@ -1,0 +1,336 @@
+/* ==========================================================================
+   Shared styling for the six technology figures (pure inline SVG, 520 x 400 viewBox).
+   Base styles are the complete static picture; motion is layered on top and switched
+   off under prefers-reduced-motion.
+   ========================================================================== */
+
+.fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ---------- Type (px = SVG user units) ---------- */
+.t,
+.tm,
+.tk,
+.tg,
+.tw {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--ink-2);
+}
+
+.tm {
+  fill: var(--muted);
+}
+
+.tk {
+  fill: var(--ink);
+  font-weight: 500;
+}
+
+.tg {
+  fill: var(--green-deep);
+  font-weight: 500;
+}
+
+.tw {
+  fill: #e9f4ec;
+}
+
+.mid {
+  text-anchor: middle;
+}
+
+.end {
+  text-anchor: end;
+}
+
+.big {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  fill: var(--ink);
+}
+
+/* ---------- Strokes & fills ---------- */
+.ln,
+.lnSoft,
+.lnGreen,
+.lnBlue,
+.lnDash {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lnSoft {
+  stroke: var(--line-2);
+  stroke-width: 1;
+}
+
+.lnGreen {
+  stroke: var(--green);
+}
+
+.lnBlue {
+  stroke: var(--blue);
+}
+
+.lnDash {
+  stroke: var(--line-2);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.box {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.boxSoft {
+  fill: var(--volt-soft);
+  stroke: var(--green);
+  stroke-width: 1.25;
+}
+
+.boxBg {
+  fill: var(--bg);
+  stroke: var(--line-2);
+  stroke-width: 1;
+}
+
+.dark {
+  fill: var(--ink);
+}
+
+.screen {
+  fill: var(--screen);
+}
+
+.volt {
+  fill: var(--volt);
+}
+
+.dot {
+  fill: var(--volt);
+  stroke: var(--ink);
+  stroke-width: 1.25;
+}
+
+/* ---------- Motion: "pulses" ---------- */
+/* marching dashes along a path (dash lengths in user units so short and long traces look alike) */
+.flow {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-dasharray: 4 10;
+  animation: march 1.2s linear infinite;
+}
+
+.flowLime {
+  stroke: var(--volt);
+  stroke-width: 3;
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+/* a single blip travelling the whole path once per cycle */
+.blip {
+  fill: none;
+  stroke: var(--volt);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 0.001 1;
+  animation: blip 5.5s linear infinite;
+}
+
+@keyframes blip {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+.breathe {
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* sequential highlight: four items, one lit at a time (4s cycle, 1s offset each) */
+.seq {
+  opacity: 0;
+  animation: seq 4s linear infinite;
+}
+
+@keyframes seq {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  28%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* CAN: cursor sweeping across the bit stream */
+.scan {
+  transform: translateX(66px);
+  animation: scan 7s linear infinite;
+}
+
+@keyframes scan {
+  from {
+    transform: translateX(66px);
+  }
+  to {
+    transform: translateX(486px);
+  }
+}
+
+/* BLE: rings expanding out of the BMS */
+.ring {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: ring 3.6s ease-out infinite;
+}
+
+.ring1 {
+  animation-delay: 1.2s;
+}
+
+.ring2 {
+  animation-delay: 2.4s;
+}
+
+@keyframes ring {
+  from {
+    transform: scale(0.28);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* Power stage: current alternates between the high-side path and the freewheel path */
+.phaseA {
+  animation: phaseA 4s ease-in-out infinite;
+}
+
+.phaseB {
+  opacity: 0;
+  animation: phaseB 4s ease-in-out infinite;
+}
+
+@keyframes phaseA {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  50%,
+  92% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes phaseB {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  50%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Reduced motion: keep a good still frame ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .flow,
+  .blip,
+  .breathe,
+  .seq {
+    animation: none;
+  }
+
+  .breathe {
+    opacity: 0.7;
+  }
+
+  .seq[data-on] {
+    opacity: 1;
+  }
+
+  .scan,
+  .ring,
+  .phaseA,
+  .phaseB {
+    animation: none;
+  }
+
+  .scan {
+    transform: translateX(136px);
+  }
+
+  .ring0 {
+    transform: scale(0.42);
+    opacity: 0.7;
+  }
+
+  .ring1 {
+    transform: scale(0.72);
+    opacity: 0.45;
+  }
+
+  .ring2 {
+    transform: scale(1);
+    opacity: 0.25;
+  }
+
+  .phaseA {
+    opacity: 1;
+  }
+
+  .phaseB {
+    opacity: 0;
+  }
+}

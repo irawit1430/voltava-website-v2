@@ -1,0 +1,165 @@
+// Site-wide facts: brand, taglines, contact, navigation, footer, SEO.
+// Plain data only (no JSX, no icon imports). Icon fields are lucide-react names as strings.
+import { productList } from "./products.js";
+import { solutionsPage } from "./pages.js";
+
+export const brand = {
+  name: "Voltava Energy Systems",
+  short: "Voltava",
+  legalName: "Voltava Energy Systems Pvt. Ltd.",
+  url: "https://voltava.in",
+  descriptor: "Smart energy electronics for EV, charging and ESS",
+};
+
+export const taglines = {
+  primary: "Engineering the Future of Electrification",
+  connected: "Smart Energy Electronics for a Connected Future",
+  pillars: "Battery Intelligence. Charging Innovation. Energy Electronics.",
+  india: "Built for Indian Conditions. Ready for Global Electrification.",
+  // Business-card lines
+  card: ["Powering a Sustainable Tomorrow", "Engineering Today. Energizing Tomorrow.", "Smart. Reliable. Sustainable."],
+};
+
+export const values = [
+  { id: "safe", label: "Safe", text: "Multi-layer protection and fail-safe disconnects are designed in, not added on." },
+  { id: "reliable", label: "Reliable", text: "Automotive-grade component selection, with validation against heat, dust, voltage swings and rough roads as the standard we design to." },
+  { id: "sustainable", label: "Sustainable", text: "Longer pack life and smarter energy use mean fewer batteries built and less energy wasted." },
+  { id: "future-ready", label: "Future Ready", text: "CAN, BLE, cloud and OTA support from day one, so hardware keeps up with software." },
+];
+
+export const contact = {
+  person: { name: "Gaurav Yashaswee", role: "Founder & CEO", photo: "/media/team/gaurav-yashaswee.webp" },
+  phone: { display: "+91 92176 67723", href: "tel:+919217667723" },
+  email: { display: "gaurav@voltava.in", href: "mailto:gaurav@voltava.in" },
+  website: { display: "www.voltava.in", href: "https://www.voltava.in" },
+  address: { display: "Delhi NCR, India 110070", city: "Delhi NCR", country: "India", postalCode: "110070" },
+  whatsapp: { display: "Chat on WhatsApp", href: "https://wa.me/919217667723" },
+};
+
+// href is null until real profile URLs exist. Use liveSocials so no dead "#" links render.
+export const socials = [
+  { id: "linkedin", label: "LinkedIn", href: null },
+  { id: "youtube", label: "YouTube", href: null },
+  { id: "instagram", label: "Instagram", href: null },
+];
+export const liveSocials = socials.filter((s) => s.href);
+
+export const nav = [
+  { label: "Home", href: "/" },
+  { label: "Products", href: "/products" },
+  { label: "Solutions", href: "/solutions" },
+  { label: "Technology", href: "/technology" },
+  { label: "Industries", href: "/industries" },
+  { label: "About Us", href: "/about" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+];
+
+export const navCta = { label: "Get in Touch", href: "/contact" };
+
+export const footer = {
+  blurb: "Intelligent energy electronics for electrification, energy storage and a renewable future. Designed and built in India.",
+  wordmark: "VOLTAVA",
+  groups: [
+    {
+      title: "Products",
+      links: [
+        ...productList.map((p) => ({ label: p.title, href: `/products/${p.slug}` })),
+        { label: "View All Products", href: "/products" },
+      ],
+    },
+    {
+      title: "Solutions",
+      links: solutionsPage.items.map((s) => ({ label: s.title, href: `/solutions#${s.id}` })),
+    },
+    {
+      title: "Company",
+      links: [
+        { label: "About Us", href: "/about" },
+        { label: "Careers", href: "/careers" },
+        { label: "Blog & Insights", href: "/blog" },
+        { label: "Contact Us", href: "/contact" },
+      ],
+    },
+    {
+      title: "Resources",
+      links: [
+        { label: "Technology", href: "/technology" },
+        { label: "Industries", href: "/industries" },
+        { label: "Blog", href: "/blog" },
+        { label: "Support", href: "/contact" },
+      ],
+    },
+  ],
+  // No policy pages exist yet: href stays null so the footer can render plain text or hide them.
+  legal: [
+    { label: "Privacy Policy", href: null },
+    { label: "Terms & Conditions", href: null },
+  ],
+};
+
+export const seo = {
+  siteName: brand.name,
+  url: brand.url,
+  locale: "en_IN",
+  description:
+    "Voltava designs and manufactures smart energy electronics, including BMS, EV charging and ESS, for mobility, energy storage and charging in India and beyond.",
+  keywords: [
+    "Smart BMS India",
+    "Battery Management System",
+    "Active Balance BMS",
+    "ESS BMS",
+    "EV Charging Electronics",
+    "Fleet Battery Analytics",
+    "Energy Electronics India",
+  ],
+};
+
+// title <= 60 chars, description <= 155 chars. Titles already include the brand: do not add a template.
+export const pageSeo = {
+  home: {
+    title: "Voltava | Smart BMS India, EV Charging & ESS Electronics",
+    description:
+      "Voltava builds smart BMS, EV charging electronics, ESS controllers and fleet battery analytics. Energy electronics from Delhi NCR for India and beyond.",
+  },
+  products: {
+    title: "Smart BMS, EV Charger & ESS Products | Voltava",
+    description:
+      "Explore Voltava's Battery Management System range: 72V Active Balance BMS, 48V ESS BMS, battery telematics, DC fast charger electronics and EMS controller.",
+  },
+  solutions: {
+    title: "EV, Fleet, ESS & Charging Solutions | Voltava",
+    description:
+      "Complete energy electronics: EV battery management, fleet battery analytics, ESS BMS and EV charging electronics, plus custom OEM development.",
+  },
+  industries: {
+    title: "Industries: EV, Fleet, Solar & Storage | Voltava",
+    description:
+      "Energy electronics for electric mobility, fleet operators, energy storage, solar and industrial power. Smart BMS India, engineered for Indian conditions.",
+  },
+  technology: {
+    title: "Embedded BMS, CAN & BLE Technology | Voltava",
+    description:
+      "STM32 and TI embedded systems, SOC/SOH battery intelligence, CAN, BLE diagnostics and power electronics behind Voltava's Battery Management System range.",
+  },
+  about: {
+    title: "About Voltava | Energy Electronics India",
+    description:
+      "Voltava is an Indian energy electronics company building smart BMS, charging and ESS electronics. Product-first, reliability-led engineering.",
+  },
+  blog: {
+    title: "Blog & Insights on Batteries, Charging & ESS | Voltava",
+    description:
+      "Engineering insights on Battery Management Systems, Active Balance BMS, EV charging electronics, ESS BMS and fleet battery analytics from Voltava.",
+  },
+  careers: {
+    title: "Careers at Voltava | Embedded & Power Electronics",
+    description:
+      "Join Voltava in Delhi NCR. Openings for embedded, power electronics, cloud and field application engineers building smart BMS and energy electronics.",
+  },
+  contact: {
+    title: "Contact Voltava | Talk to Our Engineering Team",
+    description:
+      "Talk to Voltava about Battery Management Systems, EV charging electronics, ESS BMS or OEM integration. Delhi NCR. Call +91 92176 67723 or WhatsApp.",
+  },
+};

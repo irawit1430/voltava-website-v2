@@ -1,0 +1,63 @@
+.card {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(22px, 2.6vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform var(--d-2) var(--ease), box-shadow var(--d-2) var(--ease);
+}
+
+/* Soft green wash that follows the pointer, behind the content */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(440px circle at var(--mx) var(--my), rgba(124, 232, 47, 0.17), transparent 62%);
+  opacity: 0;
+  transition: opacity var(--d-2) var(--ease);
+}
+
+/* Hairline border that brightens near the pointer (masked to a 1px ring) */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(47, 125, 20, 0.8), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity var(--d-2) var(--ease);
+}
+
+.card:focus-within::before,
+.card:focus-within::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .card:hover::before,
+  .card:hover::after {
+    opacity: 1;
+  }
+}
+
+.card:global(.pad0) {
+  padding: 0;
+}

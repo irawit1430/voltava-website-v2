@@ -1,0 +1,305 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  pointer-events: none; /* only the pill and the sheet catch the pointer */
+}
+
+/* ---------- Floating pill ---------- */
+.bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(1180px, 100% - 32px);
+  height: 64px;
+  margin: 16px auto 0;
+  padding: 0 10px 0 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 1px 2px rgba(10, 40, 20, 0.05), 0 10px 30px -12px rgba(10, 60, 20, 0.16);
+  pointer-events: auto;
+  transition: width var(--d-3) var(--ease), height var(--d-2) var(--ease), background-color var(--d-2) var(--ease),
+    box-shadow var(--d-2) var(--ease);
+}
+
+.scrolled .bar {
+  width: min(1060px, 100% - 32px);
+  height: 56px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 2px rgba(10, 40, 20, 0.06), 0 18px 44px -14px rgba(10, 60, 20, 0.28);
+}
+
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  border-radius: var(--r-pill);
+}
+
+.logo {
+  width: auto;
+  height: 32px;
+  transition: height var(--d-2) var(--ease);
+}
+
+.scrolled .logo {
+  height: 28px;
+}
+
+/* ---------- Desktop nav ---------- */
+.nav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 13px;
+  border-radius: var(--r-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color var(--d-1) var(--ease), background-color var(--d-1) var(--ease);
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--ink);
+    background: rgba(10, 20, 16, 0.05);
+  }
+}
+
+.active {
+  color: var(--green-deep);
+}
+
+.active:hover {
+  background: transparent;
+}
+
+.indicator {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--volt-soft);
+  box-shadow: inset 0 0 0 1px rgba(47, 125, 20, 0.16);
+}
+
+.cta {
+  flex: none;
+}
+
+/* ---------- Toggle (hidden on desktop) ---------- */
+.toggle {
+  display: none;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--d-1) var(--ease), transform var(--d-2) var(--ease);
+}
+
+.toggle:active {
+  transform: scale(0.94);
+}
+
+.bars {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 12px;
+}
+
+.bars i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform var(--d-2) var(--ease), top var(--d-2) var(--ease);
+}
+
+.bars i:first-child {
+  top: 1px;
+}
+
+.bars i:last-child {
+  top: 9px;
+}
+
+.open .bars i:first-child {
+  top: 5px;
+  transform: rotate(45deg);
+}
+
+.open .bars i:last-child {
+  top: 5px;
+  transform: rotate(-45deg);
+}
+
+/* ---------- Full-screen sheet ---------- */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 108px max(24px, 6vw) max(28px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--bg);
+  background-image: radial-gradient(90% 60% at 100% 0%, rgba(124, 232, 47, 0.2), transparent 60%),
+    radial-gradient(70% 50% at 0% 100%, rgba(11, 42, 111, 0.06), transparent 60%);
+  pointer-events: auto;
+  visibility: hidden;
+  clip-path: circle(0 at calc(100% - 44px) 44px);
+  transition: clip-path var(--d-3) var(--ease), visibility 0s linear var(--d-3);
+}
+
+.open .sheet {
+  visibility: visible;
+  clip-path: circle(150% at calc(100% - 44px) 44px);
+  transition: clip-path var(--d-3) var(--ease), visibility 0s;
+}
+
+.sheetNav ol {
+  display: flex;
+  flex-direction: column;
+}
+
+.sheetNav li {
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity var(--d-1) var(--ease), transform var(--d-1) var(--ease);
+}
+
+.open .sheetNav li {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--d-3) var(--ease), transform var(--d-3) var(--ease);
+  transition-delay: calc(120ms + var(--i) * 55ms);
+}
+
+.sheetLink {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 9vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.sheetLink[aria-current="page"] {
+  color: var(--green);
+}
+
+.num {
+  min-width: 2ch;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.sheetFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--d-1) var(--ease), transform var(--d-1) var(--ease);
+}
+
+.sheetFoot a:not(:global(.btn)) {
+  padding: 4px 0;
+}
+
+.sheetFoot :global(.btn) {
+  margin-bottom: 12px;
+}
+
+.open .sheetFoot {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--d-3) var(--ease), transform var(--d-3) var(--ease);
+  transition-delay: calc(120ms + var(--i) * 55ms);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1079px) {
+  .link {
+    padding: 0 10px;
+    font-size: 0.84rem;
+  }
+
+  .cta {
+    display: none; /* "Contact" is in the nav; the pill is too tight for both */
+  }
+}
+
+@media (max-width: 899px) {
+  .nav,
+  .cta {
+    display: none;
+  }
+
+  .toggle {
+    display: grid;
+  }
+
+  .bar {
+    width: calc(100% - 24px);
+    margin-top: 12px;
+    height: 60px;
+    padding-left: 18px;
+    padding-right: 8px;
+  }
+
+  .scrolled .bar {
+    width: calc(100% - 24px);
+    height: 56px;
+  }
+
+  .scrolled .logo {
+    height: 28px;
+  }
+}
+
+@media (min-width: 900px) {
+  .sheet {
+    display: none;
+  }
+}

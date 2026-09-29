@@ -1,0 +1,842 @@
+/* ==========================================================================
+   /solutions: five alternating solution blocks. Each block = head (number + icon + title),
+   body (text, highlights, products, use cases) and a distinctive visual "plate".
+   ========================================================================== */
+
+.block {
+  --block-bg: var(--bg);
+  position: relative;
+  padding-block: clamp(64px, 8vw, 112px);
+  background: var(--block-bg);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: -32px; /* html already reserves 96px for the floating header */
+}
+
+.alt {
+  --block-bg: var(--bg-mint);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "visual" "body";
+  gap: clamp(28px, 4vw, 40px);
+}
+
+.head {
+  grid-area: head;
+  min-width: 0;
+}
+
+.body {
+  grid-area: body;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.visual {
+  grid-area: visual;
+  min-width: 0;
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "head visual" "body visual";
+    column-gap: clamp(48px, 6vw, 96px);
+    row-gap: 28px;
+  }
+
+  .flip .grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-areas: "visual head" "visual body";
+  }
+
+  .visual {
+    align-self: center;
+  }
+}
+
+/* ---------- Head ---------- */
+.numRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 6.4vw, 5.6rem);
+  font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.of {
+  padding-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.rule {
+  flex: 1;
+  align-self: center;
+  min-width: 24px;
+  height: 1px;
+  background: var(--line-2);
+}
+
+.iconTile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--volt);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), var(--glow);
+}
+
+.title {
+  margin-top: 22px;
+  max-width: 14ch;
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  line-height: 1;
+}
+
+/* ---------- Body ---------- */
+.text {
+  max-width: 52ch;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.highlights {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.highlights li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--volt-soft);
+  color: var(--green-deep);
+}
+
+.group {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.groupLabel {
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.links,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  transition: background-color var(--d-1) var(--ease), border-color var(--d-1) var(--ease), transform var(--d-2) var(--ease);
+}
+
+.pill svg {
+  color: var(--green);
+  transition: transform var(--d-2) var(--ease);
+}
+
+a.pill:hover {
+  border-color: var(--green);
+  background: var(--volt-soft);
+}
+
+a.pill:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* products without a page yet: same size, quieter, not a link */
+span.pill {
+  border-style: dashed;
+  border-color: var(--line-2);
+  background: transparent;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.cta {
+  margin-top: 32px;
+}
+
+/* ---------- Plate (visual) ---------- */
+.plate {
+  --frame-bg: var(--block-bg);
+  padding: clamp(8px, 1vw, 12px);
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  border-radius: var(--r-md);
+  background: radial-gradient(70% 62% at 50% 42%, #fff 0%, #f3f8f0 55%, var(--bg-mint) 100%);
+}
+
+/* faint blueprint grid, fading toward the edges */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 20%, transparent 82%);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 20%, transparent 82%);
+}
+
+.cap {
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  bottom: 14px;
+  right: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---- 01 EV battery ---- */
+.rings {
+  position: absolute;
+  z-index: -1;
+  left: 60%;
+  top: 46%;
+  width: 92%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 34px, rgba(47, 125, 20, 0.14) 34px 35px);
+  -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+}
+
+.ev .evMain {
+  position: absolute;
+  right: -4%;
+  top: 2%;
+  width: 80%;
+}
+
+.ev .evSub {
+  position: absolute;
+  left: 2%;
+  bottom: 12%;
+  width: 40%;
+}
+
+.tags {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  gap: 6px;
+}
+
+.tags li,
+.plugs li {
+  padding: 7px 11px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ---- 02 Fleet ---- */
+.fleet {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  aspect-ratio: auto;
+  padding: clamp(14px, 3vw, 28px);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ds-line);
+  border-radius: 12px;
+  background: var(--ds-panel);
+}
+
+.kpiLabel {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ds-muted);
+}
+
+.kpiValue {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.fleet .spark {
+  width: 100%;
+  max-width: 96px;
+  height: auto;
+}
+
+.vehicles {
+  display: grid;
+}
+
+.vehicle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr) minmax(0, 1fr) 78px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--ds-line);
+  font-size: 0.8125rem;
+}
+
+.vid {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--ds-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vcity {
+  color: var(--ds-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.soc {
+  position: relative;
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ds-line);
+  overflow: hidden;
+}
+
+.soc i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 3px;
+  background: var(--ds-accent);
+}
+
+.vstat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ds-muted);
+}
+
+.vstat::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.vstat[data-tone="ok"] {
+  color: var(--ds-accent);
+}
+
+.vstat[data-tone="info"] {
+  color: #8fb8ff;
+}
+
+.vstat[data-tone="warn"] {
+  color: var(--ds-warn);
+}
+
+.vstat[data-tone="danger"] {
+  color: var(--ds-danger);
+}
+
+.unit {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.unitImg {
+  flex: none;
+  width: 72px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.unitName {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.unitMeta {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---- 03 Energy storage ---- */
+.flow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flowBase,
+.flowDash {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.flowBase {
+  stroke: rgba(10, 20, 16, 0.16);
+  stroke-width: 0.5;
+}
+
+.flowDash {
+  stroke: var(--green);
+  stroke-width: 0.9;
+  stroke-dasharray: 0.05 0.11;
+  animation: march 1.4s linear infinite;
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -0.16;
+  }
+}
+
+.node,
+.tile {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transform: translate(-50%, -50%);
+}
+
+.nSolar {
+  left: 17%;
+  top: 27.5%;
+}
+
+.nGrid {
+  left: 83%;
+  top: 27.5%;
+}
+
+.nLoad {
+  left: 83%;
+  top: 80%;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--green);
+  box-shadow: var(--shadow);
+}
+
+.tile {
+  padding: 6px 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.ess .hub {
+  left: 50%;
+  top: 52%;
+  width: 32%;
+}
+
+.ess .batt {
+  left: 17%;
+  top: 80%;
+  width: 25%;
+}
+
+.nodeLabel {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* ---- 04 Charging ---- */
+.chg .chgImg {
+  position: absolute;
+  right: 3%;
+  top: 0;
+  bottom: 0;
+  width: 62%;
+  margin-block: auto; /* centres without transform/filter: those would isolate the multiply blend */
+}
+
+.ladder {
+  position: absolute;
+  z-index: 1;
+  left: 6%;
+  bottom: 24%;
+  width: 40%;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+}
+
+.mod {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 12px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 9px;
+  background: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.mod::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--volt);
+  opacity: 1;
+}
+
+.mod span {
+  position: relative;
+}
+
+.mod:nth-child(1)::before {
+  animation: lit1 6s linear infinite;
+}
+
+.mod:nth-child(2)::before {
+  animation: lit2 6s linear infinite;
+}
+
+.mod:nth-child(3)::before {
+  animation: lit3 6s linear infinite;
+}
+
+.mod:nth-child(4)::before {
+  animation: lit4 6s linear infinite;
+}
+
+@keyframes lit1 {
+  0%, 6% { opacity: 0; }
+  12%, 88% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes lit2 {
+  0%, 24% { opacity: 0; }
+  30%, 88% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes lit3 {
+  0%, 42% { opacity: 0; }
+  48%, 88% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes lit4 {
+  0%, 60% { opacity: 0; }
+  66%, 88% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+.plugs {
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---- 05 Custom ---- */
+.cus {
+  aspect-ratio: 16 / 9;
+  background: #f4f8f2;
+}
+
+.bannerWrap {
+  position: absolute;
+  inset: 0;
+}
+
+.cus .banner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+
+.config {
+  position: absolute;
+  z-index: 2;
+  left: 5%;
+  bottom: 8%;
+  width: min(38%, 280px);
+  padding: 12px 14px 4px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.configHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.configTitle {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--volt);
+  box-shadow: 0 0 0 3px var(--volt-soft), 0 0 12px rgba(124, 232, 47, 0.8);
+  animation: blink 2.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.configRow {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.configRow:last-child {
+  border-bottom: 0;
+}
+
+.configRow dt {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.configRow dd {
+  margin: 2px 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 699px) {
+  .cus {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+  }
+
+  .cus .bannerWrap {
+    position: relative;
+    aspect-ratio: 16 / 10;
+  }
+
+  .cus .config {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    margin: -40px 12px 12px;
+  }
+
+  .vehicle {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 72px;
+  }
+
+  .vcity {
+    display: none;
+  }
+
+  .kpiValue {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ess .hub .nodeLabel,
+  .ess .batt .nodeLabel {
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+  }
+
+  .dot {
+    width: 44px;
+    height: 44px;
+  }
+
+  .plugs li,
+  .tags li {
+    padding: 6px 9px;
+    font-size: 0.62rem;
+  }
+
+  .mod {
+    height: 28px;
+    font-size: 0.64rem;
+  }
+
+  .ladder {
+    bottom: 28%;
+  }
+}
+
+/* ---------- Reduced motion: complete static compositions ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .flowDash,
+  .led {
+    animation: none;
+  }
+
+  .mod::before {
+    animation: none !important;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,320 @@
+/* Article page: hero (own header, not PageHero), wide figure, one readable column, CtaBand at the end */
+
+.narrow {
+  width: min(760px, 100% - 48px);
+  margin-inline: auto;
+}
+
+/* ---------- Header ---------- */
+.hero {
+  padding-top: calc(var(--nav-space) + 24px);
+  padding-bottom: clamp(28px, 4vw, 48px);
+  background: var(--bg);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(52% 62% at 80% 24%, rgba(124, 232, 47, 0.18), transparent 72%),
+    radial-gradient(38% 44% at 4% 72%, rgba(11, 42, 111, 0.05), transparent 70%);
+}
+
+.back {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color var(--d-1) var(--ease);
+}
+
+.back:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--volt);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.backIcon {
+  transform: rotate(180deg);
+  transition: translate var(--d-2) var(--ease);
+}
+
+.back:hover .backIcon {
+  translate: 4px 0; /* rotated 180deg, so +x moves it left */
+}
+
+.cat {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 8px 14px;
+  border: 1px solid rgba(47, 125, 20, 0.2);
+  border-radius: var(--r-pill);
+  background: var(--volt-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green-deep);
+}
+
+.title {
+  margin-top: 24px;
+  font-size: clamp(2.3rem, 5.4vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.038em;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 32px;
+  padding-block: 14px;
+  border-block: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta svg {
+  color: var(--green);
+}
+
+/* ---------- Figure ---------- */
+.figureWrap {
+  margin-top: clamp(20px, 3vw, 36px);
+  margin-bottom: clamp(40px, 6vw, 80px);
+}
+
+.figure {
+  padding: clamp(6px, 1vw, 10px);
+  background: var(--surface);
+}
+
+.heroImage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.2 / 1;
+  object-fit: cover;
+  object-position: 50% 58%;
+  border-radius: var(--r-sm);
+}
+
+@media (max-width: 639px) {
+  .heroImage {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ---------- Article body ---------- */
+.content {
+  counter-reset: sec;
+  max-width: 60ch;
+  padding-bottom: clamp(24px, 4vw, 40px);
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.content p {
+  margin: 0 0 1.35em;
+}
+
+.content strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.content .kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.4em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.content .kicker::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--volt);
+  box-shadow: 0 0 0 3px var(--volt-soft);
+}
+
+.content .kicker strong {
+  font-weight: 500;
+  color: inherit;
+}
+
+.content .lead {
+  max-width: none;
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  line-height: 1.55;
+  color: var(--ink);
+  text-wrap: wrap;
+}
+
+.content .pull {
+  margin: 1.8em 0;
+  padding: 0.3em 0 0.3em clamp(16px, 2.4vw, 26px);
+  border-left: 3px solid var(--volt);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.content .pull strong {
+  font-weight: 600;
+  background: linear-gradient(transparent 62%, var(--volt-soft) 62%);
+}
+
+/* Section headings get a mono counter above them; the alt-text form keeps it out of screen-reader output */
+.content h2 {
+  counter-increment: sec;
+  margin: 0 0 0.7em;
+  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.content h2::before {
+  content: counter(sec, decimal-leading-zero);
+  content: counter(sec, decimal-leading-zero) / "";
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: var(--green);
+}
+
+.content h3 {
+  margin: 1.9em 0 0.6em;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  letter-spacing: -0.02em;
+}
+
+.content hr {
+  height: 1px;
+  margin: clamp(32px, 5vw, 56px) 0;
+  border: 0;
+  background: linear-gradient(90deg, var(--volt) 0 56px, var(--line-2) 56px);
+}
+
+.content ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 0 1.7em;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 720px) {
+  .content ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}
+
+.content li {
+  position: relative;
+  padding: 13px 0 13px 28px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.content li::before {
+  content: "";
+  position: absolute;
+  top: 1.15em;
+  left: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--volt);
+  box-shadow: 0 0 0 3px var(--volt-soft);
+}
+
+/* Mission and vision as two callouts */
+.callouts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 1.8em 0;
+}
+
+@media (min-width: 720px) {
+  .callouts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.callout {
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.callout:nth-child(2) {
+  background: var(--bg-mint);
+}
+
+.content .callout p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.content .callout strong {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.content + .back {
+  margin-bottom: clamp(40px, 6vw, 72px);
+}

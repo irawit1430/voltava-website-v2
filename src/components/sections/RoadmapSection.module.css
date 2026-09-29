@@ -1,0 +1,357 @@
+.section {
+  background: var(--bg);
+}
+
+/* ---------- Timeline ---------- */
+.stage {
+  --g: clamp(24px, 3.4vw, 56px); /* column gap; the line segments reach across it */
+  --gv: 48px; /* row gap when stacked */
+}
+
+.horizons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--g);
+}
+
+.horizon {
+  position: relative;
+  padding-top: 64px;
+}
+
+/* line segment from this node to the next one */
+.horizon::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 34px;
+  width: calc(100% + var(--g) - 44px);
+  height: 2px;
+  pointer-events: none;
+}
+
+.horizon[data-tone="now"]::after {
+  top: 9.5px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--volt);
+  box-shadow: 0 0 14px rgba(124, 232, 47, 0.85);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s var(--ease) 0.3s;
+}
+
+.stage[data-in="true"] .horizon[data-tone="now"]::after {
+  transform: scaleX(1);
+}
+
+.horizon[data-tone="next"]::after {
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 6px, transparent 6px 12px);
+  opacity: 0;
+  transition: opacity 0.8s var(--ease) 1.4s;
+}
+
+.stage[data-in="true"] .horizon[data-tone="next"]::after {
+  opacity: 1;
+}
+
+/* the last horizon trails off to the right: "and onward" */
+.horizon[data-tone="later"]::after {
+  width: 45%;
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 6px, transparent 6px 12px);
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent);
+  mask-image: linear-gradient(90deg, #000, transparent);
+}
+
+/* ---------- Nodes ---------- */
+.node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.horizon[data-tone="now"] .node {
+  background: var(--volt);
+  box-shadow: 0 0 0 5px var(--volt-soft), 0 0 24px rgba(124, 232, 47, 0.9);
+}
+
+.horizon[data-tone="now"] .node::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.horizon[data-tone="now"] .node::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--volt);
+  border-radius: 50%;
+  animation: pulse 2.6s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.horizon[data-tone="next"] .node {
+  border: 2px solid var(--green);
+  background: conic-gradient(var(--volt) 0 50%, var(--surface) 50% 100%);
+  box-shadow: 0 0 0 5px var(--bg);
+}
+
+.horizon[data-tone="later"] .node {
+  border: 2px dashed var(--muted);
+  box-shadow: 0 0 0 5px var(--bg);
+}
+
+/* ---------- Horizon header ---------- */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.kicker span {
+  padding: 3px 7px;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  color: var(--muted);
+}
+
+.hLabel {
+  display: inline-block;
+  margin: 16px 0 12px;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.horizon[data-tone="now"] .hLabel {
+  padding-inline: 0.06em;
+  background: linear-gradient(transparent 62%, var(--volt) 62% 90%, transparent 90%);
+}
+
+.horizon[data-tone="next"] .hLabel {
+  color: var(--ink-2);
+}
+
+.horizon[data-tone="later"] .hLabel,
+.horizon[data-tone="later"] .kicker {
+  color: var(--muted);
+}
+
+.hText {
+  max-width: 34ch;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.horizon[data-tone="later"] .hText {
+  color: var(--muted);
+}
+
+/* ---------- Item cards ---------- */
+.items {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  height: 100%;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform var(--d-2) var(--ease), border-color var(--d-2) var(--ease), box-shadow var(--d-2) var(--ease);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--volt-soft);
+  color: var(--green-deep);
+}
+
+.itemBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.itemTitle {
+  font-size: 1rem;
+  letter-spacing: -0.015em;
+}
+
+.itemText {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.go {
+  flex: none;
+  margin-top: 2px;
+  color: var(--muted);
+  transition: transform var(--d-2) var(--ease), color var(--d-1) var(--ease);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    transform: translateY(-3px);
+    border-color: rgba(47, 125, 20, 0.3);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .link:hover .go {
+    color: var(--ink);
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Next: in development, no shadow, mint tiles */
+.horizon[data-tone="next"] .item {
+  box-shadow: none;
+}
+
+.horizon[data-tone="next"] .icon {
+  background: var(--bg-mint);
+}
+
+/* Later: dashed and quieter (text stays >= 4.5:1) */
+.horizon[data-tone="later"] .item {
+  border-style: dashed;
+  border-color: var(--line-2);
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: none;
+}
+
+.horizon[data-tone="later"] .icon {
+  border: 1px dashed var(--line-2);
+  background: transparent;
+  color: var(--muted);
+}
+
+.horizon[data-tone="later"] .itemTitle {
+  color: var(--ink-2);
+}
+
+.horizon[data-tone="later"] .itemText {
+  color: var(--muted);
+}
+
+/* ---------- Note ---------- */
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: clamp(36px, 5vw, 64px);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.note svg {
+  margin-top: 3px;
+}
+
+/* ---------- Stacked (phones and small tablets) ---------- */
+@media (max-width: 899px) {
+  .horizons {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--gv);
+  }
+
+  .horizon {
+    padding: 0 0 0 56px;
+  }
+
+  .node {
+    top: 6px;
+  }
+
+  .horizon::after,
+  .horizon[data-tone="now"]::after {
+    top: 40px;
+    left: 10px;
+    width: 2px;
+    height: calc(100% + var(--gv) - 50px);
+  }
+
+  .horizon[data-tone="now"]::after {
+    left: 9.5px;
+    width: 3px;
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  .stage[data-in="true"] .horizon[data-tone="now"]::after {
+    transform: scaleY(1);
+  }
+
+  .horizon[data-tone="next"]::after {
+    background: repeating-linear-gradient(180deg, var(--line-2) 0 6px, transparent 6px 12px);
+  }
+
+  .horizon[data-tone="later"]::after {
+    top: 40px;
+    width: 2px;
+    height: 72px;
+    background: repeating-linear-gradient(180deg, var(--line-2) 0 6px, transparent 6px 12px);
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent);
+    mask-image: linear-gradient(180deg, #000, transparent);
+  }
+
+  .items {
+    margin-top: 22px;
+  }
+}
+
+@media (max-width: 479px) {
+  .horizon {
+    padding-left: 44px;
+  }
+
+  .item {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horizon[data-tone="now"] .node::after {
+    display: none;
+  }
+}

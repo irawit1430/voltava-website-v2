@@ -1,0 +1,146 @@
+.section {
+  overflow: clip;
+}
+
+/* ---------- Header: copy left, four feature points right ---------- */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+.head > div {
+  margin-bottom: 0; /* SectionHead's own bottom margin: the grid gap does the spacing here */
+}
+
+.features {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line-2);
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-areas: "icon title" "icon text";
+  column-gap: 16px;
+  row-gap: 6px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fIcon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(47, 125, 20, 0.22);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--green);
+  box-shadow: var(--shadow);
+}
+
+.fTitle {
+  grid-area: title;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  align-self: end;
+}
+
+.fText {
+  grid-area: text;
+  max-width: 44ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+@media (min-width: 640px) {
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "icon" "title" "text";
+    row-gap: 10px;
+    padding: 24px 0 28px;
+  }
+
+  .fTitle {
+    align-self: start;
+  }
+}
+
+@media (min-width: 1000px) {
+  .top {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(40px, 6vw, 96px);
+    row-gap: 32px;
+  }
+
+  .head {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .cta {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .features {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+  }
+}
+
+/* ---------- Stage: the dark screen floating on the light page ---------- */
+.stage {
+  position: relative;
+  isolation: isolate;
+}
+
+/* soft lime bloom under the screen, so it reads as lit from within */
+.stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 12% -4% -8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(124, 232, 47, 0.28), rgba(124, 232, 47, 0.08) 55%, transparent 100%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.stage .screen {
+  border-radius: var(--r-xl);
+}
+
+.fig {
+  margin-top: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fig span {
+  color: var(--ink);
+}
+
+@media (max-width: 599px) {
+  .stage .screen {
+    border-radius: var(--r-lg);
+  }
+}

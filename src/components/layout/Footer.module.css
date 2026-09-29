@@ -1,0 +1,274 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(56px, 7vw, 96px);
+  border-top: 1px solid var(--line);
+  background: var(--bg-mint);
+  background-image: radial-gradient(60% 80% at 100% 0%, rgba(124, 232, 47, 0.16), transparent 70%);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 44px 24px;
+}
+
+.brand {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logoLink {
+  display: inline-flex;
+  border-radius: var(--r-pill);
+}
+
+.logo {
+  width: auto;
+  height: 38px;
+}
+
+.tagline {
+  max-width: 14ch;
+  margin-top: 28px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.desc {
+  max-width: 34ch;
+  margin-top: 14px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.social {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  transition: background-color var(--d-1) var(--ease), border-color var(--d-1) var(--ease), transform var(--d-2) var(--ease);
+}
+
+@media (hover: hover) {
+  .social:hover {
+    transform: translateY(-3px);
+    border-color: var(--ink);
+    background: var(--volt);
+  }
+}
+
+.col {
+  grid-column: span 2;
+}
+
+.colTitle {
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.link {
+  position: relative;
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+  transition: color var(--d-1) var(--ease), transform var(--d-2) var(--ease);
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  width: 100%;
+  height: 1px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--d-2) var(--ease);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--green-deep);
+  }
+
+  .link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Contact strip ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.72);
+  transition: background-color var(--d-1) var(--ease), border-color var(--d-2) var(--ease), transform var(--d-2) var(--ease);
+}
+
+a.contactItem:hover {
+  background: var(--surface);
+  border-color: rgba(47, 125, 20, 0.3);
+}
+
+@media (hover: hover) {
+  a.contactItem:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--volt-soft);
+  color: var(--green-deep);
+}
+
+.contactLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contactValue {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Bottom bar ---------- */
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: clamp(32px, 4vw, 48px);
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+}
+
+.legal a {
+  padding: 6px 0;
+  transition: color var(--d-1) var(--ease);
+}
+
+.legal a:hover {
+  color: var(--ink);
+}
+
+.topLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+/* ---------- Giant wordmark ---------- */
+.giant {
+  display: block;
+  width: min(1280px, 100% - 48px);
+  height: auto;
+  margin: clamp(8px, 2vw, 24px) auto -3.6%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1023px) {
+  .brand {
+    grid-column: 1 / -1;
+  }
+
+  .col {
+    grid-column: span 3;
+  }
+
+  .contact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .col {
+    grid-column: span 6;
+  }
+
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

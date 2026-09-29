@@ -1,0 +1,43 @@
+.wrap {
+  --vl-safe-x: 0.875; /* fraction of the frame width / height (from the top-left) that is free of the corner watermark */
+  --vl-safe-y: 0.775;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size; /* the media layer sizes itself from the wrapper via cqw / cqh */
+}
+
+/* Overridable defaults (zero specificity): consumers set aspect-ratio / height / radius on their own class */
+:where(.wrap) {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-lg);
+  background: var(--bg-mint);
+}
+
+/*
+ * Media layer, shared by the poster <img> and the <video> so the fade-in lines up pixel for pixel.
+ * It is a 16:9 box big enough that the "safe window" (top-left --vl-safe-x by --vl-safe-y of the frame) covers the wrapper
+ * (a cover-fit of the safe window), then centred on the surplus. The watermark lies outside the safe window, so it is always cropped.
+ */
+.media {
+  --w: max(calc(100cqw / var(--vl-safe-x)), calc(100cqh * 16 / 9 / var(--vl-safe-y)));
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w);
+  height: calc(var(--w) * 9 / 16);
+  max-width: none;
+  object-fit: cover;
+  translate: calc((100cqw - var(--w) * var(--vl-safe-x)) / 2) calc((100cqh - var(--w) * 9 / 16 * var(--vl-safe-y)) / 2);
+  user-select: none;
+}
+
+.video {
+  opacity: 0;
+  transition: opacity 900ms var(--ease);
+}
+
+.ready {
+  opacity: 1;
+}

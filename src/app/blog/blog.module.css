@@ -1,0 +1,285 @@
+.latest {
+  padding-top: clamp(16px, 3vw, 40px);
+}
+
+.latestLabel {
+  margin-bottom: 24px;
+}
+
+/* ---------- Featured post ---------- */
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(14px, 2vw, 24px);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+@media (min-width: 900px) {
+  .featured {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+
+.media {
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--screen);
+  aspect-ratio: 1;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.featured:hover .img {
+  transform: scale(1.04);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0 clamp(4px, 2vw, 32px) clamp(6px, 1.5vw, 12px);
+}
+
+.cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.featuredTitle {
+  max-width: 16ch;
+  margin-top: 20px;
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0; /* nearest positioned ancestor is the Frame, so the whole card is the link target */
+  z-index: 1;
+}
+
+.stretch {
+  transition: color var(--d-1) var(--ease);
+}
+
+.featured:hover .stretch {
+  text-decoration: underline;
+  text-decoration-color: var(--volt);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.excerpt {
+  max-width: 46ch;
+  margin-top: 18px;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.read {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 32px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.readArrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--volt);
+  color: var(--ink);
+  transition: transform var(--d-2) var(--ease);
+}
+
+.featured:hover .readArrow {
+  transform: translateX(6px);
+}
+
+/* the whole card is a link, so the focus ring belongs on the card, not on the small title */
+.stretch:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.featured:has(.stretch:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 8px var(--volt);
+}
+
+/* ---------- Coming soon (not links) ---------- */
+.soonLabel {
+  margin-top: clamp(48px, 6vw, 88px);
+  margin-bottom: 20px;
+}
+
+.soonGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 720px) {
+  .soonGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.soonGrid > li {
+  display: flex;
+}
+
+.soon {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(22px, 2.6vw, 32px);
+  border: 1.5px dashed var(--line-2);
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.soonTop {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.soonIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--volt-soft);
+  color: var(--green-deep);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.tag i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--warn);
+  animation: pulse 2.4s var(--ease) infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+.soonTitle {
+  margin-top: 16px;
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  line-height: 1.1;
+}
+
+.soon .excerpt {
+  margin-top: 12px;
+  font-size: 0.975rem;
+}
+
+/* ---------- Topics: static tags in the hero ---------- */
+.topicsWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+  margin-top: 8px;
+}
+
+.topicsLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topics li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.topics svg {
+  color: var(--green);
+}

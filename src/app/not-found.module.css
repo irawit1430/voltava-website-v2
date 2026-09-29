@@ -1,0 +1,83 @@
+.wrap {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  padding-block: var(--nav-space) clamp(64px, 9vw, 120px);
+  background: var(--bg);
+  background-image: radial-gradient(60% 50% at 80% 10%, rgba(124, 232, 47, 0.18), transparent 70%);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.mark {
+  width: auto;
+  height: clamp(56px, 8vw, 84px);
+  margin-bottom: 8px;
+}
+
+.readout {
+  width: min(460px, 100%);
+  margin-top: 8px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.readout dl {
+  display: grid;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.readout dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line-2);
+}
+
+.readout dl > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.readout dt {
+  color: var(--muted);
+}
+
+.readout dd {
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Giant outlined numerals bleeding off the bottom-right */
+.ghost {
+  position: absolute;
+  right: -2vw;
+  bottom: -0.12em;
+  z-index: -1;
+  font-family: var(--font-display);
+  font-size: clamp(11rem, 30vw, 30rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(47, 125, 20, 0.28);
+  pointer-events: none;
+  user-select: none;
+}

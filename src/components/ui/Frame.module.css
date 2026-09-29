@@ -1,0 +1,51 @@
+.frame {
+  position: relative;
+  padding: clamp(18px, 2.4vw, 32px);
+  border: 1px solid var(--line);
+}
+
+.tick {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--ink);
+  pointer-events: none;
+}
+
+.tl {
+  top: -5px;
+  left: -5px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.tr {
+  top: -5px;
+  right: -5px;
+  border-width: 1.5px 1.5px 0 0;
+}
+
+.bl {
+  bottom: -5px;
+  left: -5px;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+.br {
+  right: -5px;
+  bottom: -5px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.label {
+  position: absolute;
+  top: -8px;
+  left: 22px;
+  padding: 0 8px;
+  background: var(--frame-bg, var(--bg));
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

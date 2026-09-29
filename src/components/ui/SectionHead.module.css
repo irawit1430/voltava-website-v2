@@ -1,0 +1,24 @@
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: clamp(32px, 4.5vw, 64px);
+}
+
+.head :global(.h2) {
+  max-width: 22ch;
+}
+
+.center {
+  align-items: center;
+  text-align: center;
+}
+
+.center :global(.h2) {
+  max-width: 26ch;
+}
+
+.center :global(.lead) {
+  margin-inline: auto;
+}

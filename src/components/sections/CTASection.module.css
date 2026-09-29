@@ -1,0 +1,238 @@
+.section {
+  padding-block: clamp(48px, 7vw, 112px);
+}
+
+.panel {
+  --cta-ink-2: #1a3123; /* body copy on lime: 6:1+ even on the deepest lime stop */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 48px);
+  padding: clamp(24px, 6vw, 96px);
+  border: 1px solid rgba(10, 60, 20, 0.14);
+  border-radius: var(--r-xl);
+  background: radial-gradient(70% 90% at 12% 0%, rgba(255, 255, 255, 0.45), transparent 60%),
+    linear-gradient(135deg, var(--volt) 0%, #6bdc26 55%, #58c41a 100%);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 50px 100px -40px rgba(50, 150, 10, 0.6);
+}
+
+/* blueprint grid, same language as the page heroes, fading out toward the right */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(10, 50, 12, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(10, 50, 12, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 100% at 0% 100%, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 100% at 0% 100%, #000, transparent 75%);
+}
+
+/* ---------- The V window ---------- */
+/* small badge above the copy on phones and tablets; a large window beside it on desktop */
+.visual {
+  width: 116px;
+  filter: drop-shadow(0 18px 22px rgba(10, 70, 10, 0.4));
+}
+
+.vwin {
+  width: 100%;
+  aspect-ratio: 950 / 730;
+  border-radius: 0;
+  background: var(--screen);
+  -webkit-mask: url("/brand/voltava-mark.svg") center / contain no-repeat;
+  mask: url("/brand/voltava-mark.svg") center / contain no-repeat;
+}
+
+/* the top of the frame is a white studio wall: sink it so the mark reads as one dark glass piece */
+.vwin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 18, 14, 0.92), rgba(7, 18, 14, 0.15) 55%, rgba(7, 18, 14, 0.35));
+  pointer-events: none;
+}
+
+@media (min-width: 1000px) {
+  .panel {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas: "copy visual" "lines lines";
+    column-gap: clamp(24px, 3vw, 48px);
+    row-gap: clamp(40px, 5vw, 72px);
+  }
+
+  .copy { grid-area: copy; }
+  .lines { grid-area: lines; }
+
+  .visual {
+    grid-area: visual;
+    align-self: center;
+    justify-self: end;
+    width: min(680px, 118%);
+    margin-right: clamp(-96px, -5vw, -32px);
+    filter: drop-shadow(0 40px 50px rgba(10, 70, 10, 0.42));
+  }
+}
+
+/* ---------- Copy ---------- */
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.panel .eyebrow {
+  margin-bottom: 26px;
+  line-height: 1.55; /* the tagline can wrap on phones */
+  color: var(--cta-ink-2);
+}
+
+/* the lime square would vanish on a lime panel */
+.panel .eyebrow::before {
+  background: var(--ink);
+  box-shadow: 0 0 0 3px rgba(10, 20, 16, 0.14);
+}
+
+.title {
+  max-width: 13ch;
+  font-size: clamp(2.5rem, 5.6vw, 5.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+
+.accent {
+  padding-inline: 0.05em;
+  background: linear-gradient(transparent 62%, rgba(255, 255, 255, 0.75) 62% 90%, transparent 90%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.text {
+  max-width: 50ch;
+  margin-top: 28px;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--cta-ink-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  margin-top: 40px;
+}
+
+/* Ghost needs a stronger hairline on lime */
+.actions :global(.btn-ghost) {
+  border-color: rgba(10, 20, 16, 0.42);
+}
+
+.actions :global(.btn-ghost .btn-arrow) {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--ink);
+}
+
+/* ---------- Contact chips ---------- */
+.lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+@media (min-width: 720px) {
+  .lines {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  min-height: 76px;
+  padding: 14px 20px 14px 16px;
+  border: 1px solid rgba(10, 40, 12, 0.24);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform var(--d-2) var(--ease), background-color var(--d-1) var(--ease), border-color var(--d-1) var(--ease),
+    box-shadow var(--d-2) var(--ease);
+}
+
+a.line:hover {
+  transform: translateY(-2px);
+  border-color: rgba(10, 20, 16, 0.55);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 16px 34px -16px rgba(10, 60, 20, 0.55);
+}
+
+.lineIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--volt);
+}
+
+.lineText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lineLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cta-ink-2);
+}
+
+.lineValue {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.lineArrow {
+  flex: none;
+  color: var(--ink);
+  transition: transform var(--d-2) var(--ease);
+}
+
+a.line:hover .lineArrow {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 599px) {
+  .panel {
+    border-radius: var(--r-lg);
+  }
+
+  .actions {
+    margin-top: 32px;
+  }
+
+  .actions > :global(.btn) {
+    flex: 1 1 100%;
+  }
+}

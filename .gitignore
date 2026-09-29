@@ -1,0 +1,84 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# firebase deploy cache and local debug logs
+.firebase/
+pglite-debug.log
+
+# stale static-export leftovers that used to sit in the project root (the real export goes to /out)
+/404.html
+/index.html
+/index.txt
+/__next.*
+/_next/
+/_not-found*
+/assets/
+/favicon.ico
+/file.svg
+/globe.svg
+/next.svg
+/vercel.svg
+/window.svg
+/about.html
+/about.txt
+/about/
+/blog.html
+/blog.txt
+/blog/
+/careers.html
+/careers.txt
+/careers/
+/contact.html
+/contact.txt
+/contact/
+/industries.html
+/industries.txt
+/industries/
+/products.html
+/products.txt
+/products/
+/solutions.html
+/solutions.txt
+/solutions/
+/technology.html
+/technology.txt
+/technology/

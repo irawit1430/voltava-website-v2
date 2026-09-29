@@ -1,0 +1,389 @@
+/* ==========================================================================
+   /industries: hero mosaic, sticky anchor pills, five alternating photo rows.
+   ========================================================================== */
+
+/* ---------- Hero mosaic ---------- */
+.mosaicFrame {
+  padding: clamp(8px, 1vw, 12px);
+}
+
+.mosaic {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 12px);
+  aspect-ratio: 5 / 4;
+}
+
+.mtile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--bg-mint);
+}
+
+.tall {
+  grid-row: span 2;
+}
+
+.mimg {
+  object-fit: cover;
+  transition: transform 900ms var(--ease);
+}
+
+.mtile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 20, 16, 0.5), transparent 46%);
+  pointer-events: none;
+}
+
+.mlabel {
+  position: absolute;
+  z-index: 1;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: calc(100% - 20px);
+  padding: 7px 11px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.mlabel svg {
+  color: var(--green);
+}
+
+@media (hover: hover) {
+  .mtile:hover .mimg {
+    transform: scale(1.05);
+  }
+}
+
+/* ---------- List + rows ---------- */
+.list {
+  position: relative;
+}
+
+.row {
+  padding-block: clamp(56px, 7vw, 104px);
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  scroll-margin-top: -8px; /* html reserves 96px for the header; the sticky pills add ~52px more, absorbed by the row padding */
+}
+
+.alt {
+  background: var(--surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 40px);
+}
+
+.photoCol,
+.body {
+  min-width: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    column-gap: clamp(48px, 6vw, 96px);
+  }
+
+  .flip .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .flip .photoCol {
+    order: 2;
+  }
+}
+
+/* ---------- Photo plate ---------- */
+.plate {
+  --frame-bg: var(--bg);
+  padding: clamp(8px, 1vw, 12px);
+}
+
+.alt .plate {
+  --frame-bg: var(--surface);
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-xl);
+  background: var(--bg-mint);
+}
+
+.img {
+  object-fit: cover;
+  transition: transform 1200ms var(--ease);
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 20, 16, 0.32), transparent 38%);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .photo:hover .img {
+    transform: scale(1.04);
+  }
+}
+
+.index {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  left: 16px;
+  padding: 8px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.mark {
+  position: absolute;
+  z-index: 1;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--volt);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), var(--glow);
+}
+
+/* ---------- Body ---------- */
+.title {
+  margin-top: 20px;
+  font-size: clamp(2.2rem, 3.6vw, 3.25rem);
+  line-height: 1;
+}
+
+.text {
+  max-width: 52ch;
+  margin-top: 20px;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.group {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.groupLabel {
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  transition: background-color var(--d-1) var(--ease), border-color var(--d-1) var(--ease);
+}
+
+.alt .pill {
+  background: var(--bg);
+}
+
+.pill svg {
+  color: var(--green);
+  transition: transform var(--d-2) var(--ease);
+}
+
+a.pill:hover {
+  border-color: var(--green);
+  background: var(--volt-soft);
+}
+
+a.pill:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* products without a page yet: quieter, dashed, not a link */
+span.pill {
+  border-style: dashed;
+  background: transparent;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+/* ---------- Metric tiles ---------- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metric {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  min-height: 112px;
+  padding: 30px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.alt .metric {
+  background: var(--bg);
+  box-shadow: none;
+}
+
+/* lime tab on the top edge, like a readout bezel */
+.metric::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  width: 22px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--volt);
+  box-shadow: 0 0 12px rgba(124, 232, 47, 0.7);
+}
+
+.mi {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.mv {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.3vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.mvText {
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.ml {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cta {
+  margin-top: 32px;
+}
+
+@media (max-width: 599px) {
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .metric {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 0;
+    padding: 18px 44px 14px 16px;
+  }
+
+  .mi {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .mv {
+    font-size: 1.6rem;
+  }
+
+  .mvText {
+    font-size: 1.25rem;
+  }
+
+  .metric::before {
+    left: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mimg,
+  .img {
+    transition: none;
+  }
+}

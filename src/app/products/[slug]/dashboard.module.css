@@ -1,0 +1,317 @@
+/* Illustrative dashboard inside <DeviceScreen>. Colours come from the screen's --ds-* variables. */
+.panel {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
+  gap: 12px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.tile {
+  min-width: 0;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--ds-line);
+  border-radius: 14px;
+  background: var(--ds-panel);
+}
+
+.tLabel {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ds-muted);
+}
+
+.tValue {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-text);
+}
+
+.tValue small {
+  margin-left: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ds-muted);
+}
+
+.warnText {
+  color: var(--ds-warn);
+}
+
+.spark {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 64px;
+  margin-top: 12px;
+}
+
+.gaugeTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gaugeTile .tLabel {
+  align-self: flex-start;
+}
+
+.gaugeTile svg {
+  margin-top: 8px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Cell voltage bars ---------- */
+.cells {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 116px;
+  margin-top: 16px;
+}
+
+.cells i {
+  flex: 1;
+  min-width: 0;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ds-accent) 78%, transparent), color-mix(in srgb, var(--ds-accent) 26%, transparent));
+}
+
+.cells i.bleed {
+  background: linear-gradient(180deg, var(--ds-warn), color-mix(in srgb, var(--ds-warn) 30%, transparent));
+}
+
+.cellNote {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--ds-muted);
+}
+
+/* ---------- Key / value rows ---------- */
+.rows {
+  display: grid;
+  gap: 2px;
+  margin-top: 10px;
+}
+
+.rows li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ds-line);
+  font-size: 0.86rem;
+  color: var(--ds-muted);
+}
+
+.rows li:last-child {
+  border-bottom: 0;
+}
+
+.rows b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ds-text);
+  text-align: right;
+}
+
+.rows b i,
+.pill i {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rows b.ok,
+.pill.ok {
+  color: var(--ds-accent);
+}
+
+.rows b.warn,
+.pill.warn {
+  color: var(--ds-warn);
+}
+
+/* ---------- Fleet table ---------- */
+.tableWrap {
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.fleet {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.fleet th {
+  padding: 8px 12px 8px 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ds-muted);
+}
+
+.fleet td {
+  padding: 10px 12px 10px 0;
+  border-top: 1px solid var(--ds-line);
+  font-size: 0.86rem;
+  color: var(--ds-text);
+  white-space: nowrap;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.meter {
+  display: inline-block;
+  width: 72px;
+  height: 5px;
+  margin-right: 10px;
+  overflow: hidden;
+  vertical-align: middle;
+  border-radius: 5px;
+  background: var(--ds-line);
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ds-accent);
+}
+
+.meter i.low {
+  background: var(--ds-warn);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 9px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Power flow (EMS) ---------- */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--ds-line);
+  border-radius: 14px;
+  background: var(--ds-panel);
+}
+
+/* small connector between neighbouring nodes */
+.flow li + li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -13px;
+  width: 14px;
+  height: 1px;
+  background: var(--ds-accent);
+  box-shadow: 0 0 8px var(--ds-accent);
+}
+
+.flowIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ds-accent) 14%, transparent);
+  color: var(--ds-accent);
+}
+
+.flowNote {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--ds-muted);
+}
+
+.wide {
+  min-width: 0;
+}
+
+@media (max-width: 899px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 719px) {
+  .flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flow li + li::before {
+    display: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .tile {
+    padding: 12px 12px 14px;
+  }
+
+  .cells {
+    gap: 3px;
+  }
+}

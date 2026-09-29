@@ -1,0 +1,173 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform var(--d-2) var(--ease), box-shadow var(--d-2) var(--ease), border-color var(--d-2) var(--ease);
+}
+
+/* ---------- Studio stage ---------- */
+.stage {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  /* white renders use mix-blend-mode: multiply, so this tint and glow show through them */
+  background: radial-gradient(58% 58% at 50% 64%, rgba(124, 232, 47, 0.24), transparent 72%), var(--bg-mint);
+}
+
+/* faint blueprint grid fading out from the middle */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 55%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 55%, #000 20%, transparent 78%);
+}
+
+.stage .img {
+  position: absolute;
+  inset: 5% 0;
+  width: 100%;
+  height: 90%;
+}
+
+/* scale the <img> itself: a transform on the wrapper would isolate the multiply blend and show a white box */
+.stage .img > img {
+  transition: transform var(--d-3) var(--ease);
+}
+
+.tag,
+.idx {
+  position: absolute;
+  top: 16px;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tag {
+  left: 16px;
+  padding: 7px 11px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+}
+
+.idx {
+  right: 18px;
+  color: var(--muted);
+}
+
+/* ---------- Copy ---------- */
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(20px, 2.2vw, 28px);
+}
+
+.purpose {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.title {
+  margin-top: 10px;
+  font-size: clamp(1.4rem, 1.9vw, 1.7rem);
+}
+
+.blurb {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 18px 24px;
+}
+
+.chips li {
+  padding: 6px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+
+/* hairline sits above the footer on every card, whatever the copy length */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.more {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: background-color var(--d-1) var(--ease), border-color var(--d-1) var(--ease), transform var(--d-2) var(--ease);
+}
+
+.card:focus-visible .arrow {
+  background: var(--volt);
+  border-color: var(--volt);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(47, 125, 20, 0.28);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .card:hover .stage .img > img {
+    transform: scale(1.05);
+  }
+
+  .card:hover .arrow {
+    background: var(--volt);
+    border-color: var(--volt);
+    transform: rotate(45deg);
+  }
+}

@@ -1,0 +1,147 @@
+.screen {
+  /* dark-mode-local palette for children */
+  --ds-text: #e9f4ec;
+  --ds-muted: #94a99c; /* 7:1 on --screen */
+  --ds-line: rgba(255, 255, 255, 0.1);
+  --ds-panel: rgba(255, 255, 255, 0.045);
+  --ds-accent: var(--volt);
+  --ds-warn: var(--warn);
+  --ds-danger: #ff6b70; /* --danger is too dim for text on the dark screen */
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid rgba(124, 232, 47, 0.24);
+  border-radius: var(--r-lg);
+  background: radial-gradient(80% 60% at 0% 0%, rgba(124, 232, 47, 0.09), transparent 62%),
+    radial-gradient(60% 50% at 100% 100%, rgba(11, 42, 111, 0.35), transparent 70%), var(--screen);
+  color: var(--ds-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 4px rgba(10, 40, 20, 0.08), 0 60px 100px -40px rgba(8, 50, 20, 0.55),
+    0 24px 48px -24px rgba(8, 50, 20, 0.35);
+}
+
+/* faint grid, fading toward the edges */
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 30%, transparent 85%);
+}
+
+.screen :is(h1, h2, h3, h4, strong) {
+  color: var(--ds-text);
+}
+
+/* ---------- Title bar ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--ds-line);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 6px;
+  flex: none;
+}
+
+.dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.dots i:last-child {
+  background: var(--volt);
+  box-shadow: 0 0 10px rgba(124, 232, 47, 0.75);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ds-muted);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  margin-left: auto;
+  padding: 6px 10px;
+  border: 1px solid rgba(124, 232, 47, 0.32);
+  border-radius: var(--r-pill);
+  background: rgba(124, 232, 47, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b9f58e;
+}
+
+.chip i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--volt);
+}
+
+/* ---------- Body ---------- */
+.body {
+  position: relative;
+  padding: clamp(16px, 2.4vw, 28px);
+}
+
+.dense .bar {
+  min-height: 40px;
+  padding: 6px 14px;
+}
+
+.dense .body {
+  padding: clamp(12px, 1.6vw, 16px);
+}
+
+@media (max-width: 479px) {
+  /* keep the title and chip on one line on small phones */
+  .bar {
+    gap: 10px;
+    padding-inline: 14px;
+  }
+
+  .dots i:not(:last-child) {
+    display: none;
+  }
+
+  .title {
+    letter-spacing: 0.1em;
+  }
+
+  .chip {
+    padding: 6px 9px;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+}
