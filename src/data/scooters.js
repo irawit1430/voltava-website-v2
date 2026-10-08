@@ -73,7 +73,8 @@ export const scooters = [
 // tone: colour of the hero copy ("light" text on dark scenes, "ink" text on pale scenes).
 export const scenes = {
   sea: { bg: "bg-sea", ground: "ground", clouds: "cloud", ghost: "text", tone: "light" },
-  dusk: { bg: "bg-dusk", ground: "ground-dusk", clouds: "cloud-dusk", ghost: "script", tone: "light" },
+  // sparks = tiny golden specks [left %, top %] that twinkle in the sky
+  dusk: { bg: "bg-dusk", ground: "ground-dusk", clouds: "cloud-dusk", ghost: "script", tone: "light", sparks: [[8, 14], [21, 30], [34, 9], [47, 22], [58, 12], [71, 27], [83, 11], [92, 33], [14, 46], [64, 40]] },
   clay: { bg: "bg-clay", ground: "ground-clay", clouds: "cloud-clay", ghost: "baked", tone: "ink" },
   paper: { bg: "bg-paper", ground: "ground-paper", clouds: "cloud-paper", ghost: "baked", tone: "ink" },
 };

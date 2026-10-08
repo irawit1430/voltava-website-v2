@@ -55,10 +55,42 @@ export default function ScooterHero({ models = scooters, product = false }) {
         el.style.setProperty("--sy", Math.min(Math.max(-r.top / r.height, 0), 1).toFixed(3));
       });
     };
+    // clouds can be picked up and moved (they stay where they are dropped, until the model changes)
+    let held = null;
+    const grab = (e) => {
+      const c = e.target.closest?.("[data-cloud]");
+      if (!c) return;
+      held = { c, x: e.clientX, y: e.clientY, gx: Number(c.dataset.gx || 0), gy: Number(c.dataset.gy || 0) };
+      c.dataset.drag = "";
+      try {
+        c.setPointerCapture(e.pointerId);
+      } catch {} // synthetic / already-ended pointers
+    };
+    const carry = (e) => {
+      if (!held) return;
+      const gx = held.gx + e.clientX - held.x;
+      const gy = held.gy + e.clientY - held.y;
+      held.c.dataset.gx = gx;
+      held.c.dataset.gy = gy;
+      held.c.style.setProperty("--gx", gx);
+      held.c.style.setProperty("--gy", gy);
+    };
+    const drop = () => {
+      if (held) delete held.c.dataset.drag;
+      held = null;
+    };
     el.addEventListener("pointermove", move);
+    el.addEventListener("pointerdown", grab);
+    el.addEventListener("pointermove", carry);
+    el.addEventListener("pointerup", drop);
+    el.addEventListener("pointercancel", drop);
     window.addEventListener("scroll", scroll, { passive: true });
     return () => {
       el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerdown", grab);
+      el.removeEventListener("pointermove", carry);
+      el.removeEventListener("pointerup", drop);
+      el.removeEventListener("pointercancel", drop);
       window.removeEventListener("scroll", scroll);
       cancelAnimationFrame(raf);
     };
@@ -151,7 +183,7 @@ export default function ScooterHero({ models = scooters, product = false }) {
                 ))}
               </div>
               <div className={styles.pager}>
-                <b>
+                <b key={i}>
                   {pad(i + 1)}
                   <small>/{pad(models.length)}</small>
                 </b>

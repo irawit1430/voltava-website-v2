@@ -158,6 +158,17 @@
   margin-top: 8px;
 }
 
+.answer[aria-pressed="true"] .tick {
+  animation: pop 0.45s var(--ease);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.5);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+}
 @keyframes swapIn {
   from {
     opacity: 0;

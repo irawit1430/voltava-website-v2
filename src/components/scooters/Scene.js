@@ -3,7 +3,7 @@
  *   SceneBack  (z 1)  bg -> clouds -> ghost model name -> ground
  *   SceneFront (z 6)  the ground's flowery bottom edge, drawn in FRONT of the wheels
  * Props: m (item of @/data/scooters; m.scene picks the art style in `scenes`), fade (cross-fade in, used when switching models), priority (LCP image).
- * Server-safe (no hooks). Layers move by their own depth through the --mx / --my / --sy variables set on the stage (see ScooterHero).
+ * Clouds carry data-cloud: ScooterHero lets visitors drag them (offset in --gx / --gy). Server-safe (no hooks). Layers move by their own depth through the --mx / --my / --sy variables set on the stage (see ScooterHero).
  */
 import Image from "next/image";
 import { scenes, clouds } from "@/data/scooters";
@@ -28,8 +28,14 @@ export function SceneBack({ m, fade = false, priority = false }) {
           width={900}
           height={400}
           className={styles.cloud}
+          data-cloud=""
+          draggable={false}
           style={{ left: `${c.left}%`, top: `${c.top}%`, width: `${c.w}%`, "--d": c.depth, "--dur": `${c.dur}s` }}
         />
+      ))}
+
+      {sc.sparks?.map(([x, y], n) => (
+        <i key={n} className={styles.spark} style={{ left: `${x}%`, top: `${y}%`, "--n": n }} />
       ))}
 
       {sc.ghost !== "baked" && (

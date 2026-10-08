@@ -74,7 +74,7 @@
 
 .lineup a:hover,
 .lineup a:focus-visible {
-  transform: translateY(-10px);
+  transform: translateY(-10px) rotate(-1deg);
 }
 
 .lineup img {

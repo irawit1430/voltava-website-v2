@@ -63,7 +63,22 @@
 }
 
 .card:hover .img {
-  transform: translateX(8px) scale(1.04);
+  transform: translateX(8px) scale(1.04) rotate(-1deg);
+}
+
+/* a soft band of light crosses the card on hover */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 1s var(--ease);
+  pointer-events: none;
+}
+.card:hover::after,
+.card:focus-visible::after {
+  transform: translateX(120%);
 }
 
 .meta {
@@ -149,5 +164,8 @@
   .card:hover .img,
   .card:hover .ghost {
     transform: none;
+  }
+  .card::after {
+    display: none;
   }
 }

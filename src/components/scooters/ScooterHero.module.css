@@ -73,7 +73,9 @@
   width: 100%;
   height: auto;
   translate: calc(var(--mx, 0) * -8px) calc(var(--my, 0) * -4px + var(--sy, 0) * -14px);
-  transition: translate 0.4s ease-out;
+  rotate: calc(var(--mx, 0) * 1.6deg); /* leans a touch toward the pointer */
+  transform-origin: 50% 88%;
+  transition: translate 0.4s ease-out, rotate 0.6s ease-out;
   filter: drop-shadow(0 22px 20px rgba(0, 30, 80, 0.3));
   animation: bob 7s ease-in-out infinite;
 }
@@ -135,6 +137,7 @@
   border-radius: 50%;
   background: var(--volt);
   box-shadow: 0 0 10px var(--volt);
+  animation: breathe 2.6s ease-in-out infinite;
 }
 
 .title {
@@ -145,6 +148,12 @@
   letter-spacing: -0.045em;
   color: var(--fg);
   animation: fade 0.7s ease both;
+}
+
+/* the accent word is written in after the headline lands (left to right) */
+.word,
+.brush {
+  animation: write 1s 0.35s var(--ease) both;
 }
 
 /* the one accent word of each headline, set in the style of its scene */
@@ -308,6 +317,9 @@
 .card:hover {
   transform: translateY(-3px);
 }
+.card:active {
+  transform: translateY(0) scale(0.96);
+}
 .pager {
   display: flex;
   align-items: center;
@@ -315,7 +327,9 @@
   color: var(--fg);
 }
 .pager b {
+  display: inline-block;
   margin-right: 6px;
+  animation: tick 0.5s var(--ease) both;
   font-family: var(--font-display);
   font-size: 1.6rem;
   letter-spacing: -0.03em;
@@ -325,6 +339,7 @@
   opacity: 0.75;
 }
 .pager button {
+  transition: transform var(--d-2) var(--ease), background-color var(--d-2) var(--ease);
   display: grid;
   place-items: center;
   width: 40px;
@@ -334,6 +349,13 @@
   background: var(--chip-bg);
   color: var(--fg);
   cursor: pointer;
+}
+
+.pager button:hover {
+  transform: scale(1.1);
+}
+.pager button:active {
+  transform: scale(0.94);
 }
 
 .concept {
@@ -367,12 +389,39 @@
     opacity: 0;
   }
 }
+@keyframes breathe {
+  50% {
+    box-shadow: 0 0 16px 3px var(--volt);
+    transform: scale(1.18);
+  }
+}
+@keyframes tick {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+}
+@keyframes write {
+  from {
+    clip-path: inset(-30% 100% -30% -20%);
+  }
+  to {
+    clip-path: inset(-30% -20% -30% -20%);
+  }
+}
 
 /* reduced motion: still, but everything fades in */
 @media (prefers-reduced-motion: reduce) {
   .scooter {
     animation: none;
     transition: none;
+    rotate: none;
+  }
+  .eyebrow i,
+  .pager b,
+  .word,
+  .brush {
+    animation: none;
   }
   .rider {
     animation: fade 0.9s ease both;
