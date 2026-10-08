@@ -499,6 +499,7 @@ export const contactPage = {
     text: "Whether you're an OEM looking for integration, a fleet operator exploring telematics, or an innovator with an energy challenge, we're here to help.",
   },
   interests: [
+    "Book a test ride",
     "BMS Solutions",
     "EV Charging Electronics",
     "Energy Storage Systems",

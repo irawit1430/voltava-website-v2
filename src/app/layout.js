@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono, Yellowtail } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
@@ -10,6 +10,9 @@ import { brand, seo, pageSeo, contact } from "@/data/site";
 const display = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--nf-display", display: "swap" });
 const body = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--nf-body", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--nf-mono", display: "swap" });
+
+// Flowing script for single accent words on the CARGO scene (dusk)
+const script = Yellowtail({ subsets: ["latin"], weight: "400", variable: "--nf-script", display: "swap" });
 
 const SITE = brand.url;
 const { title: TITLE, description: DESCRIPTION } = pageSeo.home;
@@ -70,7 +73,7 @@ const organization = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable} ${mono.variable} ${script.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
         <a className="skip-link" href="#main">

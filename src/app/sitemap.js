@@ -1,4 +1,5 @@
 import productData from "@/data/products";
+import { scooters } from "@/data/scooters";
 
 export const dynamic = "force-static";
 
@@ -16,6 +17,8 @@ export default function sitemap() {
 
   return [
     page("", 1, "weekly"),
+    page("/scooters", 0.9),
+    ...scooters.map((s) => page(`/scooters/${s.slug}`, 0.8)),
     page("/products", 0.9),
     ...Object.keys(productData).map((slug) => page(`/products/${slug}`, 0.8)),
     page("/solutions", 0.8),

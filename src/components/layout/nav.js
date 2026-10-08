@@ -1,8 +1,8 @@
 // Shared by Header, Footer and pages. Plain data (no "use client") so server components can import it.
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
+  { label: "Scooters", href: "/scooters" },
   { label: "Products", href: "/products" },
-  { label: "Solutions", href: "/solutions" },
   { label: "Technology", href: "/technology" },
   { label: "Industries", href: "/industries" },
   { label: "About Us", href: "/about" },

@@ -1,7 +1,7 @@
 // Site-wide facts: brand, taglines, contact, navigation, footer, SEO.
 // Plain data only (no JSX, no icon imports). Icon fields are lucide-react names as strings.
 import { productList } from "./products.js";
-import { solutionsPage } from "./pages.js";
+import { scooters } from "./scooters.js";
 
 export const brand = {
   name: "Voltava Energy Systems",
@@ -46,8 +46,8 @@ export const liveSocials = socials.filter((s) => s.href);
 
 export const nav = [
   { label: "Home", href: "/" },
+  { label: "Scooters", href: "/scooters" },
   { label: "Products", href: "/products" },
-  { label: "Solutions", href: "/solutions" },
   { label: "Technology", href: "/technology" },
   { label: "Industries", href: "/industries" },
   { label: "About Us", href: "/about" },
@@ -69,8 +69,11 @@ export const footer = {
       ],
     },
     {
-      title: "Solutions",
-      links: solutionsPage.items.map((s) => ({ label: s.title, href: `/solutions#${s.id}` })),
+      title: "Scooters",
+      links: [
+        ...scooters.map((s) => ({ label: `Voltava ${s.name}`, href: `/scooters/${s.slug}` })),
+        { label: "Book a Test Ride", href: "/contact?interest=test-ride" },
+      ],
     },
     {
       title: "Company",
@@ -85,8 +88,8 @@ export const footer = {
       title: "Resources",
       links: [
         { label: "Technology", href: "/technology" },
+        { label: "Solutions", href: "/solutions" },
         { label: "Industries", href: "/industries" },
-        { label: "Blog", href: "/blog" },
         { label: "Support", href: "/contact" },
       ],
     },
@@ -118,9 +121,14 @@ export const seo = {
 // title <= 60 chars, description <= 155 chars. Titles already include the brand: do not add a template.
 export const pageSeo = {
   home: {
-    title: "Voltava | Smart BMS India, EV Charging & ESS Electronics",
+    title: "Voltava | Electric Scooters from Delhi NCR",
     description:
-      "Voltava builds smart BMS, EV charging electronics, ESS controllers and fleet battery analytics. Energy electronics from Delhi NCR for India and beyond.",
+      "Meet the Voltava electric scooters: CITY, LITE, CARGO and MAX. Built by a Delhi NCR battery electronics company. Book a test ride.",
+  },
+  scooters: {
+    title: "Voltava Electric Scooters | CITY, LITE, CARGO, MAX",
+    description:
+      "Compare Voltava electric scooters: CITY for commuting, LITE for easy riding, CARGO for deliveries and MAX for comfort. Book a test ride in Delhi NCR.",
   },
   products: {
     title: "Smart BMS, EV Charger & ESS Products | Voltava",

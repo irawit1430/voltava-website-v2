@@ -24,6 +24,7 @@ const EMPTY = { name: "", email: "", company: "", phone: "", interest: null, mes
 // ?interest=<x> may be a topic label, a slug or a loose keyword (e.g. "bms", "48v-ess-smart-bms"): the first token that maps wins
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const KEYWORD_TO_TOPIC = {
+  test: "test ride", ride: "test ride", scooter: "test ride", scooters: "test ride",
   demo: "Demo",
   ess: "Storage", storage: "Storage", ems: "Storage", solar: "Storage",
   telematics: "Telematics", telematic: "Telematics", btu: "Telematics", fleet: "Telematics",
