@@ -130,8 +130,7 @@ export default function ScooterHero({ models = scooters, product = false }) {
           </p>
           <h1 key={m.slug} className={styles.title}>
             {product && <span className="sr-only">Voltava {m.name} electric scooter: </span>}
-            {lines[0]}
-            <br />
+            {lines[0]} <br />
             {lines[1]}{" "}
             {kind === "brush" ? (
               <>

@@ -5,7 +5,7 @@ import ProductImage from "@/components/ui/ProductImage";
 import CtaBand from "@/components/ui/CtaBand";
 import productData from "@/data/products";
 import { productsPage } from "@/data/pages";
-import { pageSeo } from "@/data/site";
+import { pageSeo, ogDefault } from "@/data/site";
 import ProductBrowser from "./ProductBrowser";
 import CompareTable from "./CompareTable";
 import styles from "./products.module.css";
@@ -16,8 +16,8 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/products" },
-  openGraph: { title, description, url: "/products", type: "website" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { title, description, url: "/products", type: "website", images: ogDefault },
+  twitter: { card: "summary_large_image", title, description, images: ogDefault },
 };
 
 // Three renders staged together; decorative, the named products follow in the grid

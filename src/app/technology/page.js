@@ -7,7 +7,7 @@ import Reveal from "@/components/ui/Reveal";
 import IndexCard from "@/app/solutions/IndexCard";
 import { cta, techStack } from "@/data/home";
 import { technologyPage as page } from "@/data/pages";
-import { pageSeo, seo } from "@/data/site";
+import { pageSeo, seo, ogDefault } from "@/data/site";
 import BleFig from "./figures/BleFig";
 import CanFig from "./figures/CanFig";
 import CloudFig from "./figures/CloudFig";
@@ -23,8 +23,8 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/technology" },
-  openGraph: { title, description, url: "/technology", siteName: seo.siteName, locale: seo.locale, type: "website" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { title, description, url: "/technology", siteName: seo.siteName, locale: seo.locale, type: "website", images: ogDefault },
+  twitter: { card: "summary_large_image", title, description, images: ogDefault },
 };
 
 // One purpose-built illustration per deep-dive

@@ -4,7 +4,9 @@ import PageHero from "@/components/ui/PageHero";
 import ModelBlock from "@/components/scooters/ModelBlock";
 import TestRideCTA from "@/components/scooters/TestRideCTA";
 import { scooters } from "@/data/scooters";
+import JsonLd from "@/components/seo/JsonLd";
 import { pageSeo, seo } from "@/data/site";
+import { breadcrumbs, scooterList } from "@/lib/seo";
 import s from "./scooters.module.css";
 
 const { title, description } = pageSeo.scooters;
@@ -13,13 +15,14 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/scooters" },
-  openGraph: { title, description, url: "/scooters", siteName: seo.siteName, locale: seo.locale, type: "website" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { title, description, url: "/scooters", siteName: seo.siteName, locale: seo.locale, type: "website", images: [{ url: "/media/og/og-scooters.jpg", width: 1200, height: 630, alt: "Voltava electric scooters CITY, LITE, CARGO and MAX" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/media/og/og-scooters.jpg"] },
 };
 
 export default function ScootersPage() {
   return (
     <>
+      <JsonLd data={[scooterList(scooters), breadcrumbs([{ name: "Home", path: "/" }, { name: "Scooters", path: "/scooters" }])]} />
       <PageHero
         eyebrow="Voltava electric scooters"
         title={{ before: "One brand,", accent: "four scooters" }}

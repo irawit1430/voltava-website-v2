@@ -4,6 +4,7 @@
 export const scooters = [
   {
     slug: "city",
+    seo: { title: "Voltava CITY Electric Scooter | Daily Commute in Delhi NCR", description: "Voltava CITY: a nimble royal blue electric scooter for the daily ride to work, college and market. Price and specs at launch. Book a test ride in Delhi NCR." },
     story: { title: "Made for the city's rhythm.", word: "rhythm" },
     scene: "sea",
     headline: { lines: ["Ride electric.", "Ride"], word: "Voltava.", kind: "brush" },
@@ -20,6 +21,7 @@ export const scooters = [
   },
   {
     slug: "lite",
+    seo: { title: "Voltava LITE Electric Scooter | Light, White and Easy", description: "Voltava LITE: a light, bright pearl white electric scooter that is easy to park and easy to ride. Price and specs at launch. Book a test ride in Delhi NCR." },
     story: { title: "Light enough to love.", word: "love" },
     scene: "clay",
     headline: { lines: ["Light on the road.", "Easy on"], word: "you.", kind: "plain" },
@@ -36,6 +38,7 @@ export const scooters = [
   },
   {
     slug: "cargo",
+    seo: { title: "Voltava CARGO Electric Scooter for Delivery Riders", description: "Voltava CARGO: an electric scooter for deliveries with a front crash guard, a big rear box and a centre stand. Price and specs at launch. Book a test ride in Delhi NCR." },
     story: { title: "Built for the last mile.", word: "last mile" },
     scene: "dusk",
     headline: { lines: ["Deliver more.", "Worry"], word: "less.", kind: "script" },
@@ -52,6 +55,7 @@ export const scooters = [
   },
   {
     slug: "max",
+    seo: { title: "Voltava MAX Electric Scooter | Comfort for Two", description: "Voltava MAX: a roomy midnight navy electric scooter with a long seat and a passenger backrest. Price and specs at launch. Book a test ride in Delhi NCR." },
     story: { title: "Room for two, and then some.", word: "two" },
     scene: "paper",
     headline: { lines: ["Room to ride.", "Room for"], word: "two.", kind: "plain" },

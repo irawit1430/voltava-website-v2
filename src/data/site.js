@@ -118,6 +118,9 @@ export const seo = {
   ],
 };
 
+// Share card used by every page that has no image of its own (1200x630)
+export const ogDefault = [{ url: "/media/og/og-default.jpg", width: 1200, height: 630, alt: "Voltava Energy Systems" }];
+
 // title <= 60 chars, description <= 155 chars. Titles already include the brand: do not add a template.
 export const pageSeo = {
   home: {

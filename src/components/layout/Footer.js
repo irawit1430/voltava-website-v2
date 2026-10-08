@@ -66,7 +66,7 @@ export default function Footer() {
               <ul>
                 {links.map((link) => (
                   <li key={link.href + link.label}>
-                    <Link href={link.href} className={styles.link}>
+                    <Link href={link.href} className={styles.link} prefetch={link.href.includes("?") ? false : undefined}>
                       {link.label}
                     </Link>
                   </li>

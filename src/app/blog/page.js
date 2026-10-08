@@ -6,7 +6,7 @@ import Icon from "@/components/ui/Icon";
 import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import { blogPage as b } from "@/data/pages";
-import { contact, pageSeo } from "@/data/site";
+import { contact, pageSeo, ogDefault } from "@/data/site";
 import styles from "./blog.module.css";
 
 const { title, description } = pageSeo.blog;
@@ -15,7 +15,7 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/blog" },
-  openGraph: { title, description, url: "/blog", siteName: "Voltava Energy Systems", locale: "en_IN", type: "website" },
+  openGraph: { title, description, url: "/blog", siteName: "Voltava Energy Systems", locale: "en_IN", type: "website", images: ogDefault },
 };
 
 // Categories carry no icon in the data

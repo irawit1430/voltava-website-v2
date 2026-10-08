@@ -4,6 +4,7 @@
  * Props: m (item of @/data/scooters). Server component.
  */
 import Image from "next/image";
+import Link from "next/link";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
 import { scenes } from "@/data/scooters";
@@ -23,6 +24,17 @@ export default function ModelDetails({ m }) {
   return (
     <section className={styles.section} data-scene={m.scene} aria-label={`More about the Voltava ${m.name}`}>
       <div className="container">
+        <nav className={styles.crumbs} aria-label="Breadcrumb">
+          <ol>
+            <li>
+              <Link href="/">Home</Link>
+            </li>
+            <li>
+              <Link href="/scooters">Scooters</Link>
+            </li>
+            <li aria-current="page">Voltava {m.name}</li>
+          </ol>
+        </nav>
         <div className={styles.panel}>
           <Image src={`/media/scooters/${sc.clouds}-2.webp`} alt="" width={900} height={400} className={styles.cloud} />
           <div className={styles.ground}>

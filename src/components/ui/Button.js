@@ -35,7 +35,7 @@ export default function Button({ href, variant = "primary", size = "md", arrow =
   }
   if (href.startsWith("/") || href.startsWith("#")) {
     return (
-      <Link href={href} className={cls} {...rest}>
+      <Link href={href} className={cls} prefetch={href.includes("?") ? false : undefined} {...rest}>
         {inner}
       </Link>
     );

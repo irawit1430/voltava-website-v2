@@ -9,7 +9,7 @@ import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import { cta } from "@/data/home";
 import { industriesPage as page } from "@/data/pages";
-import { pageSeo, seo } from "@/data/site";
+import { pageSeo, seo, ogDefault } from "@/data/site";
 import IndustryNav from "./IndustryNav";
 import s from "./industries.module.css";
 
@@ -19,8 +19,8 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/industries" },
-  openGraph: { title, description, url: "/industries", siteName: seo.siteName, locale: seo.locale, type: "website" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { title, description, url: "/industries", siteName: seo.siteName, locale: seo.locale, type: "website", images: ogDefault },
+  twitter: { card: "summary_large_image", title, description, images: ogDefault },
 };
 
 // The data carries no alt text for the photos; these describe what each one shows.

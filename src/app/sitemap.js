@@ -7,10 +7,12 @@ const BASE = "https://voltava.in";
 const POST = "powering-indias-intelligent-energy-future";
 
 export default function sitemap() {
-  const now = new Date();
+  // Bump a date when that page's content really changes (Google uses lastmod only if it proves reliable)
+  const SCOOTERS = new Date("2026-10-08");
+  const SITE = new Date("2026-09-29");
   const page = (path, priority, changeFrequency = "monthly") => ({
     url: `${BASE}${path}`,
-    lastModified: now,
+    lastModified: path === "" || path.startsWith("/scooters") ? SCOOTERS : SITE,
     changeFrequency,
     priority,
   });
