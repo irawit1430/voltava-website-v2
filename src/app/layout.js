@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Space_Grotesk, Inter, JetBrains_Mono, Yellowtail } from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono, Yellowtail, Instrument_Serif } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
@@ -14,6 +14,9 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variab
 
 // Flowing script for single accent words on the CARGO scene (dusk)
 const script = Yellowtail({ subsets: ["latin"], weight: "400", variable: "--nf-script", display: "swap" });
+
+// Editorial serif for blog titles
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--nf-serif", display: "swap" });
 
 const SITE = brand.url;
 const { title: TITLE, description: DESCRIPTION } = pageSeo.home;
@@ -54,7 +57,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable} ${mono.variable} ${script.variable}`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable} ${mono.variable} ${script.variable} ${serif.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
         <a className="skip-link" href="#main">

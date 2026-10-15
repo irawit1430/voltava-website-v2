@@ -64,6 +64,24 @@ export const scooterList = (scooters) => ({
   itemListElement: scooters.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: `Voltava ${s.name}`, url: abs(`/scooters/${s.slug}`) })),
 });
 
+// One blog post (fields from blogPage.posts in @/data/pages)
+export const blogPosting = (p) => ({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": `${U}${p.href}#article`,
+  headline: p.title,
+  description: p.seoDescription || p.excerpt,
+  image: [abs(p.og || p.image.src), abs(p.image.src)],
+  datePublished: p.isoDate,
+  dateModified: p.updated || p.isoDate,
+  inLanguage: "en-IN",
+  articleSection: p.category,
+  keywords: p.keywords?.join(", "),
+  mainEntityOfPage: abs(p.href),
+  author: { "@id": ORG_ID },
+  publisher: { "@id": ORG_ID },
+});
+
 // MotorizedBicycle is the schema.org vehicle type for a motor-assisted two-wheeler (it is a Product subtype)
 export const scooterEntity = (m) => ({
   "@context": "https://schema.org",

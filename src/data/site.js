@@ -159,9 +159,9 @@ export const pageSeo = {
       "Voltava is an Indian energy electronics company building smart BMS, charging and ESS electronics. Product-first, reliability-led engineering.",
   },
   blog: {
-    title: "Blog & Insights on Batteries, Charging & ESS | Voltava",
+    title: "Voltava Journal: Electric Scooters, Batteries & BMS",
     description:
-      "Engineering insights on Battery Management Systems, Active Balance BMS, EV charging electronics, ESS BMS and fleet battery analytics from Voltava.",
+      "Plain-language guides to electric scooters, running costs, low-speed rules, batteries, BMS and charging, from battery engineers in Delhi NCR.",
   },
   careers: {
     title: "Careers at Voltava | Embedded & Power Electronics",

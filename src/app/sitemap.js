@@ -1,10 +1,10 @@
 import productData from "@/data/products";
 import { scooters } from "@/data/scooters";
+import { blogPage } from "@/data/pages";
 
 export const dynamic = "force-static";
 
 const BASE = "https://voltava.in";
-const POST = "powering-indias-intelligent-energy-future";
 
 export default function sitemap() {
   // Bump a date when that page's content really changes (Google uses lastmod only if it proves reliable)
@@ -28,7 +28,7 @@ export default function sitemap() {
     page("/industries", 0.7),
     page("/about", 0.7),
     page("/blog", 0.6, "weekly"),
-    page(`/blog/${POST}`, 0.5, "yearly"),
+    ...blogPage.posts.filter((p) => !p.comingSoon).map((p) => ({ ...page(p.href, 0.6, "yearly"), lastModified: new Date(p.updated || p.isoDate) })),
     page("/careers", 0.5),
     page("/contact", 0.8),
   ];

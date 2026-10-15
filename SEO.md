@@ -82,6 +82,10 @@ Demand context (sources below): India sold about 1.0 million electric two-wheele
 
 Also: a short YouTube video per scooter (YouTube autosuggest was not sampled; do it with the real seed list), and press/EV-directory listings for backlinks.
 
+### Published
+
+- 2026-10-15 `/blog/why-indians-love-electric-scooty`: running cost (Delhi petrol ₹102.12, DERC slabs), low-speed rules (CMVR 2(u), 25 km/h, 250 W), AIS-156 and BMS, buyer checklist, FAQPage + BlogPosting + BreadcrumbList. Targets "electric scooty", "electric scooter without licence", "low speed electric scooter", "electric scooter running/charging cost". Market figures from the brief (214% CAGR, 1.7 million riders, 99.9% reliability, "80% of buyers") were left out: no primary source.
+
 ## 8. How to measure
 
 Search Console: Performance (queries, pages), Pages (indexing), Core Web Vitals, and the AI Overviews/AI Mode data that now appears under the Web search type. Re-run Lighthouse after each deploy; target home performance 85+. Revisit this file when price and specs land.
