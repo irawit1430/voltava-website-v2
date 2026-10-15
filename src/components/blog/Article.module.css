@@ -325,13 +325,20 @@
 }
 
 .prose {
-  max-width: 720px;
+  min-width: 0;
   font-size: 1.12rem;
   line-height: 1.75;
   color: var(--ink-2);
 }
 .prose > * + * {
   margin-top: 1.1em;
+}
+/* text measure; .wide figures span the full column up to the container edge */
+.prose > * {
+  max-width: 720px;
+}
+.prose > .wide {
+  max-width: none;
 }
 .prose h2 {
   margin-top: 2.4em;
@@ -371,7 +378,8 @@
 .prose ol:not([class]) {
   padding-left: 1.3em;
 }
-.prose li + li {
+/* only plain bullet lists: designed lists (.models, .rules, .checklist, .stats) set their own spacing */
+.prose :is(ul, ol):not([class]) > li + li {
   margin-top: 0.4em;
 }
 
@@ -597,9 +605,27 @@
   line-height: 1.5;
   color: var(--muted);
 }
+/* tall 4:5 images: image left, caption as a serif line beside it */
+.portrait {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 32px;
+}
+.portrait figcaption {
+  margin: 0 0 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-2);
+  font-family: var(--nf-serif), Georgia, serif;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
 /* breaks out of the 720px text column */
 .wide {
-  width: min(1040px, 100vw - 48px);
+  width: 100%;
 }
 
 .models {
@@ -613,7 +639,7 @@
 .models li {
   margin: 0;
 }
-.models a {
+.models .model {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -626,13 +652,15 @@
   color: var(--ink-2);
   transition: transform var(--d-2) var(--ease), box-shadow var(--d-2) var(--ease);
 }
-.models a:hover {
+.models .model:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow);
 }
 .models img {
   width: 100%;
   height: auto;
+  aspect-ratio: 1.1;
+  object-fit: contain;
 }
 .models strong {
   margin-top: 4px;
@@ -705,9 +733,6 @@
   .relatedGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .wide {
-    width: 100%;
-  }
 }
 
 @media (max-width: 760px) {
@@ -746,8 +771,12 @@
 
 @media (max-width: 640px) {
   .stats,
-  .rules {
+  .rules,
+  .portrait {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .portrait {
+    gap: 14px;
   }
   .models {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -769,7 +798,7 @@
   .dek {
     animation: none;
   }
-  .models a:hover {
+  .models .model:hover {
     transform: none;
   }
 }

@@ -218,14 +218,13 @@ export default function Post() {
         </p>
       </div>
 
-      <figure className={a.figure}>
+      <figure className={`${a.figure} ${a.portrait}`}>
         <Image
           src="/media/blog/scooty-paperwork.webp"
           alt="Ink-wash illustration: loose paper sheets lifting off a white electric scooter and dissolving into green leaves"
           width={1122}
           height={1402}
-          sizes="(min-width: 1000px) 560px, 94vw"
-          style={{ maxWidth: 460 }}
+          sizes="(min-width: 1000px) 400px, 94vw"
         />
         <figcaption>Less paperwork, more riding.</figcaption>
       </figure>
@@ -243,7 +242,7 @@ export default function Post() {
       <ul className={a.models}>
         {scooters.map((s) => (
           <li key={s.slug}>
-            <Link href={`/scooters/${s.slug}`} style={{ "--accent": s.accent }}>
+            <Link href={`/scooters/${s.slug}`} className={a.model} style={{ "--accent": s.accent }}>
               <Image src={s.image} alt={`Voltava ${s.name}`} width={s.w} height={s.h} sizes="200px" />
               <strong>Voltava {s.name}</strong>{" "}
               {s.forWho}
@@ -277,14 +276,13 @@ export default function Post() {
         and temperature, keep the cells balanced so the pack lasts longer, and cut the power the moment something is unsafe.
       </p>
 
-      <figure className={a.figure}>
+      <figure className={`${a.figure} ${a.portrait}`}>
         <Image
           src="/media/blog/scooty-battery.webp"
           alt="Soft 3D illustration of a battery pack wrapped in fluffy fur with a glowing green charge light"
           width={1122}
           height={1402}
-          sizes="(min-width: 1000px) 560px, 94vw"
-          style={{ maxWidth: 460 }}
+          sizes="(min-width: 1000px) 400px, 94vw"
         />
         <figcaption>What a good BMS feels like: the battery stays cool, calm and looked after.</figcaption>
       </figure>
