@@ -1,0 +1,31 @@
+/* hero visual: the four cutouts as a 2 x 2 line-up */
+.lineup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 4%;
+  align-items: end;
+}
+
+.lineup img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 16px rgba(10, 30, 70, 0.22));
+}
+
+.lineup img:nth-child(even) {
+  margin-top: -6%;
+}
+
+.models {
+  padding-block: clamp(32px, 4vw, 64px) clamp(56px, 7vw, 96px);
+  background: var(--bg);
+}
+
+.note {
+  margin-top: 32px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

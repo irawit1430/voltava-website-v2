@@ -4,7 +4,7 @@ import Icon from "@/components/ui/Icon";
 import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import { contactPage as c } from "@/data/pages";
-import { contact, pageSeo } from "@/data/site";
+import { contact, pageSeo, ogDefault } from "@/data/site";
 import ContactForm from "./ContactForm";
 import styles from "./contact.module.css";
 
@@ -14,7 +14,7 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/contact" },
-  openGraph: { title, description, url: "/contact", siteName: "Voltava Energy Systems", locale: "en_IN", type: "website" },
+  openGraph: { title, description, url: "/contact", siteName: "Voltava Energy Systems", locale: "en_IN", type: "website", images: ogDefault },
 };
 
 // Direct lines. The address is plain text: no map, no office hours (neither exists in the data).

@@ -1,15 +1,22 @@
 import "./globals.css";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono, Yellowtail, Instrument_Serif } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import ScrollProgress from "@/components/ui/ScrollProgress";
-import { brand, seo, pageSeo, contact } from "@/data/site";
+import { brand, seo, pageSeo } from "@/data/site";
+import { organization } from "@/lib/seo";
 
 // Self-hosted at build time; exposed as CSS variables that globals.css maps to --font-display/body/mono
 const display = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--nf-display", display: "swap" });
 const body = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--nf-body", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--nf-mono", display: "swap" });
+
+// Flowing script for single accent words on the CARGO scene (dusk)
+const script = Yellowtail({ subsets: ["latin"], weight: "400", variable: "--nf-script", display: "swap" });
+
+// Editorial serif for blog titles
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--nf-serif", display: "swap" });
 
 const SITE = brand.url;
 const { title: TITLE, description: DESCRIPTION } = pageSeo.home;
@@ -44,33 +51,13 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F7F9F6",
+  themeColor: "#F7FAFC",
   colorScheme: "light",
-};
-
-const organization = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: brand.name,
-  url: SITE,
-  logo: `${SITE}/brand/voltava-logo.svg`,
-  description: DESCRIPTION,
-  email: contact.email.display,
-  telephone: contact.phone.display,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: contact.address.city,
-    postalCode: contact.address.postalCode,
-    addressCountry: "IN",
-  },
-  contactPoint: [
-    { "@type": "ContactPoint", telephone: contact.phone.display, email: contact.email.display, contactType: "sales", areaServed: "IN", availableLanguage: ["en", "hi"] },
-  ],
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable} ${mono.variable} ${script.variable} ${serif.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
         <a className="skip-link" href="#main">

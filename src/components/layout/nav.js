@@ -2,9 +2,9 @@
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
-  { label: "Solutions", href: "/solutions" },
   { label: "Technology", href: "/technology" },
   { label: "Industries", href: "/industries" },
+  { label: "Scooters", href: "/scooters" },
   { label: "About Us", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },

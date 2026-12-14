@@ -66,7 +66,7 @@ export default function Footer() {
               <ul>
                 {links.map((link) => (
                   <li key={link.href + link.label}>
-                    <Link href={link.href} className={styles.link}>
+                    <Link href={link.href} className={styles.link} prefetch={link.href.includes("?") ? false : undefined}>
                       {link.label}
                     </Link>
                   </li>
@@ -119,14 +119,14 @@ export default function Footer() {
       </div>
 
       {/* Oversized outlined wordmark, cropped by the footer's bottom edge */}
-      <svg className={styles.giant} viewBox={`0 -2 ${WORD.w} 104`} aria-hidden="true" focusable="false">
+      <svg className={styles.giant} viewBox={`0 -2 ${WORD.w} 202`} aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="footer-word" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#7ce82f" stopOpacity=".34" />
-            <stop offset=".85" stopColor="#7ce82f" stopOpacity="0" />
+            <stop offset="0" stopColor="#00BF9D" stopOpacity=".34" />
+            <stop offset=".85" stopColor="#00BF9D" stopOpacity="0" />
           </linearGradient>
         </defs>
-      <path d={WORD.ink} fill="url(#footer-word)" fillRule="evenodd" stroke="#2f7d14" strokeOpacity=".3" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
+      <path d={WORD.ink} fill="url(#footer-word)" fillRule="evenodd" stroke="#005852" strokeOpacity=".3" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
       </svg>
     </footer>
   );

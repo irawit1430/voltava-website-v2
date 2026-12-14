@@ -75,7 +75,7 @@ export default function Header() {
     <MotionConfig reducedMotion="user">
       <header ref={rootRef} className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${open ? styles.open : ""}`}>
         <div className={styles.bar}>
-          <Link href="/" className={styles.brand} aria-label="Voltava Energy Systems, home">
+          <Link href="/" className={styles.brand} aria-label="Voltava Energy, home">
             <Logo variant="lockup" className={styles.logo} />
           </Link>
 

@@ -5,23 +5,23 @@
 
 :root {
   /* Surfaces & text */
-  --bg: #f7f9f6;
-  --bg-mint: #edf5e8;
+  --bg: #f7fafc;
+  --bg-mint: #eaf5f6;
   --surface: #ffffff;
-  --ink: #0a1410;
-  --ink-2: #3a4a42;
-  --muted: #5f7066; /* DESIGN.md says #68786F, which is 4.4:1 on --bg; darkened to clear 4.5:1 on --bg and --bg-mint */
-  --line: rgba(10, 20, 16, 0.09);
-  --line-2: rgba(10, 20, 16, 0.18);
+  --ink: #081941;
+  --ink-2: #344760;
+  --muted: #50647a;
+  --line: rgba(8, 25, 65, 0.09);
+  --line-2: rgba(8, 25, 65, 0.18);
 
   /* Brand */
-  --volt: #7ce82f;
-  --volt-soft: #ddf7c4;
-  --green: #2f7d14;
-  --green-deep: #123d1a;
+  --volt: #00c5a4;
+  --volt-soft: #d3f6ef;
+  --green: #006b60;
+  --green-deep: #073f48;
   --blue: #0b2a6f;
   --blue-soft: #e4ecfb;
-  --screen: #07120e;
+  --screen: #061430;
   --warn: #f5a524;
   --danger: #e5484d;
 
@@ -32,10 +32,10 @@
   --r-xl: 32px;
   --r-pill: 999px;
 
-  /* Green-tinted, layered shadows (never grey-black) */
-  --shadow: 0 1px 2px rgba(10, 40, 20, 0.06), 0 14px 40px -14px rgba(10, 60, 20, 0.18);
-  --shadow-lift: 0 2px 4px rgba(10, 40, 20, 0.06), 0 30px 60px -20px rgba(10, 60, 20, 0.3);
-  --glow: 0 10px 28px -8px rgba(80, 200, 20, 0.55);
+  /* Navy-tinted, layered shadows (never grey-black) */
+  --shadow: 0 1px 2px rgba(8, 25, 65, 0.06), 0 14px 40px -14px rgba(11, 45, 80, 0.18);
+  --shadow-lift: 0 2px 4px rgba(8, 25, 65, 0.06), 0 30px 60px -20px rgba(11, 45, 80, 0.3);
+  --glow: 0 10px 28px -8px rgba(0, 166, 146, 0.55);
 
   /* Motion */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -70,7 +70,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(10, 20, 16, 0.28) transparent;
+  scrollbar-color: rgba(8, 25, 65, 0.28) transparent;
 }
 
 body {
@@ -171,7 +171,7 @@ strong {
   color: var(--ink);
 }
 
-/* Focus: ink ring sandwiched between lime, readable on light and dark surfaces */
+/* Focus: ink ring sandwiched between teal rings, readable on light and dark surfaces */
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
@@ -245,7 +245,7 @@ strong {
   height: 8px;
   border-radius: 2px;
   background: var(--volt);
-  box-shadow: 0 0 0 3px var(--volt-soft), 0 0 14px rgba(124, 232, 47, 0.7);
+  box-shadow: 0 0 0 3px var(--volt-soft), 0 0 14px rgba(0, 197, 164, 0.7);
 }
 
 .display {
@@ -400,12 +400,12 @@ strong {
 
   .btn-primary:hover {
     background: color-mix(in srgb, var(--volt) 82%, #fff);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 16px 36px -10px rgba(80, 200, 20, 0.7);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 16px 36px -10px rgba(0, 166, 146, 0.7);
   }
 
   .btn-dark:hover {
-    background: #17251e;
-    box-shadow: 0 16px 32px -12px rgba(10, 20, 16, 0.55);
+    background: #163264;
+    box-shadow: 0 16px 32px -12px rgba(8, 25, 65, 0.55);
   }
 
   .btn-ghost:hover {
@@ -434,7 +434,7 @@ strong {
   align-items: center;
   gap: 8px;
   padding: 7px 12px;
-  border: 1px solid rgba(47, 125, 20, 0.2);
+  border: 1px solid rgba(0, 107, 96, 0.2);
   border-radius: var(--r-pill);
   background: var(--volt-soft);
   font-family: var(--font-mono);
@@ -464,7 +464,7 @@ a.card,
   a.card:hover,
   .card.lift:hover {
     transform: translateY(-4px);
-    border-color: rgba(47, 125, 20, 0.28);
+    border-color: rgba(0, 107, 96, 0.28);
     box-shadow: var(--shadow-lift);
   }
 }

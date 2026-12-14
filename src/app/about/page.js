@@ -10,7 +10,7 @@ import SectionHead from "@/components/ui/SectionHead";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import VideoLoop from "@/components/ui/VideoLoop";
 import { aboutPage as a } from "@/data/pages";
-import { contact, pageSeo, taglines, values } from "@/data/site";
+import { contact, pageSeo, taglines, values, ogDefault } from "@/data/site";
 import styles from "./about.module.css";
 
 const { title, description } = pageSeo.about;
@@ -19,7 +19,7 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/about" },
-  openGraph: { title, description, url: "/about", siteName: "Voltava Energy Systems", locale: "en_IN", type: "website" },
+  openGraph: { title, description, url: "/about", siteName: "Voltava Energy Systems", locale: "en_IN", type: "website", images: ogDefault },
 };
 
 // The business-card values carry no icon in the data, so they get one here

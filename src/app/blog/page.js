@@ -1,154 +1,90 @@
-import Image from "next/image";
-import Link from "next/link";
-import CtaBand from "@/components/ui/CtaBand";
-import Frame from "@/components/ui/Frame";
-import Icon from "@/components/ui/Icon";
-import PageHero from "@/components/ui/PageHero";
+import FeaturedCarousel from "@/components/blog/FeaturedCarousel";
+import PostCard from "@/components/blog/PostCard";
 import Reveal from "@/components/ui/Reveal";
+import TestRideCTA from "@/components/scooters/TestRideCTA";
+import JsonLd from "@/components/seo/JsonLd";
 import { blogPage as b } from "@/data/pages";
-import { contact, pageSeo } from "@/data/site";
+import { pageSeo, seo } from "@/data/site";
+import { abs, breadcrumbs } from "@/lib/seo";
 import styles from "./blog.module.css";
 
 const { title, description } = pageSeo.blog;
+const live = b.posts.filter((p) => !p.comingSoon).sort((x, y) => y.isoDate.localeCompare(x.isoDate));
+const soon = b.posts.filter((p) => p.comingSoon);
 
 export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/blog" },
-  openGraph: { title, description, url: "/blog", siteName: "Voltava Energy Systems", locale: "en_IN", type: "website" },
+  openGraph: { title, description, url: "/blog", siteName: seo.siteName, locale: seo.locale, type: "website", images: [{ url: live[0].og, width: 1200, height: 630, alt: live[0].title }] },
+  twitter: { card: "summary_large_image", title, description, images: [live[0].og] },
 };
 
-// Categories carry no icon in the data
-const CATEGORY_ICON = {
-  "Company Vision": "Compass",
-  "Battery Technology": "Battery",
-  "Charging Systems": "Plug",
-  "Fleet Analytics": "Activity",
-  "ESS Systems": "Sun",
-  "Engineering Insights": "CircuitBoard",
+const blogLd = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "Voltava Journal",
+  url: abs("/blog"),
+  inLanguage: "en-IN",
+  blogPost: live.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: abs(p.href), datePublished: p.isoDate })),
 };
-
-const live = b.posts.filter((p) => !p.comingSoon);
-const soon = b.posts.filter((p) => p.comingSoon);
-const [featured] = live;
 
 export default function BlogPage() {
   return (
     <>
-      <PageHero
-        eyebrow={b.hero.eyebrow}
-        title={b.hero.title}
-        text={b.hero.text}
-        actions={
-          // static tags, deliberately not filters
-          <div className={styles.topicsWrap}>
-            <p id="topics-label" className={styles.topicsLabel}>
-              Topics
+      <JsonLd data={[blogLd, breadcrumbs([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])]} />
+      <FeaturedCarousel posts={live} />
+
+      {/* giant ghost word behind the intro, after the "Plant." layout reference */}
+      <section className={styles.intro} aria-label="About the journal">
+        <span className={styles.ghost} aria-hidden="true">
+          Journal
+        </span>
+        <div className={`container ${styles.introInner}`}>
+          <Reveal className={styles.introCopy}>
+            <p className="eyebrow">The Voltava Journal</p>
+            <h2 className={styles.introTitle}>
+              Notes from <em>battery people</em>.
+            </h2>
+            <p className={styles.introText}>
+              Plain-language guides on electric scooters, batteries, charging and the rules, written by the engineers who design battery electronics in
+              Delhi NCR.
             </p>
-            <ul className={styles.topics} aria-labelledby="topics-label">
-              {b.categories.map((c) => (
-                <li key={c}>
-                  <Icon name={CATEGORY_ICON[c]} size={16} />
-                  {c}
-                </li>
-              ))}
-            </ul>
-          </div>
-        }
-      />
-
-      {/* 01 / latest */}
-      <section className={`section ${styles.latest}`}>
-        <div className="container">
-          <Reveal as="p" className={`eyebrow ${styles.latestLabel}`}>
-            01 / Latest
           </Reveal>
-
-          {featured && (
-            <Reveal>
-              <Frame as="article" label="FEATURED" className={styles.featured}>
-                <div className={styles.media}>
-                  <Image
-                    src={featured.image}
-                    alt={`Illustration: ${featured.title}`}
-                    width={1024}
-                    height={1024}
-                    sizes="(min-width: 1000px) 520px, (min-width: 640px) 80vw, 92vw"
-                    className={styles.img}
-                  />
-                </div>
-                <div className={styles.body}>
-                  <p className={styles.cat}>
-                    <Icon name={CATEGORY_ICON[featured.category]} size={14} />
-                    {featured.category}
-                  </p>
-                  <h3 className={styles.featuredTitle}>
-                    {/* stretched link: the whole card is one target */}
-                    <Link href={featured.href} className={styles.stretch}>
-                      {featured.title}
-                    </Link>
-                  </h3>
-                  <p className={styles.excerpt}>{featured.excerpt}</p>
-                  <ul className={styles.meta}>
-                    <li>
-                      <Icon name="Calendar" size={15} />
-                      <time dateTime={featured.isoDate}>{featured.date}</time>
-                    </li>
-                    <li>
-                      <Icon name="Clock" size={15} />
-                      {featured.readTime} read
-                    </li>
-                  </ul>
-                  <span className={styles.read} aria-hidden="true">
-                    {b.readLabel} article
-                    <span className={styles.readArrow}>
-                      <Icon name="ArrowRight" size={16} />
-                    </span>
-                  </span>
-                </div>
-              </Frame>
-            </Reveal>
-          )}
-
-          {soon.length > 0 && (
-            <>
-              <p className={`eyebrow ${styles.soonLabel}`}>02 / {b.comingSoonLabel}</p>
-              <ul className={styles.soonGrid}>
-                {soon.map((p, i) => (
-                  <Reveal as="li" key={p.id} i={i}>
-                    {/* not a link: there is no page yet */}
-                    <article className={styles.soon}>
-                      <div className={styles.soonTop}>
-                        <span className={styles.soonIcon}>
-                          <Icon name={CATEGORY_ICON[p.category]} size={22} />
-                        </span>
-                        <span className={styles.tag}>
-                          <i aria-hidden="true" />
-                          {b.comingSoonLabel}
-                        </span>
-                      </div>
-                      <p className={styles.cat}>{p.category}</p>
-                      <h3 className={styles.soonTitle}>{p.title}</h3>
-                      <p className={styles.excerpt}>{p.excerpt}</p>
-                    </article>
-                  </Reveal>
-                ))}
-              </ul>
-            </>
-          )}
+          <ul className={styles.topics} aria-label="Topics">
+            {b.categories.map((c, n) => (
+              <li key={c}>
+                <span>{String(n + 1).padStart(2, "0")}</span>
+                {c}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <CtaBand
-        title="Questions about batteries, charging or storage?"
-        text="Tell us about your pack, vehicle or site and our engineers will point you to the right electronics."
-        primary={{ label: "Talk to Our Team", href: "/contact" }}
-        secondary={{ label: "Explore Products", href: "/products" }}
-        lines={[
-          { label: "Email", value: contact.email.display, href: contact.email.href },
-          { label: "WhatsApp", value: contact.whatsapp.display, href: contact.whatsapp.href },
-        ]}
-      />
+      <section className={styles.list} aria-label="All articles">
+        <div className="container">
+          <div className={styles.listHead}>
+            <p className="eyebrow">
+              {String(live.length).padStart(2, "0")} articles · {String(soon.length).padStart(2, "0")} coming soon
+            </p>
+          </div>
+          <ul className={styles.grid}>
+            {live.map((p, n) => (
+              <Reveal as="li" key={p.id} i={n} className={n === 0 ? styles.wide : undefined}>
+                <PostCard post={p} big={n === 0} />
+              </Reveal>
+            ))}
+            {soon.map((p, n) => (
+              <Reveal as="li" key={p.id} i={live.length + n}>
+                <PostCard post={p} />
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <TestRideCTA />
     </>
   );
 }

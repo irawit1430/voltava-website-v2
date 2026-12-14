@@ -1,0 +1,204 @@
+/* One panel per scene. The scene sets: panel background, text colour, tile glass and the accent-word style. */
+
+.section {
+  padding-block: 0 clamp(40px, 5vw, 72px);
+  background: var(--bg);
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 8px;
+  opacity: 0.5;
+}
+.crumbs a:hover {
+  color: var(--ink);
+}
+.crumbs [aria-current] {
+  color: var(--ink-2);
+}
+
+.panel {
+  --fg: #fff;
+  --fg-2: rgba(255, 255, 255, 0.92);
+  --tile: rgba(255, 255, 255, 0.2);
+  --tile-bd: rgba(255, 255, 255, 0.5);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(32px, 5vw, 72px) clamp(24px, 5vw, 72px) clamp(150px, 20vw, 280px);
+  border-radius: 36px;
+  color: var(--fg);
+  background: linear-gradient(180deg, #4f9be8 0%, #8cc4f4 100%);
+  box-shadow: var(--shadow-lift);
+}
+
+.section[data-scene="dusk"] .panel {
+  background: linear-gradient(180deg, #1b2a78 0%, #5a4aa8 55%, #e58fb0 100%);
+}
+.section[data-scene="clay"] .panel,
+.section[data-scene="paper"] .panel {
+  --fg: var(--ink);
+  --fg-2: var(--ink-2);
+  --tile: rgba(255, 255, 255, 0.6);
+  --tile-bd: rgba(10, 20, 16, 0.12);
+}
+.section[data-scene="clay"] .panel {
+  background: linear-gradient(180deg, #f1e8db 0%, #e4d6c3 100%);
+}
+.section[data-scene="paper"] .panel {
+  background: linear-gradient(180deg, #f4f6f8 0%, #dfe4ea 100%);
+}
+
+.cloud {
+  position: absolute;
+  z-index: -1;
+  top: 8%;
+  right: 6%;
+  width: clamp(160px, 22%, 300px);
+  height: auto;
+  opacity: 0.9;
+}
+
+.ground {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(120px, 17vw, 240px);
+}
+.groundImg {
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  text-wrap: balance;
+}
+
+/* the accent word, in the style of the scene */
+.word {
+  padding-inline: 0.04em;
+}
+.section[data-scene="sea"] .word {
+  color: var(--volt);
+}
+.section[data-scene="dusk"] .word {
+  font-family: var(--nf-script), cursive;
+  font-weight: 400;
+  font-size: 1.35em;
+  letter-spacing: 0;
+  color: #ffd9a3;
+}
+.section[data-scene="clay"] .word {
+  background: linear-gradient(transparent 62%, var(--volt) 62% 92%, transparent 92%);
+}
+.section[data-scene="paper"] .word {
+  color: #1b2a5c;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  gap: 12px 40px;
+  margin: 0;
+}
+.facts dt {
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.facts dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 600;
+}
+.facts i {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--tile-bd);
+  border-radius: 50%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tile {
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--tile-bd);
+  border-radius: 24px;
+  background-color: var(--tile);
+  background-repeat: no-repeat;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -22px rgba(10, 30, 70, 0.55);
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+.tiles li:hover .tile {
+  transform: translateY(-8px) rotate(-1.2deg);
+  box-shadow: 0 28px 50px -22px rgba(10, 30, 70, 0.6);
+}
+.tiles li:nth-child(2) {
+  margin-top: 28px;
+}
+
+@media (max-width: 900px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .tiles {
+    gap: 8px;
+  }
+  .tile {
+    border-radius: 16px;
+  }
+}

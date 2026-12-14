@@ -1,12 +1,12 @@
 // Site-wide facts: brand, taglines, contact, navigation, footer, SEO.
 // Plain data only (no JSX, no icon imports). Icon fields are lucide-react names as strings.
 import { productList } from "./products.js";
-import { solutionsPage } from "./pages.js";
+import { scooters } from "./scooters.js";
 
 export const brand = {
-  name: "Voltava Energy Systems",
+  name: "Voltava Energy",
   short: "Voltava",
-  legalName: "Voltava Energy Systems Pvt. Ltd.",
+  legalName: "Voltava Energy System Private Limited",
   url: "https://voltava.in",
   descriptor: "Smart energy electronics for EV, charging and ESS",
 };
@@ -47,9 +47,9 @@ export const liveSocials = socials.filter((s) => s.href);
 export const nav = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
-  { label: "Solutions", href: "/solutions" },
   { label: "Technology", href: "/technology" },
   { label: "Industries", href: "/industries" },
+  { label: "Scooters", href: "/scooters" },
   { label: "About Us", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
@@ -69,8 +69,11 @@ export const footer = {
       ],
     },
     {
-      title: "Solutions",
-      links: solutionsPage.items.map((s) => ({ label: s.title, href: `/solutions#${s.id}` })),
+      title: "Scooters",
+      links: [
+        ...scooters.map((s) => ({ label: `Voltava ${s.name}`, href: `/scooters/${s.slug}` })),
+        { label: "Book a Test Ride", href: "/contact?interest=test-ride" },
+      ],
     },
     {
       title: "Company",
@@ -85,8 +88,8 @@ export const footer = {
       title: "Resources",
       links: [
         { label: "Technology", href: "/technology" },
+        { label: "Solutions", href: "/solutions" },
         { label: "Industries", href: "/industries" },
-        { label: "Blog", href: "/blog" },
         { label: "Support", href: "/contact" },
       ],
     },
@@ -115,12 +118,20 @@ export const seo = {
   ],
 };
 
+// Share card used by every page that has no image of its own (1200x630)
+export const ogDefault = [{ url: "/media/og/og-default.jpg", width: 1200, height: 630, alt: "Voltava Energy" }];
+
 // title <= 60 chars, description <= 155 chars. Titles already include the brand: do not add a template.
 export const pageSeo = {
   home: {
-    title: "Voltava | Smart BMS India, EV Charging & ESS Electronics",
+    title: "Voltava Energy | Battery Storage, Smart BMS and Cloud",
     description:
-      "Voltava builds smart BMS, EV charging electronics, ESS controllers and fleet battery analytics. Energy electronics from Delhi NCR for India and beyond.",
+      "Explore Voltava’s planned LFP storage, smart BMS and battery cloud. Compare electricity costs or discuss a dealer or export pilot in India.",
+  },
+  scooters: {
+    title: "Voltava Electric Scooters | CITY, LITE, CARGO, MAX",
+    description:
+      "Compare Voltava electric scooters: CITY for commuting, LITE for easy riding, CARGO for deliveries and MAX for comfort. Book a test ride in Delhi NCR.",
   },
   products: {
     title: "Smart BMS, EV Charger & ESS Products | Voltava",
@@ -148,9 +159,9 @@ export const pageSeo = {
       "Voltava is an Indian energy electronics company building smart BMS, charging and ESS electronics. Product-first, reliability-led engineering.",
   },
   blog: {
-    title: "Blog & Insights on Batteries, Charging & ESS | Voltava",
+    title: "Voltava Journal: Electric Scooters, Batteries & BMS",
     description:
-      "Engineering insights on Battery Management Systems, Active Balance BMS, EV charging electronics, ESS BMS and fleet battery analytics from Voltava.",
+      "Plain-language guides to electric scooters, running costs, low-speed rules, batteries, BMS and charging, from battery engineers in Delhi NCR.",
   },
   careers: {
     title: "Careers at Voltava | Embedded & Power Electronics",

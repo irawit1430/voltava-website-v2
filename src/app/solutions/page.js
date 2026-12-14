@@ -6,7 +6,7 @@ import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import { cta } from "@/data/home";
 import { solutionsPage as page } from "@/data/pages";
-import { pageSeo, seo } from "@/data/site";
+import { pageSeo, seo, ogDefault } from "@/data/site";
 import IndexCard from "./IndexCard";
 import SolutionVisual from "./SolutionVisual";
 import s from "./solutions.module.css";
@@ -17,8 +17,8 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/solutions" },
-  openGraph: { title, description, url: "/solutions", siteName: seo.siteName, locale: seo.locale, type: "website" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { title, description, url: "/solutions", siteName: seo.siteName, locale: seo.locale, type: "website", images: ogDefault },
+  twitter: { card: "summary_large_image", title, description, images: ogDefault },
 };
 
 export default function SolutionsPage() {
