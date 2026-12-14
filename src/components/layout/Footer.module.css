@@ -4,7 +4,7 @@
   padding-top: clamp(56px, 7vw, 96px);
   border-top: 1px solid var(--line);
   background: var(--bg-mint);
-  background-image: radial-gradient(60% 80% at 100% 0%, rgba(124, 232, 47, 0.16), transparent 70%);
+  background-image: radial-gradient(60% 80% at 100% 0%, rgba(0, 197, 164, 0.16), transparent 70%);
 }
 
 .inner {
@@ -156,7 +156,7 @@
 
 a.contactItem:hover {
   background: var(--surface);
-  border-color: rgba(47, 125, 20, 0.3);
+  border-color: rgba(0, 107, 96, 0.3);
 }
 
 @media (hover: hover) {

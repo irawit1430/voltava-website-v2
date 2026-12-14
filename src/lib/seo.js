@@ -39,7 +39,7 @@ export const website = {
   "@id": `${U}/#website`,
   url: `${U}/`,
   name: brand.short,
-  alternateName: [brand.name, "Voltava Electric Scooters"],
+  alternateName: [brand.name, "Voltava Energy System Private Limited"],
   inLanguage: "en-IN",
   publisher: { "@id": ORG_ID },
 };

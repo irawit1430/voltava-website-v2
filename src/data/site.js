@@ -4,9 +4,9 @@ import { productList } from "./products.js";
 import { scooters } from "./scooters.js";
 
 export const brand = {
-  name: "Voltava Energy Systems",
+  name: "Voltava Energy",
   short: "Voltava",
-  legalName: "Voltava Energy Systems Pvt. Ltd.",
+  legalName: "Voltava Energy System Private Limited",
   url: "https://voltava.in",
   descriptor: "Smart energy electronics for EV, charging and ESS",
 };
@@ -46,10 +46,10 @@ export const liveSocials = socials.filter((s) => s.href);
 
 export const nav = [
   { label: "Home", href: "/" },
-  { label: "Scooters", href: "/scooters" },
   { label: "Products", href: "/products" },
   { label: "Technology", href: "/technology" },
   { label: "Industries", href: "/industries" },
+  { label: "Scooters", href: "/scooters" },
   { label: "About Us", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
@@ -119,14 +119,14 @@ export const seo = {
 };
 
 // Share card used by every page that has no image of its own (1200x630)
-export const ogDefault = [{ url: "/media/og/og-default.jpg", width: 1200, height: 630, alt: "Voltava Energy Systems" }];
+export const ogDefault = [{ url: "/media/og/og-default.jpg", width: 1200, height: 630, alt: "Voltava Energy" }];
 
 // title <= 60 chars, description <= 155 chars. Titles already include the brand: do not add a template.
 export const pageSeo = {
   home: {
-    title: "Voltava | Electric Scooters from Delhi NCR",
+    title: "Voltava Energy | Battery Storage, Smart BMS and Cloud",
     description:
-      "Meet the Voltava electric scooters: CITY, LITE, CARGO and MAX. Built by a Delhi NCR battery electronics company. Book a test ride.",
+      "Explore Voltava’s planned LFP storage, smart BMS and battery cloud. Compare electricity costs or discuss a dealer or export pilot in India.",
   },
   scooters: {
     title: "Voltava Electric Scooters | CITY, LITE, CARGO, MAX",
