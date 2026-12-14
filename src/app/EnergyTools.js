@@ -61,7 +61,7 @@ export function Showcase() {
         </div>
         <figure className={s.visual}>
           <Image
-            src={"/media/hero/" + image + ".webp"}
+            src={"/media/hero/" + image + ".webp?v=energy2"}
             alt={alt}
             width={1100}
             height={904}

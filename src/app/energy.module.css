@@ -3,8 +3,8 @@
   background:
     radial-gradient(
       ellipse at 80% 52%,
-      #d9f7ad 0%,
-      #f2f9e9 34%,
+      #cef5ef 0%,
+      #eef8fa 34%,
       transparent 63%
     ),
     var(--bg);
@@ -61,7 +61,7 @@
   border-radius: 999px;
 }
 .cta:hover {
-  background: #96fc48;
+  background: #34dbc0;
 }
 .visual {
   text-align: center;
@@ -101,8 +101,8 @@
   padding: 96px 0;
 }
 .cloud {
-  background: #081e16;
-  color: #d1e4da;
+  background: #081941;
+  color: #d5e5f3;
 }
 .wrap h2 {
   font-size: clamp(36px, 4vw, 62px);
