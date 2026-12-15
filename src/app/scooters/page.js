@@ -29,7 +29,7 @@ export default function ScootersPage() {
         text="CITY for the commute, LITE for easy riding, CARGO for deliveries and MAX for comfort."
         actions={
           <>
-            <Button href="/contact?interest=test-ride">Book a test ride</Button>
+            <Button href="/contact?interest=test-ride">Ask about a test ride</Button>
             <Button href="#city" variant="ghost">
               Meet the range
             </Button>

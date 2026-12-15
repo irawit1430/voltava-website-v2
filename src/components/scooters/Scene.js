@@ -2,7 +2,7 @@
  * Scene: the layered backdrop of one scooter, split in two parts so the rider can stand between them.
  *   SceneBack  (z 1)  bg -> clouds -> ghost model name -> ground
  *   SceneFront (z 6)  the ground's flowery bottom edge, drawn in FRONT of the wheels
- * Props: m (item of @/data/scooters; m.scene picks the art style in `scenes`), fade (cross-fade in, used when switching models), priority (LCP image).
+ * Props: m (item of src/data/scooters; m.scene picks the art style in `scenes`), fade (cross-fade in, used when switching models), priority (LCP image).
  * Clouds carry data-cloud: ScooterHero lets visitors drag them (offset in --gx / --gy). Server-safe (no hooks). Layers move by their own depth through the --mx / --my / --sy variables set on the stage (see ScooterHero).
  */
 import Image from "next/image";

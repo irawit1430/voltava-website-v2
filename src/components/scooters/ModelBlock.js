@@ -1,6 +1,6 @@
 /**
  * ModelBlock: one scooter on /scooters (id = slug, so /scooters#city works). Tinted stage with the ghost name + cutout, copy beside it.
- * Props: s (item of @/data/scooters), flip (stage on the right at >= 900px). Server component.
+ * Props: s (item of src/data/scooters), flip (stage on the right at >= 900px). Server component.
  */
 import Image from "next/image";
 import Button from "@/components/ui/Button";
@@ -45,7 +45,7 @@ export default function ModelBlock({ s, flip = false }) {
         <div className={styles.actions}>
           <Button href={`/scooters/${s.slug}`}>Explore {s.name}</Button>
           <Button href="/contact?interest=test-ride" variant="ghost">
-            Book a test ride
+            Ask about a test ride
           </Button>
         </div>
       </Reveal>

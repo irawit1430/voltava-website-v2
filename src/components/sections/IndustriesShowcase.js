@@ -57,7 +57,7 @@ export default function IndustriesShowcase({ items }) {
         {items.map((it, i) => (
           <button
             key={it.slug}
-            ref={(el) => (tabs.current[i] = el)}
+            ref={(el) => { tabs.current[i] = el; }}
             id={`ind-tab-${it.slug}`}
             type="button"
             role="tab"

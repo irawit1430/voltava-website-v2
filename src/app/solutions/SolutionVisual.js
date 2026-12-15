@@ -1,7 +1,7 @@
 /**
  * SolutionVisual: one distinctive "plate" per solution block (keyed by solution id).
  * Server component. Product renders use ProductImage (multiply on the soft stage); the fleet plate reuses the
- * clearly-labelled sample data from @/data/home; the storage plate is a small energy-flow diagram (CSS-animated, static under reduced motion).
+ * clearly-labelled sample data from src/data/home; the storage plate is a small energy-flow diagram (CSS-animated, static under reduced motion).
  */
 import Image from "next/image";
 import Frame from "@/components/ui/Frame";

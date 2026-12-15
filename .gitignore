@@ -82,3 +82,7 @@ pglite-debug.log
 /technology.html
 /technology.txt
 /technology/
+firebase-debug*.log
+firestore-debug*.log
+functions/node_modules/
+functions/.secret.local

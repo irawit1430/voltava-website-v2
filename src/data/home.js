@@ -8,7 +8,7 @@ import { blogPage } from "./pages.js";
 /* ------------------------------------------------------------ 1. Hero */
 
 export const hero = {
-  eyebrow: "Voltava Energy Systems · Delhi NCR, India",
+  eyebrow: "Voltava Energy · Delhi NCR, India",
   headline: { lead: "Intelligence That Powers", accent: "Electrification" },
   subheadline: "Smart energy electronics for EV, charging and ESS.",
   body: "We develop battery management systems, charging infrastructure and energy storage electronics for India and beyond.",

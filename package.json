@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "deploy": "next build && npx gh-pages -d out --dotfiles"
+    "deploy": "next build && npx gh-pages -d out --dotfiles",
+    "typecheck": "tsc -p jsconfig.json && tsc --allowJs --checkJs --noEmit --skipLibCheck --target es2022 --module nodenext --moduleResolution nodenext functions/*.js",
+    "test": "python tests/release.py",
+    "test:enquiries": "node --test functions/enquiry.test.js"
   },
   "dependencies": {
     "firebase": "^12.13.0",
@@ -18,7 +21,11 @@
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9",
-    "eslint-config-next": "16.2.6"
+    "eslint-config-next": "16.2.6",
+    "typescript": "5.9"
   }
 }

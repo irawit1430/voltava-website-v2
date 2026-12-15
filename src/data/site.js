@@ -131,12 +131,12 @@ export const pageSeo = {
   scooters: {
     title: "Voltava Electric Scooters | CITY, LITE, CARGO, MAX",
     description:
-      "Compare Voltava electric scooters: CITY for commuting, LITE for easy riding, CARGO for deliveries and MAX for comfort. Book a test ride in Delhi NCR.",
+      "Compare planned Voltava electric scooters: CITY for commuting, LITE for easy riding, CARGO for deliveries and MAX for comfort. Ask about a test ride in Delhi NCR.",
   },
   products: {
     title: "Smart BMS, EV Charger & ESS Products | Voltava",
     description:
-      "Explore Voltava's Battery Management System range: 72V Active Balance BMS, 48V ESS BMS, battery telematics, DC fast charger electronics and EMS controller.",
+      "Explore Voltava's planned range of 72V Active Balance BMS, 48V ESS BMS, battery telematics, DC fast charger electronics and EMS controller.",
   },
   solutions: {
     title: "EV, Fleet, ESS & Charging Solutions | Voltava",
@@ -166,7 +166,7 @@ export const pageSeo = {
   careers: {
     title: "Careers at Voltava | Embedded & Power Electronics",
     description:
-      "Join Voltava in Delhi NCR. Openings for embedded, power electronics, cloud and field application engineers building smart BMS and energy electronics.",
+      "Explore potential roles at Voltava for embedded, power electronics, cloud and field application engineers building smart BMS and energy electronics.",
   },
   contact: {
     title: "Contact Voltava | Talk to Our Engineering Team",

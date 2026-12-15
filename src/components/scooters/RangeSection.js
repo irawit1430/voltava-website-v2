@@ -1,6 +1,6 @@
 /**
  * RangeSection (home 01): the four scooters as tall rounded cards, each with its giant ghost name behind the cutout.
- * Server component. Data: scooters in @/data/scooters. Each card links to its block on /scooters.
+ * Server component. Data: scooters in src/data/scooters. Each card links to its block on /scooters.
  */
 import Image from "next/image";
 import Link from "next/link";

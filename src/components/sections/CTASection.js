@@ -1,7 +1,7 @@
 /**
  * CTASection (home 10): the closing moment. A big lime panel with generous type, direct-contact chips and the Voltava V used as a
  * window: the macro-PCB loop plays inside the mark (CSS mask from /brand/voltava-mark.svg). Server component (VideoLoop and Reveal are
- * client islands). Data: cta in @/data/home, contact.address in @/data/site. Ink on lime throughout (>= 4.5:1).
+ * client islands). Data: cta in src/data/home, contact.address in src/data/site. Ink on lime throughout (>= 4.5:1).
  */
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";

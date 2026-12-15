@@ -216,7 +216,7 @@ function Charger() {
         <Gauge value={68} label="VEHICLE SOC" size={108} />
       </Tile>
       {CHARGER.stats.map(([label, value, unit, trend]) => (
-        <Stat key={label} label={label} value={value} unit={unit} trend={trend} />
+        <Stat key={String(label)} label={label} value={value} unit={unit} trend={trend} />
       ))}
       <Rows label="Session details" rows={CHARGER.details} />
     </div>

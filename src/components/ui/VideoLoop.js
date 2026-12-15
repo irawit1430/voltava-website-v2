@@ -12,7 +12,7 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./VideoLoop.module.css";
 
-export default function VideoLoop({ src, poster, className = "", alt }) {
+export default function VideoLoop({ src, poster, className = "", alt = "" }) {
   const boxRef = useRef(null);
   const videoRef = useRef(null);
   const [ready, setReady] = useState(false); // true once frames are actually playing

@@ -2,7 +2,7 @@
 
 /**
  * PickYourRide (home 03): "What will you ride for?" Four answers, one recommended scooter.
- * Client island (one piece of state). Answers are the scooters' own `forWho` lines from @/data/scooters.
+ * Client island (one piece of state). Answers are the scooters' own `forWho` lines from src/data/scooters.
  */
 import { useState } from "react";
 import Image from "next/image";
@@ -65,7 +65,7 @@ export default function PickYourRide() {
                 <h3 className={styles.name}>Voltava {m.name}</h3>
                 <p className={styles.blurb}>{m.blurb}</p>
                 <div className={styles.actions}>
-                  <Button href="/contact?interest=test-ride">Book a test ride</Button>
+                  <Button href="/contact?interest=test-ride">Ask about a test ride</Button>
                   <Button href={`/scooters/${m.slug}`} variant="ghost">
                     See {m.name}
                   </Button>

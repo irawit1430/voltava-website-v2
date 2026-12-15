@@ -53,7 +53,7 @@ export default function Sparkline({
   ]);
   const line = smooth(pts);
   const last = pts[pts.length - 1];
-  const areaColor = fill === true ? "currentColor" : fill;
+  const areaColor = typeof fill === "string" ? fill : "currentColor";
   const name = label || `Trend from ${vals[0]} to ${vals[vals.length - 1]}`;
 
   return (

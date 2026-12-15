@@ -37,10 +37,9 @@ with sync_playwright() as pw:
         if route.request.method=='POST':
             calls.append(route.request.post_data_json['interest'])
         route.fulfill(json={'success':True},headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
-    # Allow intercepted fetches despite preview-only CSP.
-    p=browser.new_page(bypass_csp=True)
+    p=browser.new_page(reduced_motion='reduce')
     p.set_default_timeout(4000)
-    p.route('https://api.web3forms.com/**',intercept)
+    p.route('**/api/enquiries',intercept)
     for topic in ['OEM Partnership','Dealer','BESS','Careers','Business Partnership']:
         p.goto(base+'/contact?interest='+topic.split()[-1 if topic.startswith('Business') else 0])
         p.wait_for_function("document.querySelector('select').value!==''")

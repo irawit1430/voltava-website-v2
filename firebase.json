@@ -6,7 +6,8 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "review/**"
     ],
     "headers": [
       {
@@ -36,6 +37,15 @@
           }
         ]
       }
+    ],
+    "rewrites": [
+      {
+        "source": "/api/enquiries",
+        "function": {
+          "functionId": "submitEnquiry",
+          "region": "asia-south1"
+        }
+      }
     ]
   },
   "emulators": {
@@ -55,6 +65,30 @@
       "enabled": true,
       "port": 4000
     },
-    "singleProjectMode": true
-  }
+    "singleProjectMode": true,
+    "firestore": {
+      "port": 8181
+    },
+    "functions": {
+      "port": 5001
+    }
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "enquiries",
+      "ignore": [
+        "node_modules",
+        ".git",
+        ".secret.local",
+        "*.test.js"
+      ]
+    }
+  ],
+  "firestore": [
+    {
+      "database": "enquiries",
+      "rules": "enquiries.rules"
+    }
+  ]
 }

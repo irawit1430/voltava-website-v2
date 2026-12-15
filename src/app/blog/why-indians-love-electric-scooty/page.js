@@ -72,7 +72,7 @@ const FAQ = [
   },
   {
     q: "Are Voltava scooters low-speed or high-speed?",
-    a: `Specifications, speed, range and pricing for the Voltava CITY, LITE, CARGO and MAX will be shared at launch. Book a test ride or message us on WhatsApp at ${contact.phone.display} to hear first.`,
+    a: `Specifications, speed, range and pricing for the Voltava CITY, LITE, CARGO and MAX will be shared at launch. Ask about a test ride or message us on WhatsApp at ${contact.phone.display} to hear first.`,
   },
 ];
 
@@ -288,7 +288,7 @@ export default function Post() {
       </figure>
 
       <p>
-        This is where Voltava comes from. We did not start by assembling scooter panels. Voltava Energy Systems in Delhi NCR designs{" "}
+        This is where Voltava comes from. We did not start by assembling scooter panels. Voltava Energy in Delhi NCR designs{" "}
         <Link href="/products">battery management systems, chargers and energy-storage electronics</Link>: BMS rated from -20°C to 70°C, with
         over-voltage, under-voltage, over-current, over-temperature and short-circuit protection, and AIS-156 as the compliance target. The CITY, LITE,
         CARGO and MAX grow out of that work. We are, quite literally, <em>battery people</em>.
@@ -321,7 +321,7 @@ export default function Post() {
       </ol>
 
       <p>
-        Specifications, range and launch pricing for the Voltava line-up will be shared at launch. If you would like to feel one first, <Link href="/contact?interest=test-ride" prefetch={false}>book a test ride</Link>{" "}
+        Specifications, range and launch pricing for the Voltava line-up will be shared at launch. If you would like to feel one first, <Link href="/contact?interest=test-ride" prefetch={false}>ask about a test ride</Link>{" "}
         or message us on <a href={contact.whatsapp.href}>WhatsApp at {contact.phone.display}</a>.
       </p>
 
