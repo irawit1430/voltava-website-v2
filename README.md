@@ -1,11 +1,13 @@
-# Voltava Energy Systems — website
+# Voltava Energy — website
 
 Marketing site for [voltava.in](https://voltava.in): smart BMS, EV charging electronics and ESS. Next.js 16 (static export), React 19, CSS Modules, framer-motion.
 
 ## Run
 
 ```bash
-npm install
+npm ci
+npm ci --prefix functions
+npm run typecheck
 npm run dev      # http://localhost:3000
 npm run lint
 npm run build    # static export -> out/
@@ -15,13 +17,7 @@ Stop `npm run dev` before running `npm run build`: they share a font cache and a
 
 ## Deploy (Firebase Hosting)
 
-Project `voltava-1` (see `.firebaserc`), serves `out/` (see `firebase.json`). voltava.in points at it.
-
-```bash
-npm run build
-npx firebase-tools login          # once
-npx firebase-tools deploy --only hosting
-```
+See [release and rollback instructions](RELEASE.md) for Firebase Hosting, the required enquiry service and approval steps.
 
 ## Where things are
 
@@ -39,5 +35,5 @@ npx firebase-tools deploy --only hosting
 - Product images are AI-generated concept renders. Replace `public/media/products/*.webp` and re-cut `public/media/hero/*.webp` when real product photos exist.
 - Numbers tagged **Target** on the home page are goals, not shipped figures. Product "compliance target" rows (AIS-156, CE, IEC 62619, UL 1973) are targets, not certifications.
 - Fleet dashboard values are labelled "Illustrative data".
-- Lead form posts to Web3Forms (public access key, in `src/app/contact/ContactForm.js`).
+- Lead form posts to `/api/enquiries`. Local static exports need the Firebase emulators to process submissions.
 - Animations respect the OS "reduce motion" setting: on Windows turn on Settings > Accessibility > Visual effects > Animation effects.

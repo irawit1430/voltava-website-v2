@@ -1,7 +1,7 @@
 /**
  * ModelDetails: the themed panel under a scooter's hero on /scooters/[slug]. Same art style as the hero (data-scene), made of the scene's own
  * assets: sky colour, one cloud, the ground strip along the bottom, a story line set in the scene's lettering, and three close-up crops of the render.
- * Props: m (item of @/data/scooters). Server component.
+ * Props: m (item of src/data/scooters). Server component.
  */
 import Image from "next/image";
 import Link from "next/link";
@@ -61,7 +61,7 @@ export default function ModelDetails({ m }) {
               </div>
             </dl>
             <div className={styles.actions}>
-              <Button href="/contact?interest=test-ride">Book a test ride</Button>
+              <Button href="/contact?interest=test-ride">Ask about a test ride</Button>
               <Button href="/scooters" variant="ghost">
                 Compare all four
               </Button>

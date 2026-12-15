@@ -2,7 +2,7 @@
 
 /**
  * Openings: expandable role cards (accessible disclosure: button + aria-expanded/aria-controls).
- * Props: openings [{ id, title, team, location, type, text, skills[] }], email (Apply goes to mailto:<email>?subject=Application: <title>), applyLabel.
+ * Props: openings [{ id, title, team, location, type, text, skills[] }], email (Apply goes to mailto:<email>?subject=Career%20enquiry: <title>), applyLabel.
  * Content stays in the DOM when collapsed (visibility:hidden keeps it out of the tab order). A #<role id> hash opens that role.
  */
 import { useEffect, useState } from "react";
@@ -77,7 +77,7 @@ export default function Openings({ openings, email, applyLabel = "Apply" }) {
                       <li key={s}>{s}</li>
                     ))}
                   </ul>
-                  <Button href={`mailto:${email}?subject=Application:%20${encodeURIComponent(o.title)}`} variant="dark" size="sm">
+                  <Button href={`mailto:${email}?subject=Career%20enquiry:%20${encodeURIComponent(o.title)}`} variant="dark" size="sm">
                     {applyLabel}
                     <span className="sr-only"> for {o.title}</span>
                   </Button>

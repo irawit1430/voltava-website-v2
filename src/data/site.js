@@ -31,7 +31,7 @@ export const contact = {
   person: { name: "Gaurav Yashaswee", role: "Founder & CEO", photo: "/media/team/gaurav-yashaswee.webp" },
   phone: { display: "+91 92176 67723", href: "tel:+919217667723" },
   email: { display: "gaurav@voltava.in", href: "mailto:gaurav@voltava.in" },
-  website: { display: "www.voltava.in", href: "https://www.voltava.in" },
+  website: { display: "voltava.in", href: "https://voltava.in" },
   address: { display: "Delhi NCR, India 110070", city: "Delhi NCR", country: "India", postalCode: "110070" },
   whatsapp: { display: "Chat on WhatsApp", href: "https://wa.me/919217667723" },
 };
@@ -106,7 +106,7 @@ export const seo = {
   url: brand.url,
   locale: "en_IN",
   description:
-    "Voltava designs and manufactures smart energy electronics, including BMS, EV charging and ESS, for mobility, energy storage and charging in India and beyond.",
+    "Voltava develops smart energy electronics, including BMS, EV charging and ESS, for mobility, energy storage and charging in India and beyond.",
   keywords: [
     "Smart BMS India",
     "Battery Management System",
@@ -131,12 +131,12 @@ export const pageSeo = {
   scooters: {
     title: "Voltava Electric Scooters | CITY, LITE, CARGO, MAX",
     description:
-      "Compare Voltava electric scooters: CITY for commuting, LITE for easy riding, CARGO for deliveries and MAX for comfort. Book a test ride in Delhi NCR.",
+      "Compare planned Voltava electric scooters: CITY for commuting, LITE for easy riding, CARGO for deliveries and MAX for comfort. Ask about a test ride in Delhi NCR.",
   },
   products: {
     title: "Smart BMS, EV Charger & ESS Products | Voltava",
     description:
-      "Explore Voltava's Battery Management System range: 72V Active Balance BMS, 48V ESS BMS, battery telematics, DC fast charger electronics and EMS controller.",
+      "Explore Voltava's planned range of 72V Active Balance BMS, 48V ESS BMS, battery telematics, DC fast charger electronics and EMS controller.",
   },
   solutions: {
     title: "EV, Fleet, ESS & Charging Solutions | Voltava",
@@ -166,7 +166,7 @@ export const pageSeo = {
   careers: {
     title: "Careers at Voltava | Embedded & Power Electronics",
     description:
-      "Join Voltava in Delhi NCR. Openings for embedded, power electronics, cloud and field application engineers building smart BMS and energy electronics.",
+      "Explore potential roles at Voltava for embedded, power electronics, cloud and field application engineers building smart BMS and energy electronics.",
   },
   contact: {
     title: "Contact Voltava | Talk to Our Engineering Team",

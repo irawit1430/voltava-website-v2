@@ -5,7 +5,7 @@
  */
 import styles from "./SectionHead.module.css";
 
-export default function SectionHead({ index, label, title, lead, align = "left", as: Heading = "h2", className = "" }) {
+export default function SectionHead({ index = undefined, label, title, lead = null, align = "left", as: Heading = /** @type {"h2" | "h3"} */ ("h2"), className = "" }) {
   return (
     <div className={`${styles.head} ${align === "center" ? styles.center : ""} ${className}`}>
       {label && <p className="eyebrow">{index ? `${index} / ${label}` : label}</p>}

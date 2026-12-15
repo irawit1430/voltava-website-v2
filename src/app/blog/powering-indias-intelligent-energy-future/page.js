@@ -109,7 +109,7 @@ export default function BlogPost() {
         India is entering one of the biggest energy transitions in history.
         Electric mobility, battery storage, renewable integration, and smart
         energy infrastructure are no longer future concepts — they are becoming
-        the backbone of modern economies. At Voltava Energy System, we are
+        the backbone of modern economies. At Voltava Energy, we are
         building technology that enables this transformation.
       </p>
       <p className={a.pull}>
@@ -352,7 +352,7 @@ export default function BlogPost() {
         intelligent energy software will increase exponentially.
       </p>
       <p>
-        Voltava Energy System is committed to developing technologies that help
+        Voltava Energy is committed to developing technologies that help
         power this transformation. We are not just building products. We are
         building the foundation for a smarter energy future.
       </p>

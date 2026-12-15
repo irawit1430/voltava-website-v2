@@ -64,7 +64,7 @@ function Sec({ id, tone = "", children }) {
   );
 }
 
-const Head = ({ id, title, lead, className }) => <SectionHead index={num(id)} label={label(id)} title={title} lead={lead} className={className} />;
+const Head = ({ id, title, lead = null, className = "" }) => <SectionHead index={num(id)} label={label(id)} title={title} lead={lead} className={className} />;
 
 export default async function ProductDetailPage({ params }) {
   const { slug } = await params;
@@ -93,12 +93,12 @@ export default async function ProductDetailPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <PageHero
-        eyebrow={`${family.label} / ${family.title}`}
+        eyebrow={`Planned product · ${family.label} / ${family.title}`}
         title={splitTitle(product.title)}
         text={
           <>
             <span className={styles.tagline}>{product.tagline}</span>
-            <span className={styles.overview}>{product.overview}</span>
+            <span className={styles.overview}>{product.overview} Specifications are design targets. Confirm availability and validation status with Voltava before specifying this product.</span>
           </>
         }
         crumbs={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: product.title }]}
@@ -127,7 +127,7 @@ export default async function ProductDetailPage({ params }) {
               id="overview"
               title={
                 <>
-                  Built for <span className="hl">{entry.purpose}</span>
+                  Designed for <span className="hl">{entry.purpose}</span>
                 </>
               }
               lead={family.text}

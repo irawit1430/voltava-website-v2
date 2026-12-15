@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * ScooterHero: layered, parallax hero stage. Every scooter has its own scene (art style, ghost word, copy tone) from @/data/scooters.
- * Props: models (items of @/data/scooters; several = the model switcher on the home page, one = a fixed model),
+ * ScooterHero: layered, parallax hero stage. Every scooter has its own scene (art style, ghost word, copy tone) from src/data/scooters.
+ * Props: models (items of src/data/scooters; several = the model switcher on the home page, one = a fixed model),
  *        product (true on /scooters/[slug]: no switcher, the page <h1> names the scooter).
  * Parallax: pointer position -> --mx / --my (-0.5..0.5), scroll through the stage -> --sy (0..1). Each layer moves by its own
  * depth in CSS (Scene.module.css), so nothing re-renders. Off for prefers-reduced-motion.
@@ -126,7 +126,7 @@ export default function ScooterHero({ models = scooters, product = false }) {
         {/* ---- copy and controls ---- */}
         <div className={styles.copy}>
           <p className={styles.eyebrow}>
-            <i aria-hidden="true" /> {m.forWho}
+            <i aria-hidden="true" /> Planned model · {m.forWho}
           </p>
           <h1 key={m.slug} className={styles.title}>
             {product && <span className="sr-only">Voltava {m.name} electric scooter: </span>}
@@ -143,7 +143,7 @@ export default function ScooterHero({ models = scooters, product = false }) {
           </h1>
           <p className={styles.sub}>{m.blurb}</p>
           <div className={styles.actions}>
-            <Button href="/contact?interest=test-ride">Book a test ride</Button>
+            <Button href="/contact?interest=test-ride">Ask about a test ride</Button>
             {product ? (
               <Link className={styles.glass} href="/scooters">
                 All scooters <Icon name="ArrowRight" size={16} />
@@ -199,7 +199,7 @@ export default function ScooterHero({ models = scooters, product = false }) {
               <Image src={m.image} alt="" width={96} height={88} />
               <p>
                 <b>{m.name}</b>
-                <span>{m.forWho}</span>
+                <span>Planned model · {m.forWho}</span>
               </p>
             </div>
           )}

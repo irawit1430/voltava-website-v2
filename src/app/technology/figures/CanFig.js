@@ -64,7 +64,7 @@ export default function CanFig() {
       {[["3.5 V", LEVEL.hi], ["2.5 V", LEVEL.mid], ["1.5 V", LEVEL.lo]].map(([lab, y]) => (
         <g key={lab}>
           <line x1={X0} y1={y} x2={X0 + BW * BITS.length} y2={y} className={f.lnSoft} strokeDasharray="2 4" />
-          <text x="58" y={y + 3.5} className={`${f.tm} ${f.end}`} style={{ fontSize: "9px" }}>{lab}</text>
+          <text x="58" y={Number(y) + 3.5} className={`${f.tm} ${f.end}`} style={{ fontSize: "9px" }}>{lab}</text>
         </g>
       ))}
       <path d={l} className={f.lnBlue} strokeWidth="2" />

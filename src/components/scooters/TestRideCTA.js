@@ -1,6 +1,6 @@
 /**
  * TestRideCTA (home 05, and the close of /scooters): a sunset-sky panel with the whole line-up standing in a row.
- * Server component. Primary action = test-ride enquiry (contact form preselects "Book a test ride"), second = WhatsApp.
+ * Server component. Primary action = test-ride enquiry (contact form preselects "Ask about a test ride"), second = WhatsApp.
  */
 import Image from "next/image";
 import Link from "next/link";
@@ -12,7 +12,7 @@ import styles from "./TestRideCTA.module.css";
 
 export default function TestRideCTA() {
   return (
-    <section className={styles.section} id="test-ride" aria-label="Book a test ride">
+    <section className={styles.section} id="test-ride" aria-label="Ask about a test ride">
       <div className="container">
         <Reveal y={36} duration={1} className={styles.panel}>
           <Image
@@ -24,10 +24,10 @@ export default function TestRideCTA() {
           />
           <div className={styles.copy}>
             <p className={`eyebrow ${styles.eyebrow}`}>Test ride</p>
-            <h2 className={`h2 ${styles.title}`}>Feel it before you decide.</h2>
+            <h2 className={`h2 ${styles.title}`}>Interested in a future test ride?</h2>
             <div className={styles.actions}>
               <Button href="/contact?interest=test-ride" variant="dark">
-                Book a test ride
+                Ask about a test ride
               </Button>
               <Button href={contact.whatsapp.href} variant="ghost">
                 WhatsApp us

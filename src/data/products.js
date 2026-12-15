@@ -9,7 +9,7 @@ const productData = {
     image: "/media/products/72v-120a-smart-bms.webp",
     seo: {
       title: "72V 120A Smart BMS for E-Rickshaw & Fleet | Voltava",
-      description: "72V 20S Active Balance BMS with 120A continuous current, CAN 2.0B, BLE 5.0 and RS485. Built for e-rickshaws, electric 3W and fleet packs in India.",
+      description: "Planned 72V 120A battery management system for electric three-wheelers, e-rickshaws and light commercial vehicles.",
     },
     protocols: ["CAN 2.0B", "BLE 5.0", "RS485"],
     thermal: [
@@ -18,10 +18,10 @@ const productData = {
       "Over-temperature protection (OTP) is part of the standard protection set.",
     ],
     dashboardNote: "Live pack voltage, current, SOC/SOH, per-cell voltages, temperature and balancing status over BLE on the phone, and through the 4G/WiFi gateway on the fleet dashboard.",
-    overview: "The 72V 120A Smart BMS is Voltava's flagship battery management system designed for electric three-wheelers, e-rickshaws and light commercial vehicles. It features active cell balancing, real-time SOC/SOH estimation, and comprehensive safety systems built for extreme Indian conditions.",
+    overview: "Planned 72V 120A battery management system for electric three-wheelers, e-rickshaws and light commercial vehicles.",
     features: [
-      { title: "Active Cell Balancing", desc: "Precision balancing across all cells for maximum pack life and uniform performance." },
-      { title: "SOC/SOH Analytics", desc: "Advanced state-of-charge and state-of-health estimation using proprietary algorithms." },
+      { title: "Active Cell Balancing", desc: "Cell balancing to reduce differences in charge between cells." },
+      { title: "SOC/SOH Analytics", desc: "Estimation of state of charge and state of health." },
       { title: "CAN Communication", desc: "Industrial-grade CAN bus for vehicle integration, fleet management and charger communication." },
       { title: "BLE Diagnostics", desc: "Bluetooth Low Energy for mobile app monitoring, configuration and firmware updates." },
       { title: "Cloud Connectivity", desc: "4G/WiFi gateway support for remote monitoring, analytics and OTA updates." },
@@ -48,7 +48,7 @@ const productData = {
     image: "/media/products/72v-200a-premium-bms.webp",
     seo: {
       title: "72V 200A Premium BMS for Commercial EV | Voltava",
-      description: "72V 200A Battery Management System with dual CAN, pre-charge, predictive analytics and OEM integration support for commercial EVs and electric buses.",
+      description: "Planned 72V 200A battery management system for commercial EVs, with thermal monitoring and cell balancing as design goals.",
     },
     protocols: ["Dual CAN", "BLE", "RS485", "UART"],
     thermal: [
@@ -57,7 +57,7 @@ const productData = {
       "Fire-resistant enclosure by design, with automotive-grade components.",
     ],
     dashboardNote: "Pack and cell telemetry from both CAN channels, with remaining-useful-life estimates plus pre-charge and cooling-output status.",
-    overview: "Engineered for commercial EVs and heavy-duty applications, the 72V 200A Premium BMS delivers industry-leading current handling with advanced thermal management, predictive analytics and OEM-grade reliability.",
+    overview: "Planned 72V 200A battery management system for commercial EVs, with thermal monitoring and cell balancing as design goals.",
     features: [
       { title: "200A Continuous", desc: "High-current MOSFET topology for sustained heavy-load commercial operations." },
       { title: "Predictive Analytics", desc: "ML-based degradation prediction and remaining useful life estimation." },
@@ -87,7 +87,7 @@ const productData = {
     image: "/media/products/48v-ess-smart-bms.webp",
     seo: {
       title: "48V ESS Smart BMS for Solar Energy Storage | Voltava",
-      description: "48V ESS BMS for LFP, NMC and LTO packs with CAN, RS485 and Modbus RTU. Solar hybrid, grid-tie and telecom backup ready. Designed in India.",
+      description: "Planned 48V battery management system for stationary storage and solar backup applications.",
     },
     protocols: ["CAN", "RS485", "Modbus RTU"],
     thermal: [
@@ -96,12 +96,12 @@ const productData = {
       "Operating range of -10°C to 60°C.",
     ],
     dashboardNote: "Installation view of state of charge, charge and discharge power, parallel-bank status and alerts, for remote monitoring across sites.",
-    overview: "Purpose-built for stationary energy storage, the 48V ESS BMS supports solar hybrid configurations, grid-tie applications and modular battery architectures for residential and commercial installations.",
+    overview: "Planned 48V battery management system for stationary storage and solar backup applications.",
     features: [
       { title: "Solar MPPT Support", desc: "Integrated support for solar charge controller communication and MPPT optimization." },
       { title: "Grid-Tie Ready", desc: "Compatible with grid-interactive inverters for net metering and peak shaving." },
       { title: "Modular Architecture", desc: "Support for parallel battery bank expansion and hot-swap capability." },
-      { title: "Long-Life Optimization", desc: "Calendar aging compensation and depth-of-discharge optimization toward a 10+ year life target." },
+      { title: "Long-Life Optimization", desc: "Calendar aging compensation and depth-of-discharge optimization." },
       { title: "Remote Monitoring", desc: "Cloud dashboard for installation monitoring, alerts and performance reporting." },
       { title: "Multi-Chemistry", desc: "Configurable for LFP, NMC and LTO cell chemistries." },
     ],
@@ -110,7 +110,7 @@ const productData = {
       { label: "Max Current", value: "100A" },
       { label: "Communication", value: "CAN, RS485, Modbus RTU" },
       { label: "Operating Temp", value: "-10°C to 60°C" },
-      { label: "Efficiency", value: ">99.5%" },
+      { label: "Efficiency target", value: ">99.5%" },
       { label: "Supported Chemistry", value: "LFP, NMC, LTO" },
       { label: "Protection", value: "Full ESS protection suite" },
       { label: "Compliance target", value: "IEC 62619, UL 1973" },
@@ -126,7 +126,7 @@ const productData = {
     image: "/media/products/battery-telematics-unit.webp",
     seo: {
       title: "Battery Telematics Unit for Fleet Analytics | Voltava",
-      description: "4G and GPS telematics with cell-level diagnostics, OTA updates and REST APIs. Fleet battery analytics for EV fleets, logistics and ride-sharing.",
+      description: "Planned telematics unit for fleet operators to review vehicle location, battery events and pack condition.",
     },
     protocols: ["CAN", "RS485", "UART", "4G LTE Cat-1", "REST API"],
     thermal: [
@@ -134,7 +134,7 @@ const productData = {
       "Remote battery diagnostics surface thermal anomalies to the fleet dashboard.",
     ],
     dashboardNote: "Fleet view with per-vehicle SOC/SOH, geofence events, anomaly alerts and update status, refreshed every 1 to 60 seconds as configured.",
-    overview: "The Voltava Battery Telematics Unit (BTU) enables real-time fleet monitoring, remote battery diagnostics and predictive analytics through 4G connectivity and cloud integration.",
+    overview: "Planned telematics unit for fleet operators to review vehicle location, battery events and pack condition.",
     features: [
       { title: "Real-time GPS", desc: "High-accuracy GPS tracking with geofencing and route analytics." },
       { title: "4G Connectivity", desc: "Always-connected 4G LTE modem for reliable data transmission." },
@@ -164,7 +164,7 @@ const productData = {
     image: "/media/products/dc-fast-chargers.webp",
     seo: {
       title: "DC Fast Charger Electronics, 30-120 kW | Voltava",
-      description: "Modular 30 kW power modules for 30-120 kW DC fast chargers. OCPP 2.0, ISO 15118, CCS2 and CHAdeMO. EV charging electronics engineered in India.",
+      description: "Planned modular power electronics for DC charging stations. Protocol support and power ratings require validation.",
     },
     protocols: ["OCPP 2.0", "ISO 15118", "4G", "Ethernet", "WiFi"],
     thermal: [
@@ -172,7 +172,7 @@ const productData = {
       "Cloud-based charger monitoring and diagnostics expose faults to operators remotely.",
     ],
     dashboardNote: "Per-station charger status with session state, power delivered, cable temperature and fault log from cloud-based monitoring.",
-    overview: "Voltava's DC fast charger electronics deliver reliable, efficient power conversion with smart grid integration, OCPP readiness and scalable modular architecture from 30kW to 120kW.",
+    overview: "Planned modular power electronics for DC charging stations. Protocol support and power ratings require validation.",
     features: [
       { title: "Modular Power", desc: "Scalable 30kW power modules for 30kW to 120kW charging stations." },
       { title: "OCPP 2.0", desc: "Designed around OCPP 2.0 for charge point management and billing." },
@@ -185,7 +185,7 @@ const productData = {
       { label: "Power Range", value: "30kW - 120kW" },
       { label: "Input Voltage", value: "380-480V AC (3-phase)" },
       { label: "Output Voltage", value: "200-1000V DC" },
-      { label: "Efficiency", value: ">95%" },
+      { label: "Efficiency target", value: ">95%" },
       { label: "Standards", value: "CCS2, CHAdeMO, AC Type 2" },
       { label: "Protocol", value: "OCPP 2.0, ISO 15118" },
       { label: "Communication", value: "4G, Ethernet, WiFi" },
@@ -202,7 +202,7 @@ const productData = {
     image: "/media/products/ems-controller.webp",
     seo: {
       title: "EMS Controller for Solar and Battery Storage | Voltava",
-      description: "Energy management controller for solar, battery, grid and load. Peak shaving, Modbus TCP/RTU and CAN control of ESS installations up to 10MW.",
+      description: "Planned controller for managing power flow between solar panels, storage, the grid and local loads.",
     },
     protocols: ["Modbus TCP", "Modbus RTU", "CAN", "Ethernet", "WiFi", "4G"],
     thermal: [
@@ -210,7 +210,7 @@ const productData = {
       "DIN rail mount with IP20 enclosure, intended for installation inside a cabinet.",
     ],
     dashboardNote: "Power-flow view across solar, battery, grid and load, with peak-shaving events, energy cost tracking and ROI reporting.",
-    overview: "The Voltava EMS Controller optimizes power flow between solar, battery, grid and load in energy storage installations, maximizing self-consumption and minimizing energy costs.",
+    overview: "Planned controller for managing power flow between solar panels, storage, the grid and local loads.",
     features: [
       { title: "Power Flow Optimization", desc: "Real-time optimization of energy flow between all system components." },
       { title: "Peak Shaving", desc: "Automated peak demand management to reduce electricity costs." },

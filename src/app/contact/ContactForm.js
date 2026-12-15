@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ContactForm: the lead form. Posts to Web3Forms (public client key by design, same endpoint and key as the previous page).
+ * ContactForm: the lead form. Posts to the same-origin Firebase Hosting rewrite.
  * - labelled fields, inline validation (noValidate + our own messages), honeypot checkbox `botcheck`
  * - status lives in an always-mounted role="status" region; success replaces the form and takes focus
  * - ?interest=<topic> preselects the topic; read with useSyncExternalStore so it works in a static export (server snapshot is "")
@@ -13,8 +13,7 @@ import { contactPage } from "@/data/pages";
 import { contact } from "@/data/site";
 import styles from "./contact.module.css";
 
-const ENDPOINT = "https://api.web3forms.com/submit";
-const ACCESS_KEY = "96ff4282-6460-4833-8a56-3a1923398446"; // Web3Forms public key (safe in client code)
+const ENDPOINT = "/api/enquiries";
 
 const { form: f, interests } = contactPage;
 const DEMO = "Request a Demo";
@@ -29,7 +28,7 @@ const KEYWORD_TO_TOPIC = {
   ess: "Storage", storage: "Storage", ems: "Storage", solar: "Storage",
   telematics: "Telematics", telematic: "Telematics", btu: "Telematics", fleet: "Telematics",
   charging: "Charging", charger: "Charging", chargers: "Charging", dc: "Charging",
-  oem: "OEM", partnership: "OEM",
+  oem: "OEM", partnership: "Business Partnership", dealer: "Dealer", bess: "BESS", careers: "Careers", career: "Careers",
   custom: "Custom",
   general: "General", inquiry: "General", enquiry: "General",
   bms: "BMS",
@@ -57,7 +56,7 @@ function validate(v) {
   if (!v.name.trim()) e.name = "Please enter your name.";
   if (!v.email.trim()) e.email = "Please enter your email address.";
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = "That email does not look right. Try something like you@company.com.";
-  if (v.phone.trim() && !/^\+?[\d\s()-]{7,}$/.test(v.phone.trim())) e.phone = "Use digits only, with an optional + at the start.";
+  if (v.phone.trim() && (!/^\+?[\d ()-]+$/.test(v.phone.trim()) || !/^\d{7,15}$/.test(v.phone.replace(/\D/g, "")))) e.phone = "Use 7 to 15 digits with an optional country code.";
   if (!v.message.trim()) e.message = "Tell us a little about your project or requirements.";
   return e;
 }
@@ -114,15 +113,10 @@ export default function ContactForm() {
       const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: ACCESS_KEY,
-          subject: `Voltava Website Contact: ${values.interest || "General Inquiry"}`,
-          from_name: values.name,
-          ...values,
-        }),
+        body: JSON.stringify(values),
       });
       const result = await res.json();
-      if (result.success) {
+      if (res.ok && result.success === true) {
         setStatus("sent");
       } else {
         setNotice(f.errorText);
@@ -161,7 +155,7 @@ export default function ContactForm() {
 
   const sending = status === "sending";
   // one field: label, control and its inline error wired together
-  const field = (name, { type = "text", autoComplete, rows, as: Tag = "input", children } = {}) => {
+  const field = (name, { type = "text", autoComplete = undefined, rows = undefined, as: Tag = /** @type {"input" | "select" | "textarea"} */ ("input"), children = undefined } = {}) => {
     const meta = f.fields[name];
     const id = `${uid}-${name}`;
     const err = errors[name];
@@ -186,6 +180,7 @@ export default function ContactForm() {
             onChange={set(name)}
             placeholder={Tag === "select" ? undefined : meta.placeholder}
             required={meta.required}
+            maxLength={({ name: 100, company: 150, email: 254, phone: 25, message: 4000 })[name]}
             autoComplete={autoComplete}
             aria-invalid={err ? "true" : undefined}
             aria-describedby={err ? `${id}-err` : undefined}
@@ -258,6 +253,7 @@ export default function ContactForm() {
         </label>
       </div>
 
+      <p>Voltava uses these details to respond to your enquiry at {contact.email.display}. Please leave out sensitive personal and financial information.</p>
       <div className={styles.submitRow}>
         <Button type="submit" disabled={sending}>
           {sending ? f.submitting : f.submit}

@@ -5,7 +5,7 @@
  */
 import styles from "./Frame.module.css";
 
-export default function Frame({ as: Tag = "div", label, className = "", children, ...rest }) {
+export default function Frame({ as: Tag = /** @type {"div" | "article" | "section"} */ ("div"), label, className = "", children, ...rest }) {
   return (
     <Tag className={`${styles.frame} ${className}`} {...rest}>
       <i className={`${styles.tick} ${styles.tl}`} aria-hidden="true" />

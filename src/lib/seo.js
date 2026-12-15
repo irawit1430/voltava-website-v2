@@ -89,11 +89,10 @@ export const scooterEntity = (m) => ({
   "@id": `${U}/scooters/${m.slug}#scooter`,
   name: `Voltava ${m.name}`,
   alternateName: `Voltava ${m.name} electric scooter`,
-  description: m.blurb,
+  description: m.seo.description,
   url: abs(`/scooters/${m.slug}`),
   image: [abs(`/media/og/og-${m.slug}.jpg`), abs(m.image)],
   brand: { "@type": "Brand", name: brand.short },
-  manufacturer: { "@id": ORG_ID },
   color: m.colour,
   category: "Electric scooter",
 });

@@ -7,12 +7,8 @@ export const dynamic = "force-static";
 const BASE = "https://voltava.in";
 
 export default function sitemap() {
-  // Bump a date when that page's content really changes (Google uses lastmod only if it proves reliable)
-  const SCOOTERS = new Date("2026-10-08");
-  const SITE = new Date("2026-09-29");
   const page = (path, priority, changeFrequency = "monthly") => ({
     url: `${BASE}${path}`,
-    lastModified: path === "" || path.startsWith("/scooters") ? SCOOTERS : SITE,
     changeFrequency,
     priority,
   });

@@ -32,7 +32,7 @@ export default function ProductsPage() {
   return (
     <>
       <PageHero
-        eyebrow={h.eyebrow}
+        eyebrow="Planned products"
         title={h.title}
         text={h.text}
         crumbs={[{ label: "Home", href: "/" }, { label: "Products" }]}

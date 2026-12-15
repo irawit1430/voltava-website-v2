@@ -98,5 +98,5 @@ Videos: muted, loop, `playsInline`, `preload="none"` + poster, honour reduced-mo
   (units deployed, patents, partners) are **illustrative** — keep them as they are on the live site but do not invent new ones.
   Dashboard/fleet visuals must be labelled "Illustrative data".
 - Contact facts: phone `+91 92176 67723` (`tel:+919217667723`), `gaurav@voltava.in`, Delhi NCR, India 110070,
-  WhatsApp `https://wa.me/919217667723`. Lead form posts to Web3Forms (existing key in `contact/page.js` — keep it).
+  WhatsApp `https://wa.me/919217667723`. Lead form posts to the same-origin `/api/enquiries` endpoint.
 - Code style: match the repo — CSS Modules per component, `"use client"` only where needed, small files, light comments.

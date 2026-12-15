@@ -66,6 +66,7 @@ export function Showcase() {
             width={1100}
             height={904}
             loading="eager"
+            fetchPriority="high"
             unoptimized
           />
           <figcaption>
