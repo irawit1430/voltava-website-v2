@@ -18,7 +18,7 @@ import { brand } from "@/data/site";
 import { blogPosting, breadcrumbs } from "@/lib/seo";
 import a from "./Article.module.css";
 
-export default function ArticleShell({ post, toc = [], brief, children, after, cta, related = [] }) {
+export default function ArticleShell({ post, toc = [], brief = null, children, after = null, cta = null, related = [] }) {
   const url = `${brand.url}${post.href}`;
   const text = encodeURIComponent(`${post.title}: ${url}`);
   const share = [

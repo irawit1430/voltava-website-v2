@@ -126,7 +126,7 @@ export default function ScooterHero({ models = scooters, product = false }) {
         {/* ---- copy and controls ---- */}
         <div className={styles.copy}>
           <p className={styles.eyebrow}>
-            <i aria-hidden="true" /> {m.forWho}
+            <i aria-hidden="true" /> Planned model · {m.forWho}
           </p>
           <h1 key={m.slug} className={styles.title}>
             {product && <span className="sr-only">Voltava {m.name} electric scooter: </span>}
@@ -199,7 +199,7 @@ export default function ScooterHero({ models = scooters, product = false }) {
               <Image src={m.image} alt="" width={96} height={88} />
               <p>
                 <b>{m.name}</b>
-                <span>{m.forWho}</span>
+                <span>Planned model · {m.forWho}</span>
               </p>
             </div>
           )}

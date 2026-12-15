@@ -93,7 +93,7 @@ export default async function ProductDetailPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <PageHero
-        eyebrow={`${family.label} / ${family.title}`}
+        eyebrow={`Planned product · ${family.label} / ${family.title}`}
         title={splitTitle(product.title)}
         text={
           <>

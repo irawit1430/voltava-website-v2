@@ -101,7 +101,7 @@ const productData = {
       { title: "Solar MPPT Support", desc: "Integrated support for solar charge controller communication and MPPT optimization." },
       { title: "Grid-Tie Ready", desc: "Compatible with grid-interactive inverters for net metering and peak shaving." },
       { title: "Modular Architecture", desc: "Support for parallel battery bank expansion and hot-swap capability." },
-      { title: "Long-Life Optimization", desc: "Calendar aging compensation and depth-of-discharge optimization toward a 10+ year life target." },
+      { title: "Long-Life Optimization", desc: "Calendar aging compensation and depth-of-discharge optimization." },
       { title: "Remote Monitoring", desc: "Cloud dashboard for installation monitoring, alerts and performance reporting." },
       { title: "Multi-Chemistry", desc: "Configurable for LFP, NMC and LTO cell chemistries." },
     ],

@@ -31,7 +31,7 @@ export const contact = {
   person: { name: "Gaurav Yashaswee", role: "Founder & CEO", photo: "/media/team/gaurav-yashaswee.webp" },
   phone: { display: "+91 92176 67723", href: "tel:+919217667723" },
   email: { display: "gaurav@voltava.in", href: "mailto:gaurav@voltava.in" },
-  website: { display: "www.voltava.in", href: "https://www.voltava.in" },
+  website: { display: "voltava.in", href: "https://voltava.in" },
   address: { display: "Delhi NCR, India 110070", city: "Delhi NCR", country: "India", postalCode: "110070" },
   whatsapp: { display: "Chat on WhatsApp", href: "https://wa.me/919217667723" },
 };
@@ -106,7 +106,7 @@ export const seo = {
   url: brand.url,
   locale: "en_IN",
   description:
-    "Voltava designs and manufactures smart energy electronics, including BMS, EV charging and ESS, for mobility, energy storage and charging in India and beyond.",
+    "Voltava develops smart energy electronics, including BMS, EV charging and ESS, for mobility, energy storage and charging in India and beyond.",
   keywords: [
     "Smart BMS India",
     "Battery Management System",

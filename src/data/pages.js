@@ -294,7 +294,7 @@ export const aboutPage = {
     label: "Who we are",
     title: "An Indian energy electronics company, product-first.",
     paragraphs: [
-      "Voltava Energy Systems designs and manufactures battery management systems, EV charging electronics, energy storage controllers and fleet telematics from Delhi NCR. The same team writes the firmware, lays out the power stage and builds the cloud platform that reads it all back.",
+      "Voltava Energy develops battery management systems, EV charging electronics, energy storage controllers and fleet telematics from Delhi NCR. The same team writes the firmware, lays out the power stage and builds the cloud platform that reads it all back.",
       "We are an engineering company at core. Every product starts with deep technical understanding and rigorous R&D, and every product is built to be specified, integrated and supported by OEMs and fleet operators.",
     ],
   },
@@ -450,6 +450,33 @@ export const blogPage = {
   // image: { src, w, h } (hero, 16:9 preferred); og: the 1200x630 share card.
   posts: [
     {
+      "id": "voltava-cloud-vision",
+      "slug": "voltava-cloud-vision",
+      "href": "/blog/voltava-cloud-vision",
+      "category": "Company Vision",
+      "title": "Voltava Cloud: One record for every battery",
+      "dek": "A shopkeeper used to get four hours of backup. Now she gets two. What would help her dealer work out why?",
+      "excerpt": "Explore the vision for Voltava Cloud, from factory tests and Smart BMS events to dealer diagnostics and a QR-linked digital battery passport.",
+      "seoTitle": "Voltava Cloud and the Digital Battery Passport | Voltava Energy",
+      "seoDescription": "Explore the vision for Voltava Cloud, from factory tests and Smart BMS events to dealer diagnostics and a QR-linked digital battery passport.",
+      "keywords": [
+        "Voltava Cloud",
+        "digital battery passport",
+        "Smart BMS",
+        "battery service history"
+      ],
+      "date": "Dec 15, 2026",
+      "isoDate": "2026-12-15",
+      "readTime": "2 min",
+      "image": {
+        "src": "/media/blog/voltava-cloud.jpg",
+        "w": 1200,
+        "h": 630
+      },
+      "og": "/media/blog/voltava-cloud.jpg",
+      "comingSoon": false
+    },
+    {
       id: "why-indians-love-electric-scooty",
       slug: "why-indians-love-electric-scooty",
       href: "/blog/why-indians-love-electric-scooty",
@@ -529,6 +556,10 @@ export const contactPage = {
     "Energy Storage Systems",
     "Telematics & Fleet Intelligence",
     "OEM Partnership",
+    "Dealer",
+    "BESS",
+    "Careers",
+    "Business Partnership",
     "Custom Development",
     "General Inquiry",
   ],

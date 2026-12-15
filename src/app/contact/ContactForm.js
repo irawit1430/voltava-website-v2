@@ -29,7 +29,7 @@ const KEYWORD_TO_TOPIC = {
   ess: "Storage", storage: "Storage", ems: "Storage", solar: "Storage",
   telematics: "Telematics", telematic: "Telematics", btu: "Telematics", fleet: "Telematics",
   charging: "Charging", charger: "Charging", chargers: "Charging", dc: "Charging",
-  oem: "OEM", partnership: "OEM",
+  oem: "OEM", partnership: "Business Partnership", dealer: "Dealer", bess: "BESS", careers: "Careers", career: "Careers",
   custom: "Custom",
   general: "General", inquiry: "General", enquiry: "General",
   bms: "BMS",
@@ -122,7 +122,7 @@ export default function ContactForm() {
         }),
       });
       const result = await res.json();
-      if (result.success) {
+      if (res.ok && result.success === true) {
         setStatus("sent");
       } else {
         setNotice(f.errorText);

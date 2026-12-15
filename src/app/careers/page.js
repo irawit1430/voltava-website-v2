@@ -121,7 +121,7 @@ export default function CareersPage() {
         title={c.speculative.title}
         text={c.speculative.text}
         primary={{ label: c.speculative.cta.label, href: noteHref }}
-        secondary={{ label: "Use the Contact Form", href: "/contact" }}
+        secondary={{ label: "Use the Contact Form", href: "/contact?interest=careers" }}
         lines={[
           { label: "Email", value: contact.email.display, href: contact.email.href },
           { label: "WhatsApp", value: contact.whatsapp.display, href: contact.whatsapp.href },
