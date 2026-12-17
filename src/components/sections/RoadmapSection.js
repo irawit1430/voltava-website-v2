@@ -3,7 +3,7 @@
 /**
  * RoadmapSection (home 08): Now / Next / Later as a horizontal timeline on desktop and a vertical one on phones.
  * A lime line draws from "Now" toward "Next" when the timeline scrolls into view; "Later" is dashed and quieter.
- * Directional only: the data carries no dates and none are shown. Data: roadmap in @/data/home.
+ * Directional only: the data carries no dates and none are shown. Data: roadmap in src/data/home.
  * Client component only for the in-view flag that starts the line draw (under reduced motion it snaps to the end state).
  */
 import Link from "next/link";

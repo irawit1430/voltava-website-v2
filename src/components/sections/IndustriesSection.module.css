@@ -381,7 +381,7 @@
     width: 4px;
     border-radius: 4px;
     background: var(--volt);
-    box-shadow: 0 0 14px rgba(124, 232, 47, 0.85);
+    box-shadow: 0 0 14px rgba(0, 197, 164, 0.85);
     transform: scaleY(0);
     transition: transform var(--d-2) var(--ease);
   }

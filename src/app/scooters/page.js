@@ -26,7 +26,7 @@ export default function ScootersPage() {
       <PageHero
         eyebrow="Voltava electric scooters"
         title={{ before: "One brand,", accent: "four scooters" }}
-        text="CITY for the commute, LITE for easy riding, CARGO for deliveries and MAX for comfort."
+        text="Concept models in development. CITY for the commute, LITE for easy riding, CARGO for deliveries and MAX for comfort."
         actions={
           <>
             <Button href="/contact?interest=test-ride">Book a test ride</Button>

@@ -305,7 +305,7 @@ span.pill {
   height: 3px;
   border-radius: 0 0 3px 3px;
   background: var(--volt);
-  box-shadow: 0 0 12px rgba(124, 232, 47, 0.7);
+  box-shadow: 0 0 12px rgba(0, 197, 164, 0.7);
 }
 
 .mi {

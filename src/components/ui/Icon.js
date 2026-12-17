@@ -18,7 +18,7 @@ export const ICONS = {
   ShieldCheck, SlidersHorizontal, Smartphone, Sparkles, Sun, Target, Thermometer, Truck, UserRound, Webhook, Wrench, X, Zap,
 };
 
-export default function Icon({ name, size = 20, strokeWidth = 1.75, className, ...rest }) {
+export default function Icon({ name, size = 20, strokeWidth = 1.75, className = undefined, ...rest }) {
   const Cmp = ICONS[name];
   if (!Cmp) {
     if (process.env.NODE_ENV !== "production") console.warn(`[Icon] unknown icon name "${name}"`);

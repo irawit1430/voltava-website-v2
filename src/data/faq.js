@@ -16,7 +16,7 @@ export const homeFaq = [
   },
   {
     q: "Who is behind Voltava?",
-    a: "Voltava Energy Systems, a Delhi NCR company that designs battery management systems (BMS), EV charging electronics and energy storage controllers. The scooters grow out of that battery-electronics work.",
+    a: "Voltava Energy, a Delhi NCR company that designs battery management systems (BMS), EV charging electronics and energy storage controllers. The scooters grow out of that battery-electronics work.",
   },
   {
     q: "What is a BMS in an electric scooter?",

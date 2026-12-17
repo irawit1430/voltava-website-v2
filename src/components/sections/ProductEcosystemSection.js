@@ -1,6 +1,6 @@
 /**
  * ProductEcosystemSection: home section 02. Bento of the six products (flagship 2x2), protocol bus row and a CTA.
- * Server component (Reveal, SpotlightCard and ProductImage are client islands). Copy from productEcosystem in @/data/home.
+ * Server component (Reveal, SpotlightCard and ProductImage are client islands). Copy from productEcosystem in src/data/home.
  */
 import Link from "next/link";
 import Button from "@/components/ui/Button";

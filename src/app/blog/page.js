@@ -10,7 +10,6 @@ import styles from "./blog.module.css";
 
 const { title, description } = pageSeo.blog;
 const live = b.posts.filter((p) => !p.comingSoon).sort((x, y) => y.isoDate.localeCompare(x.isoDate));
-const soon = b.posts.filter((p) => p.comingSoon);
 
 export const metadata = {
   title: { absolute: title },
@@ -66,18 +65,13 @@ export default function BlogPage() {
         <div className="container">
           <div className={styles.listHead}>
             <p className="eyebrow">
-              {String(live.length).padStart(2, "0")} articles · {String(soon.length).padStart(2, "0")} coming soon
+              {String(live.length).padStart(2, "0")} articles
             </p>
           </div>
           <ul className={styles.grid}>
             {live.map((p, n) => (
               <Reveal as="li" key={p.id} i={n} className={n === 0 ? styles.wide : undefined}>
                 <PostCard post={p} big={n === 0} />
-              </Reveal>
-            ))}
-            {soon.map((p, n) => (
-              <Reveal as="li" key={p.id} i={live.length + n}>
-                <PostCard post={p} />
               </Reveal>
             ))}
           </ul>

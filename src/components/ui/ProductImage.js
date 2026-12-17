@@ -47,7 +47,7 @@ function Silhouette({ alt }) {
   );
 }
 
-export default function ProductImage({ src, alt, width = 1200, height = 900, priority = false, sizes, blend = true, className = "" }) {
+export default function ProductImage({ src, alt = undefined, width = 1200, height = 900, priority = false, sizes, blend = true, className = "" }) {
   const [failed, setFailed] = useState(false);
   // An image can fail before React hydrates and miss onError, so also check it as it mounts
   const check = (el) => {

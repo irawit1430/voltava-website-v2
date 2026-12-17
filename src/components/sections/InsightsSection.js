@@ -1,7 +1,7 @@
 /**
  * InsightsSection (home 09): one large featured article and two "Coming soon" cards (not links), plus the blog topics
  * as static tags (they do not filter anything, so they are not buttons). Server component.
- * Data: insights in @/data/home (posts come from blogPage), blogPage.categories for the topic tags.
+ * Data: insights in src/data/home (posts come from blogPage), blogPage.categories for the topic tags.
  */
 import Image from "next/image";
 import Link from "next/link";
@@ -58,7 +58,7 @@ export default function InsightsSection() {
                 {featured.image && (
                   <div className={styles.media}>
                     <Image
-                      src={featured.image}
+                      src={featured.image.src}
                       alt=""
                       width={1024}
                       height={1024}

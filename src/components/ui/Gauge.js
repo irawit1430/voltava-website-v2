@@ -10,7 +10,7 @@ import styles from "./Gauge.module.css";
 
 const R = 50; // ring radius in the 120 x 120 viewBox
 
-export default function Gauge({ value = 0, size = 120, label, unit = "%", color, thickness = 8, className = "", style, ...rest }) {
+export default function Gauge({ value = 0, size = 120, label, unit = "%", color = undefined, thickness = 8, className = "", style = undefined, ...rest }) {
   const v = Math.min(100, Math.max(0, Number(value) || 0));
   const shown = Number.isInteger(v) ? v : v.toFixed(1);
   return (

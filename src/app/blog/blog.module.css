@@ -12,7 +12,7 @@
   left: 50%;
   top: 50%;
   translate: -50% -55%;
-  font-family: var(--nf-serif), Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(8rem, 26vw, 26rem);
   line-height: 0.8;
   letter-spacing: -0.03em;
@@ -42,7 +42,7 @@
 
 .introTitle {
   margin: 0;
-  font-family: var(--nf-serif), Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2.6rem, 5.4vw, 5rem);
   font-weight: 400;
   line-height: 0.98;

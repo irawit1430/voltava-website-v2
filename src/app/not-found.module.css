@@ -6,7 +6,7 @@
   min-height: 100vh;
   padding-block: var(--nav-space) clamp(64px, 9vw, 120px);
   background: var(--bg);
-  background-image: radial-gradient(60% 50% at 80% 10%, rgba(124, 232, 47, 0.18), transparent 70%);
+  background-image: radial-gradient(60% 50% at 80% 10%, rgba(0, 197, 164, 0.18), transparent 70%);
 }
 
 .inner {

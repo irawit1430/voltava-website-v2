@@ -1,6 +1,6 @@
 /**
  * BatteryPeople (home 04): where the scooters come from. Voltava's existing electronics (BMS, charging, storage) as three product tiles.
- * Server component. Data: productList in @/data/products (real product pages), no new claims about the scooters.
+ * Server component. Data: productList in src/data/products (real product pages), no new claims about the scooters.
  */
 import Link from "next/link";
 import Button from "@/components/ui/Button";
@@ -28,7 +28,7 @@ export default function BatteryPeople() {
                   Made by <span className="hl">battery people</span>.
                 </>
               }
-              lead="Voltava Energy Systems designs battery management, charging and energy storage electronics in Delhi NCR. The scooters grow out of that work."
+              lead="Voltava Energy designs battery management, charging and energy storage electronics in Delhi NCR. The scooters grow out of that work."
             />
             <Button href="/products" variant="dark">
               See our electronics

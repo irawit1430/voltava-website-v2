@@ -1,6 +1,6 @@
 /**
  * ArticleShell: the frame of every blog post.
- *   cover   rounded full-bleed image, serif title over it, facts bottom-right (read time, date, sections)
+ *   cover   shared Voltava Energy journal hero
  *   brief   dark "In 30 seconds" card + numbered key figures (optional)
  *   body    sticky "On this page" contents (+ share links) beside the article
  *   then    `after` (e.g. an FAQ), related posts and the closing `cta`
@@ -9,8 +9,7 @@
  *        children (article body), after, cta (nodes), related (posts).
  * Article blocks (stats, callout, table, checklist, figure...) are classes in Article.module.css: import it in the post.
  */
-import Image from "next/image";
-import Link from "next/link";
+import JournalHero from "./JournalHero";
 import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/seo/JsonLd";
 import PostCard from "./PostCard";
@@ -18,7 +17,7 @@ import { brand } from "@/data/site";
 import { blogPosting, breadcrumbs } from "@/lib/seo";
 import a from "./Article.module.css";
 
-export default function ArticleShell({ post, toc = [], brief, children, after, cta, related = [] }) {
+export default function ArticleShell({ post, toc = [], brief = undefined, children, after = undefined, cta = undefined, related = [] }) {
   const url = `${brand.url}${post.href}`;
   const text = encodeURIComponent(`${post.title}: ${url}`);
   const share = [
@@ -39,52 +38,8 @@ export default function ArticleShell({ post, toc = [], brief, children, after, c
         ]}
       />
 
-      <header className={a.coverWrap}>
-        <div className={a.cover}>
-          <Image src={post.image.src} alt={post.image.alt || ""} fill priority sizes="100vw" className={a.coverImg} />
-          <div className={a.shade} aria-hidden="true" />
-          <div className={a.coverInner}>
-            <nav className={a.crumbs} aria-label="Breadcrumb">
-              <ol>
-                <li>
-                  <Link href="/">Home</Link>
-                </li>
-                <li>
-                  <Link href="/blog">Journal</Link>
-                </li>
-                <li aria-current="page">{post.category}</li>
-              </ol>
-            </nav>
-            <p className={a.eyebrow}>{post.category} · Delhi NCR</p>
-            <h1 className={a.title}>{post.title}</h1>
-            {post.dek && <p className={a.dek}>{post.dek}</p>}
-            <a href="#article" className={a.start}>
-              Start reading
-              <span aria-hidden="true">
-                <Icon name="ChevronDown" size={16} />
-              </span>
-            </a>
-          </div>
-          <dl className={a.facts}>
-            <div>
-              <dt>Read</dt>
-              <dd>{post.readTime}</dd>
-            </div>
-            <div>
-              <dt>Published</dt>
-              <dd>
-                <time dateTime={post.isoDate}>{post.date}</time>
-              </dd>
-            </div>
-            {toc.length > 0 && (
-              <div>
-                <dt>Chapters</dt>
-                <dd>{toc.length}</dd>
-              </div>
-            )}
-          </dl>
-        </div>
-
+      <header>
+        <JournalHero post={post} chapters={toc.length} />
         {brief && (
           <div className={a.brief}>
             <div className={a.briefCard}>

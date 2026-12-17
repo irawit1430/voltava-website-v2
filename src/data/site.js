@@ -106,7 +106,7 @@ export const seo = {
   url: brand.url,
   locale: "en_IN",
   description:
-    "Voltava designs and manufactures smart energy electronics, including BMS, EV charging and ESS, for mobility, energy storage and charging in India and beyond.",
+    "Voltava is developing smart energy electronics, including BMS, EV charging and ESS, for mobility, energy storage and charging in India and beyond.",
   keywords: [
     "Smart BMS India",
     "Battery Management System",
@@ -166,7 +166,7 @@ export const pageSeo = {
   careers: {
     title: "Careers at Voltava | Embedded & Power Electronics",
     description:
-      "Join Voltava in Delhi NCR. Openings for embedded, power electronics, cloud and field application engineers building smart BMS and energy electronics.",
+      "Explore potential roles at Voltava in Delhi NCR for embedded, power electronics, cloud and field application engineers building smart BMS and energy electronics.",
   },
   contact: {
     title: "Contact Voltava | Talk to Our Engineering Team",

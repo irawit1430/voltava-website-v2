@@ -1,155 +1,10 @@
-/* Blog post frame (ArticleShell) and the reusable article blocks posts use: .stats, .callout, .pull, .tableWrap, .checklist,
-   .rules, .figure, .models, .sources. Layout refs: a cinematic rounded cover with a serif title and a facts row, then a dark
-   "In 30 seconds" card overlapping a white strip of numbered figures. Body copy is set for long reading (1.12rem / 1.75). */
-
-/* ---------------------------------------------------------------- cover */
-.coverWrap {
-  padding: 92px 16px 0;
-}
-.cover {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  width: min(100%, 1560px);
-  min-height: clamp(520px, calc(100svh - 112px), 820px);
-  margin: 0 auto;
-  border-radius: 36px;
-  background: #3c4246;
-  box-shadow: 0 30px 70px -34px rgba(10, 20, 30, 0.6);
-  color: #fff;
-}
-.coverImg {
-  z-index: -2;
-  object-fit: cover;
-  animation: coverIn 1.6s var(--ease) both;
-}
-.shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, rgba(8, 12, 16, 0.74) 0%, rgba(8, 12, 16, 0.42) 38%, transparent 64%),
-    linear-gradient(0deg, rgba(8, 12, 16, 0.55) 0%, transparent 40%);
-}
-.coverInner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 780px;
-  padding: clamp(28px, 5vw, 72px) clamp(28px, 5vw, 72px) clamp(36px, 8vw, 132px);
-}
-
-.crumbs ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0 0 28px;
-  list-style: none;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
-}
-.crumbs li + li::before {
-  content: "/";
-  margin-right: 8px;
-  opacity: 0.5;
-}
-.crumbs a:hover {
-  color: #fff;
-}
-
-.eyebrow {
-  margin: 0 0 14px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--volt);
-}
-
-.title {
-  margin: 0;
-  font-family: var(--nf-serif), Georgia, serif;
-  font-size: clamp(2.8rem, 6.4vw, 6rem);
-  font-weight: 400;
-  line-height: 0.96;
-  letter-spacing: -0.02em;
-  color: #fff;
-  text-wrap: balance;
-  animation: rise 1s 0.15s var(--ease) both;
-}
-
-.dek {
-  max-width: 46ch;
-  margin: 20px 0 0;
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.88);
-  text-wrap: pretty;
-  animation: rise 1s 0.3s var(--ease) both;
-}
-
-.start {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 28px;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #fff;
-}
-.start span {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 50%;
-  transition: transform var(--d-2) var(--ease), background-color var(--d-2);
-}
-.start:hover span {
-  transform: translateY(4px);
-  background: rgba(255, 255, 255, 0.16);
-}
-
-/* facts, bottom right of the cover */
-.facts {
-  position: absolute;
-  right: clamp(24px, 4vw, 64px);
-  bottom: clamp(28px, 7vw, 112px);
-  display: flex;
-  gap: clamp(20px, 3vw, 48px);
-  margin: 0;
-}
-.facts dt {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.68);
-}
-.facts dd {
-  margin: 4px 0 0;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-/* ---------------------------------------------------------------- brief */
 .brief {
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.6fr);
   width: min(100% - 48px, 1280px);
-  margin: -56px auto clamp(40px, 5vw, 72px);
+  margin: 20px auto clamp(40px, 5vw, 72px);
   overflow: hidden; /* one panel: dark summary + white figures share the same edges and corners */
   border-radius: 28px;
   background: var(--surface);
@@ -217,7 +72,7 @@
   color: var(--muted);
 }
 .figures b {
-  font-family: var(--nf-serif), Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 3.4vw, 3rem);
   font-weight: 400;
   line-height: 1;
@@ -343,7 +198,7 @@
 .prose h2 {
   margin-top: 2.4em;
   scroll-margin-top: 110px;
-  font-family: var(--nf-serif), Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 3.4vw, 2.9rem);
   font-weight: 400;
   line-height: 1.05;
@@ -406,7 +261,7 @@
 .lede::first-letter {
   float: left;
   margin: 0.06em 0.1em 0 0;
-  font-family: var(--nf-serif), Georgia, serif;
+  font-family: var(--font-display);
   font-size: 3.9em;
   line-height: 0.8;
   color: var(--green);
@@ -430,7 +285,7 @@
 }
 .stats b {
   display: block;
-  font-family: var(--nf-serif), Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 3.4vw, 2.6rem);
   font-weight: 400;
   line-height: 1;
@@ -474,7 +329,7 @@
   margin: 2.2em 0;
   padding: 0 0 0 24px;
   border-left: 3px solid var(--ink);
-  font-family: var(--nf-serif), Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.6rem, 2.8vw, 2.2rem);
   font-style: italic;
   line-height: 1.2;
@@ -524,7 +379,7 @@
   border-bottom: 0;
 }
 .tableWrap .good {
-  background: rgba(124, 232, 47, 0.12);
+  background: rgba(0, 197, 164, 0.12);
   font-weight: 600;
   color: var(--ink);
 }
@@ -583,7 +438,7 @@
 .rules b {
   display: block;
   margin-bottom: 6px;
-  font-family: var(--nf-serif), Georgia, serif;
+  font-family: var(--font-display);
   font-size: 2.4rem;
   font-weight: 400;
   line-height: 1;
@@ -616,7 +471,7 @@
   margin: 0 0 8px;
   padding-top: 18px;
   border-top: 1px solid var(--line-2);
-  font-family: var(--nf-serif), Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.3rem, 2vw, 1.7rem);
   font-style: italic;
   line-height: 1.25;
@@ -736,26 +591,6 @@
 }
 
 @media (max-width: 760px) {
-  .coverWrap {
-    padding: 84px 10px 0;
-  }
-  .cover {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-end;
-    min-height: min(150vw, 700px);
-    border-radius: 28px;
-  }
-  .shade {
-    background: linear-gradient(0deg, rgba(8, 12, 16, 0.86) 0%, rgba(8, 12, 16, 0.5) 52%, rgba(8, 12, 16, 0.12) 100%);
-  }
-  .coverInner {
-    padding: 24px 22px 8px;
-  }
-  .facts {
-    position: static;
-    padding: 12px 22px 24px;
-  }
   .brief {
     width: calc(100% - 20px);
     margin-top: 40px;
@@ -793,11 +628,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .coverImg,
-  .title,
-  .dek {
-    animation: none;
-  }
   .models .model:hover {
     transform: none;
   }

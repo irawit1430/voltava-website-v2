@@ -9,7 +9,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { faqPage } from "@/lib/seo";
 import styles from "./Faq.module.css";
 
-export default function Faq({ items, index, label = "Good to know", title, id = "faq" }) {
+export default function Faq({ items, index = undefined, label = "Good to know", title, id = "faq" }) {
   return (
     <section className={styles.section} id={id} aria-label="Frequently asked questions">
       <JsonLd data={faqPage(items)} />

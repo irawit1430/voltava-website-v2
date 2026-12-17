@@ -77,7 +77,7 @@ export default function Openings({ openings, email, applyLabel = "Apply" }) {
                       <li key={s}>{s}</li>
                     ))}
                   </ul>
-                  <Button href={`mailto:${email}?subject=Application:%20${encodeURIComponent(o.title)}`} variant="dark" size="sm">
+                  <Button href={`mailto:${email}?subject=Career%20enquiry:%20${encodeURIComponent(o.title)}`} variant="dark" size="sm">
                     {applyLabel}
                     <span className="sr-only"> for {o.title}</span>
                   </Button>

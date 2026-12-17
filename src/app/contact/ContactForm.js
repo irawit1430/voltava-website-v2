@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ContactForm: the lead form. Posts to Web3Forms (public client key by design, same endpoint and key as the previous page).
+ * ContactForm: the lead form. Email draft by default. Web3Forms requires a verified destination key.
  * - labelled fields, inline validation (noValidate + our own messages), honeypot checkbox `botcheck`
  * - status lives in an always-mounted role="status" region; success replaces the form and takes focus
  * - ?interest=<topic> preselects the topic; read with useSyncExternalStore so it works in a static export (server snapshot is "")
@@ -14,7 +14,7 @@ import { contact } from "@/data/site";
 import styles from "./contact.module.css";
 
 const ENDPOINT = "https://api.web3forms.com/submit";
-const ACCESS_KEY = "96ff4282-6460-4833-8a56-3a1923398446"; // Web3Forms public key (safe in client code)
+const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
 
 const { form: f, interests } = contactPage;
 const DEMO = "Request a Demo";
@@ -26,10 +26,10 @@ const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const KEYWORD_TO_TOPIC = {
   test: "test ride", ride: "test ride", scooter: "test ride", scooters: "test ride",
   demo: "Demo",
-  ess: "Storage", storage: "Storage", ems: "Storage", solar: "Storage",
+  ess: "BESS", storage: "BESS", ems: "BESS", solar: "BESS",
   telematics: "Telematics", telematic: "Telematics", btu: "Telematics", fleet: "Telematics",
   charging: "Charging", charger: "Charging", chargers: "Charging", dc: "Charging",
-  oem: "OEM", partnership: "OEM",
+  oem: "OEM", partnership: "Partnership", dealer: "Dealer", bess: "BESS", careers: "Careers", career: "Careers",
   custom: "Custom",
   general: "General", inquiry: "General", enquiry: "General",
   bms: "BMS",
@@ -58,6 +58,7 @@ function validate(v) {
   if (!v.email.trim()) e.email = "Please enter your email address.";
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = "That email does not look right. Try something like you@company.com.";
   if (v.phone.trim() && !/^\+?[\d\s()-]{7,}$/.test(v.phone.trim())) e.phone = "Use digits only, with an optional + at the start.";
+  if (v.phone.trim() && !/^[0-9]{7,15}$/.test(v.phone.replace(/\D/g, ""))) e.phone = "Enter 7 to 15 digits.";
   if (!v.message.trim()) e.message = "Tell us a little about your project or requirements.";
   return e;
 }
@@ -70,6 +71,7 @@ export default function ContactForm() {
   const [state, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [draftUrl, setDraftUrl] = useState("");
   const [notice, setNotice] = useState("");
 
   // topic from the URL until the visitor picks one (interest === null means "untouched")
@@ -86,12 +88,14 @@ export default function ContactForm() {
   }, [status]);
 
   const set = (name) => (e) => {
+    setDraftUrl("");
+    setNotice("");
     const value = e.target.value;
     setValues((v) => ({ ...v, [name]: value }));
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
   };
 
-  const pickDemo = () => setValues((v) => ({ ...v, interest: values.interest === DEMO ? "" : DEMO }));
+  const pickDemo = () => { setDraftUrl(""); setValues((v) => ({ ...v, interest: values.interest === DEMO ? "" : DEMO })); };
 
   async function onSubmit(ev) {
     ev.preventDefault();
@@ -108,6 +112,17 @@ export default function ContactForm() {
       setStatus("sent"); // a bot filled the honeypot: look successful, send nothing
       return;
     }
+    if (!ACCESS_KEY) {
+      const topic = values.interest || "General enquiry";
+      const body = [values.message, "", values.name, values.email, values.company, values.phone].filter(Boolean).join("\n");
+      const draft = contact.email.href + "?subject=" + encodeURIComponent(topic) + "&body=" + encodeURIComponent(body);
+      if (draft.length > 1900) {
+        setNotice("Please shorten your message or email us directly.");
+        return;
+      }
+      setDraftUrl(draft);
+      return;
+    }
     setStatus("sending");
     setNotice("");
     try {
@@ -122,7 +137,7 @@ export default function ContactForm() {
         }),
       });
       const result = await res.json();
-      if (result.success) {
+      if (res.ok && result.success === true) {
         setStatus("sent");
       } else {
         setNotice(f.errorText);
@@ -161,7 +176,8 @@ export default function ContactForm() {
 
   const sending = status === "sending";
   // one field: label, control and its inline error wired together
-  const field = (name, { type = "text", autoComplete, rows, as: Tag = "input", children } = {}) => {
+  /** @param {string} name @param {{type?: string, autoComplete?: string, rows?: number, as?: "input" | "select" | "textarea", children?: import("react").ReactNode}} [options] */
+  const field = (name, { type = "text", autoComplete = undefined, rows = undefined, as: Tag = "input", children = undefined } = {}) => {
     const meta = f.fields[name];
     const id = `${uid}-${name}`;
     const err = errors[name];
@@ -181,6 +197,7 @@ export default function ContactForm() {
             id={id}
             name={name}
             type={Tag === "input" ? type : undefined}
+            maxLength={Tag === "select" ? undefined : name === "message" ? 1200 : 160}
             rows={rows}
             value={values[name]}
             onChange={set(name)}
@@ -258,13 +275,15 @@ export default function ContactForm() {
         </label>
       </div>
 
+      {!ACCESS_KEY && <p>Prepare a draft to <a href={contact.email.href}>{contact.email.display}</a>. Review and send it in your email app. Please leave out sensitive details.</p>}
       <div className={styles.submitRow}>
         <Button type="submit" disabled={sending}>
-          {sending ? f.submitting : f.submit}
+          {sending ? f.submitting : ACCESS_KEY ? f.submit : "Prepare email"}
         </Button>
       </div>
 
       <div className={styles.status} role="status" aria-live="polite">
+        {draftUrl && <a className="btn btn-primary" href={draftUrl}>Open draft in email app →</a>}
         {notice && (
           <p className={styles.notice}>
             <Icon name="AlertTriangle" size={18} />

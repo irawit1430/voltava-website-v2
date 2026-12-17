@@ -38,6 +38,7 @@ export default function TechStackDiagram({ index, arch, items }) {
   const litItems = hoverItem ? [hoverItem] : nodeId ? NODE_ITEMS[nodeId] ?? [] : [];
   const litNodes = hoverItem ? nodesOf(hoverItem).map((n) => n.id) : nodeId ? [nodeId] : [];
 
+  /** @type {import("react").ReactNode} */
   let readout = "Select a node to see the capabilities behind it.";
   if (hoverItem) {
     readout = (

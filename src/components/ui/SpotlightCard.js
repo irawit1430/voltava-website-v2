@@ -7,7 +7,7 @@
  */
 import styles from "./SpotlightCard.module.css";
 
-export default function SpotlightCard({ as: Tag = "div", className = "", children, ...rest }) {
+export default function SpotlightCard({ as: Tag = /** @type {import("react").ElementType} */ ("div"), className = "", children, ...rest }) {
   const onPointerMove = (e) => {
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();

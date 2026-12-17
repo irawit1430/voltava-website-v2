@@ -1,13 +1,6 @@
 .hero {
   padding: calc(var(--nav-space) + 42px) 0 42px;
-  background:
-    radial-gradient(
-      ellipse at 80% 52%,
-      #cef5ef 0%,
-      #eef8fa 34%,
-      transparent 63%
-    ),
-    var(--bg);
+  background: var(--energy-wash);
 }
 .wrap,
 .selector {

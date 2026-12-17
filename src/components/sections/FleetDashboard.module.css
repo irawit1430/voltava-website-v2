@@ -435,7 +435,7 @@
 }
 
 .row[data-active="true"] {
-  background: rgba(124, 232, 47, 0.08);
+  background: rgba(0, 197, 164, 0.08);
 }
 
 .row[data-active="true"] .cVeh {

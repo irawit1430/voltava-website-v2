@@ -19,7 +19,7 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/about" },
-  openGraph: { title, description, url: "/about", siteName: "Voltava Energy Systems", locale: "en_IN", type: "website", images: ogDefault },
+  openGraph: { title, description, url: "/about", siteName: "Voltava Energy", locale: "en_IN", type: "website", images: ogDefault },
 };
 
 // The business-card values carry no icon in the data, so they get one here
@@ -219,7 +219,7 @@ export default function AboutPage() {
               <Frame label="FOUNDER" className={styles.portrait} style={{ "--frame-bg": "var(--bg-mint)" }}>
                 <Image
                   src={a.founder.photo}
-                  alt={`${a.founder.name}, ${a.founder.role} of Voltava Energy Systems`}
+                  alt={`${a.founder.name}, ${a.founder.role} of Voltava Energy`}
                   width={308}
                   height={308}
                   sizes="168px"

@@ -19,7 +19,7 @@
   padding: 28px;
 }
 .out {
-  background: radial-gradient(90% 70% at 100% 0%, rgba(124, 232, 47, 0.18), transparent 70%), #10201a;
+  background: radial-gradient(90% 70% at 100% 0%, rgba(0, 197, 164, 0.18), transparent 70%), #10201a;
 }
 
 .kicker {
@@ -87,7 +87,7 @@
 }
 .ev i {
   background: var(--volt);
-  box-shadow: 0 0 14px rgba(124, 232, 47, 0.7);
+  box-shadow: 0 0 14px rgba(0, 197, 164, 0.7);
 }
 .ev b {
   color: var(--volt);

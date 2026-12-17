@@ -14,7 +14,7 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/contact" },
-  openGraph: { title, description, url: "/contact", siteName: "Voltava Energy Systems", locale: "en_IN", type: "website", images: ogDefault },
+  openGraph: { title, description, url: "/contact", siteName: "Voltava Energy", locale: "en_IN", type: "website", images: ogDefault },
 };
 
 // Direct lines. The address is plain text: no map, no office hours (neither exists in the data).

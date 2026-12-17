@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * ScooterHero: layered, parallax hero stage. Every scooter has its own scene (art style, ghost word, copy tone) from @/data/scooters.
- * Props: models (items of @/data/scooters; several = the model switcher on the home page, one = a fixed model),
+ * ScooterHero: layered, parallax hero stage. Every scooter has its own scene (art style, ghost word, copy tone) from src/data/scooters.
+ * Props: models (items of src/data/scooters; several = the model switcher on the home page, one = a fixed model),
  *        product (true on /scooters/[slug]: no switcher, the page <h1> names the scooter).
  * Parallax: pointer position -> --mx / --my (-0.5..0.5), scroll through the stage -> --sy (0..1). Each layer moves by its own
  * depth in CSS (Scene.module.css), so nothing re-renders. Off for prefers-reduced-motion.
@@ -10,6 +10,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import energy from "@/app/energy.module.css";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import { SceneBack, SceneFront } from "./Scene";
@@ -41,6 +42,7 @@ export default function ScooterHero({ models = scooters, product = false }) {
 
   useEffect(() => {
     const el = stage.current;
+    if (!el) return;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const move = (e) => {
@@ -97,6 +99,30 @@ export default function ScooterHero({ models = scooters, product = false }) {
   }, []);
 
   const fade = prev !== null || i !== 0;
+
+  if (product) {
+    return (
+      <section className={energy.hero} aria-label={`Voltava ${m.name}`}>
+        <div className={energy.wrap}>
+          <div>
+            <p className={energy.tag}>Voltava {m.name} · {m.forWho}</p>
+            <h1><span className="sr-only">Voltava {m.name} electric scooter: </span>
+              {lines[0]}<br />{lines[1]} <em>{word}</em>
+            </h1>
+            <p>{m.blurb}</p>
+            <div className={energy.actions}>
+              <Link href="/contact?interest=test-ride" className={energy.cta}>Book a test ride</Link>
+              <Link href="/scooters">All scooters →</Link>
+            </div>
+          </div>
+          <figure className={energy.visual}>
+            <Image src={m.image} width={m.w} height={m.h} alt={`Voltava ${m.name} in ${m.colour}`} priority />
+            <figcaption>{m.name} · {m.tagline} · Concept render</figcaption>
+          </figure>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className={styles.hero} aria-label={product ? `Voltava ${m.name}` : "Voltava electric scooters"}>

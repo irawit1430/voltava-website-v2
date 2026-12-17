@@ -6,7 +6,7 @@
 .lineup {
   position: relative;
   aspect-ratio: 6 / 5;
-  background: radial-gradient(50% 50% at 52% 58%, rgba(124, 232, 47, 0.26), transparent 74%);
+  background: radial-gradient(50% 50% at 52% 58%, rgba(0, 197, 164, 0.26), transparent 74%);
 }
 
 /* `.lineup .x` (two classes) outranks ProductImage's own single-class wrapper rules.

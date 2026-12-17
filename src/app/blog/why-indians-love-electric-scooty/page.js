@@ -288,7 +288,7 @@ export default function Post() {
       </figure>
 
       <p>
-        This is where Voltava comes from. We did not start by assembling scooter panels. Voltava Energy Systems in Delhi NCR designs{" "}
+        This is where Voltava comes from. We did not start by assembling scooter panels. Voltava Energy in Delhi NCR designs{" "}
         <Link href="/products">battery management systems, chargers and energy-storage electronics</Link>: BMS rated from -20°C to 70°C, with
         over-voltage, under-voltage, over-current, over-temperature and short-circuit protection, and AIS-156 as the compliance target. The CITY, LITE,
         CARGO and MAX grow out of that work. We are, quite literally, <em>battery people</em>.

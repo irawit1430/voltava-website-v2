@@ -7,7 +7,7 @@
  */
 import { motion, MotionConfig } from "framer-motion";
 
-export default function Reveal({ as = "div", delay = 0, i = 0, step = 0.08, y = 24, duration = 0.8, className, children, ...rest }) {
+export default function Reveal({ as = "div", delay = 0, i = 0, step = 0.08, y = 24, duration = 0.8, className = undefined, children, ...rest }) {
   const Tag = motion[as] ?? motion.div;
   return (
     <MotionConfig reducedMotion="user">

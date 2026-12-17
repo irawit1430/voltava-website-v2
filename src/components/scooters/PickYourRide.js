@@ -2,7 +2,7 @@
 
 /**
  * PickYourRide (home 03): "What will you ride for?" Four answers, one recommended scooter.
- * Client island (one piece of state). Answers are the scooters' own `forWho` lines from @/data/scooters.
+ * Client island (one piece of state). Answers are the scooters' own `forWho` lines from src/data/scooters.
  */
 import { useState } from "react";
 import Image from "next/image";

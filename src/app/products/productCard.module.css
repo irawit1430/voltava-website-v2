@@ -19,7 +19,7 @@
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   /* white renders use mix-blend-mode: multiply, so this tint and glow show through them */
-  background: radial-gradient(58% 58% at 50% 64%, rgba(124, 232, 47, 0.24), transparent 72%), var(--bg-mint);
+  background: radial-gradient(58% 58% at 50% 64%, rgba(0, 197, 164, 0.24), transparent 72%), var(--bg-mint);
 }
 
 /* faint blueprint grid fading out from the middle */
