@@ -9,7 +9,7 @@
  *   lines      optional [{ label, value, href }] direct-contact chips (e.g. Call / Email); icon is picked from the label
  *   id         optional section id
  * Server component. It supplies its own vertical padding and the .container, so drop it straight between the last section and the footer.
- * Accepts the shape of `cta` in @/data/home directly: <CtaBand {...cta} />.
+ * Accepts the shape of `cta` in src/data/home directly: <CtaBand {...cta} />.
  */
 import Button from "./Button";
 import Icon from "./Icon";
@@ -58,7 +58,7 @@ function Watermark() {
   );
 }
 
-export default function CtaBand({ eyebrow, title, text, primary, secondary, lines, id }) {
+export default function CtaBand({ eyebrow = undefined, title, text, primary, secondary = undefined, lines = undefined, id = undefined }) {
   const hasLines = lines?.length > 0;
   return (
     <section className={styles.section} id={id}>

@@ -1,7 +1,7 @@
 /**
  * FleetIntelligenceSection (home 07): copy + four feature points on the light page, then a large dark device screen with the
  * illustrative fleet dashboard (the contrast moment). Server component; only <FleetDashboard> is client code.
- * Data: fleetIntelligence in @/data/home. The dot-matrix India map is built once here, at module load.
+ * Data: fleetIntelligence in src/data/home. The dot-matrix India map is built once here, at module load.
  */
 import Button from "@/components/ui/Button";
 import DeviceScreen from "@/components/ui/DeviceScreen";

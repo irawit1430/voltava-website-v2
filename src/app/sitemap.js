@@ -27,7 +27,7 @@ export default function sitemap() {
     page("/technology", 0.8),
     page("/industries", 0.7),
     page("/about", 0.7),
-    page("/blog", 0.6, "weekly"),
+    { ...page("/blog", 0.6, "weekly"), lastModified: new Date("2026-12-15") },
     ...blogPage.posts.filter((p) => !p.comingSoon).map((p) => ({ ...page(p.href, 0.6, "yearly"), lastModified: new Date(p.updated || p.isoDate) })),
     page("/careers", 0.5),
     page("/contact", 0.8),

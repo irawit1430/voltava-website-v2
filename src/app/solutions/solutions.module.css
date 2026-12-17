@@ -731,7 +731,7 @@ span.pill {
   height: 8px;
   border-radius: 50%;
   background: var(--volt);
-  box-shadow: 0 0 0 3px var(--volt-soft), 0 0 12px rgba(124, 232, 47, 0.8);
+  box-shadow: 0 0 0 3px var(--volt-soft), 0 0 12px rgba(0, 197, 164, 0.8);
   animation: blink 2.4s ease-in-out infinite;
 }
 

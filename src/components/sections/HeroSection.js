@@ -2,7 +2,7 @@
  * HeroSection: home hero, a centred "poster". Giant headline, the product family standing in front of it (transparent cutouts of the studio renders
  * on a soft stage), spec callouts pinned to the flagship BMS, then an info bar with the pitch and CTAs.
  * Server component; HeroPointer is the only client part (pointer parallax via CSS variables, no re-render).
- * Copy comes from @/data/home, callout values from the product data so they can never disagree with the product page.
+ * Copy comes from src/data/home, callout values from the product data so they can never disagree with the product page.
  */
 import Image from "next/image";
 import Button from "@/components/ui/Button";

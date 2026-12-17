@@ -1,6 +1,6 @@
 /**
  * FIG. 06: cloud platform. Packs report over MQTT into the cloud; a fleet dashboard reads it back.
- * Every number comes from the labelled sample data in @/data/home (fleetIntelligence.dashboard): illustrative, not customer data.
+ * Every number comes from the labelled sample data in src/data/home (fleetIntelligence.dashboard): illustrative, not customer data.
  */
 import { fleetIntelligence } from "@/data/home";
 import f from "./figures.module.css";

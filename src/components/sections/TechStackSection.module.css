@@ -111,13 +111,13 @@
 
 .node[data-on] {
   border-color: var(--green);
-  box-shadow: 0 0 0 4px rgba(124, 232, 47, 0.3), var(--shadow-lift);
+  box-shadow: 0 0 0 4px rgba(0, 197, 164, 0.3), var(--shadow-lift);
 }
 
 .node[data-on] .nodeIcon {
   background: var(--volt);
   color: var(--ink);
-  box-shadow: 0 0 22px rgba(124, 232, 47, 0.8);
+  box-shadow: 0 0 22px rgba(0, 197, 164, 0.8);
 }
 
 .node[data-on] .nodeIdx {
@@ -126,8 +126,8 @@
 
 /* The MCU is the device: a dark screen-style chip among the light nodes */
 .node[data-node="bms"] {
-  border-color: rgba(124, 232, 47, 0.3);
-  background: radial-gradient(90% 80% at 0% 0%, rgba(124, 232, 47, 0.16), transparent 60%), var(--screen);
+  border-color: rgba(0, 197, 164, 0.3);
+  background: radial-gradient(90% 80% at 0% 0%, rgba(0, 197, 164, 0.16), transparent 60%), var(--screen);
   color: #a9bdb1;
 }
 
@@ -140,13 +140,13 @@
 }
 
 .node[data-node="bms"] .nodeIcon {
-  background: rgba(124, 232, 47, 0.16);
+  background: rgba(0, 197, 164, 0.16);
   color: var(--volt);
 }
 
 .node[data-node="bms"][data-on] {
   border-color: var(--volt);
-  box-shadow: 0 0 0 4px rgba(124, 232, 47, 0.35), 0 24px 50px -18px rgba(10, 60, 20, 0.7);
+  box-shadow: 0 0 0 4px rgba(0, 197, 164, 0.35), 0 24px 50px -18px rgba(10, 60, 20, 0.7);
 }
 
 .node[data-node="bms"][data-on] .nodeIcon {
@@ -192,7 +192,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, transparent 6%, rgba(124, 232, 47, 0.35) 34%, var(--volt) 50%, transparent 54%);
+  background: linear-gradient(180deg, transparent 6%, rgba(0, 197, 164, 0.35) 34%, var(--volt) 50%, transparent 54%);
   filter: drop-shadow(0 0 6px var(--volt)) drop-shadow(0 0 2px var(--volt));
   animation: flowY 2.4s linear infinite;
   animation-delay: calc(var(--i) * -0.6s);
@@ -316,14 +316,14 @@
 .cards .card[data-linked] {
   border-color: rgba(47, 125, 20, 0.6);
   background: linear-gradient(180deg, #fff 30%, #f2fbe8);
-  box-shadow: 0 0 0 3px rgba(124, 232, 47, 0.28), var(--shadow-lift);
+  box-shadow: 0 0 0 3px rgba(0, 197, 164, 0.28), var(--shadow-lift);
 }
 
 .card[data-linked] .cardIcon {
   border-color: var(--green);
   background: var(--volt);
   color: var(--ink);
-  box-shadow: 0 0 20px rgba(124, 232, 47, 0.7);
+  box-shadow: 0 0 20px rgba(0, 197, 164, 0.7);
 }
 
 .card[data-linked] .cardLabel {
@@ -409,7 +409,7 @@
   }
 
   .pulse {
-    background: linear-gradient(90deg, transparent 6%, rgba(124, 232, 47, 0.35) 34%, var(--volt) 50%, transparent 54%);
+    background: linear-gradient(90deg, transparent 6%, rgba(0, 197, 164, 0.35) 34%, var(--volt) 50%, transparent 54%);
     animation-name: flowX;
   }
 

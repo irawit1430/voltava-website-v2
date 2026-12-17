@@ -2,7 +2,7 @@
 
 /**
  * FleetDashboard: the illustrative fleet screen (KPIs, dot-matrix India map, vehicle table, alert feed).
- * Rendered inside <DeviceScreen> by FleetIntelligenceSection. All numbers are sample data from @/data/home.
+ * Rendered inside <DeviceScreen> by FleetIntelligenceSection. All numbers are sample data from src/data/home.
  * Props: dashboard (fleetIntelligence.dashboard), map (buildMap() result from ./fleetMap, built once on the server).
  * A gentle simulation drifts SOC / temperature and walks a highlight across the vehicles while the screen is in view.
  * Under prefers-reduced-motion it is a still frame with the first alert vehicle highlighted.

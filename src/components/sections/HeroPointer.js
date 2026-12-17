@@ -6,7 +6,7 @@ import { useEffect } from "react";
 export default function HeroPointer() {
   useEffect(() => {
     const hero = document.querySelector("[data-hero]");
-    if (!hero || matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
+    if (!(hero instanceof HTMLElement) || matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
     let raf = 0;
     const move = (e) => {
       cancelAnimationFrame(raf);

@@ -34,7 +34,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow={h.eyebrow}
         title={h.title}
-        text={h.text}
+        text="Products in development. Specifications are design targets pending validation. Contact us to discuss your application and availability."
         crumbs={[{ label: "Home", href: "/" }, { label: "Products" }]}
         visual={
           <Frame label="FIG. 00 / THE RANGE" aria-hidden="true">

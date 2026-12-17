@@ -49,7 +49,8 @@
   --font-mono: var(--nf-mono), "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* Layout */
-  --container: 1280px;
+  --container: 1240px;
+  --energy-wash: radial-gradient(ellipse at 80% 52%, #cef5ef 0%, #eef8fa 34%, transparent 63%), var(--bg);
   --nav-space: 104px; /* top padding a page needs so its first section clears the floating header */
 }
 
@@ -184,7 +185,7 @@ strong {
 
 /* ---------- Layout ---------- */
 .container {
-  width: min(var(--container), 100% - 48px);
+  width: min(var(--container), 90%);
   margin-inline: auto;
 }
 
@@ -208,6 +209,7 @@ strong {
 }
 
 .bp-grid::before {
+  opacity: .2;
   content: "";
   position: absolute;
   inset: 0;
@@ -275,13 +277,7 @@ strong {
   color: var(--ink-2);
 }
 
-/* Lime highlighter swash behind a word inside a headline */
-.hl {
-  background: linear-gradient(transparent 64%, var(--volt) 64% 92%, transparent 92%);
-  padding-inline: 0.05em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
+.hl { color: var(--green); }
 
 /* ---------- Buttons: pills, arrow chip on the right ---------- */
 .btn {
@@ -345,7 +341,7 @@ strong {
 .btn-primary {
   background: var(--volt);
   color: var(--ink);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), var(--glow);
+  box-shadow: none;
 }
 
 .btn-primary .btn-arrow {

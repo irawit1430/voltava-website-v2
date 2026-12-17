@@ -35,7 +35,7 @@
   height: 3px;
   border-radius: 3px;
   background: var(--volt);
-  box-shadow: 0 0 14px rgba(124, 232, 47, 0.85);
+  box-shadow: 0 0 14px rgba(0, 197, 164, 0.85);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 1.6s var(--ease) 0.3s;
@@ -77,7 +77,7 @@
 
 .horizon[data-tone="now"] .node {
   background: var(--volt);
-  box-shadow: 0 0 0 5px var(--volt-soft), 0 0 24px rgba(124, 232, 47, 0.9);
+  box-shadow: 0 0 0 5px var(--volt-soft), 0 0 24px rgba(0, 197, 164, 0.9);
 }
 
 .horizon[data-tone="now"] .node::before {

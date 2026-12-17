@@ -14,7 +14,7 @@
 import Link from "next/link";
 import styles from "./PageHero.module.css";
 
-export default function PageHero({ eyebrow, title, text, actions, visual, crumbs, align = "left", className = "" }) {
+export default function PageHero({ eyebrow, title, text, actions = undefined, visual = undefined, crumbs = undefined, align = "left", className = "" }) {
   const isObj = title && typeof title === "object" && !("props" in title) && ("before" in title || "accent" in title);
   const heading = isObj ? (
     <>

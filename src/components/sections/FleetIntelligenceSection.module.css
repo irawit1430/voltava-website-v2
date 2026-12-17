@@ -116,7 +116,7 @@
   z-index: -1;
   inset: 12% -4% -8%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(124, 232, 47, 0.28), rgba(124, 232, 47, 0.08) 55%, transparent 100%);
+  background: radial-gradient(closest-side, rgba(0, 197, 164, 0.28), rgba(0, 197, 164, 0.08) 55%, transparent 100%);
   filter: blur(30px);
   pointer-events: none;
 }

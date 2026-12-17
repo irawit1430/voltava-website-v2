@@ -5,7 +5,7 @@
   margin-top: clamp(56px, 8vw, 110px);
   padding-block: clamp(36px, 5vw, 72px);
   background:
-    radial-gradient(50% 60% at 30% 40%, rgba(124, 232, 47, 0.12), transparent 70%),
+    radial-gradient(50% 60% at 30% 40%, rgba(0, 197, 164, 0.12), transparent 70%),
     linear-gradient(180deg, transparent, var(--bg-mint) 20%, var(--bg-mint) 80%, transparent);
 }
 

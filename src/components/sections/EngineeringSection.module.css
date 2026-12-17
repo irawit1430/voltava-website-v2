@@ -42,7 +42,7 @@
   width: 0;
   height: 2px;
   background: var(--volt);
-  box-shadow: 0 0 12px rgba(124, 232, 47, 0.9);
+  box-shadow: 0 0 12px rgba(0, 197, 164, 0.9);
   transition: width 700ms var(--ease);
 }
 
@@ -53,7 +53,7 @@
 
   .cap:hover .capIcon {
     background: var(--volt);
-    box-shadow: 0 0 22px rgba(124, 232, 47, 0.6);
+    box-shadow: 0 0 22px rgba(0, 197, 164, 0.6);
   }
 }
 

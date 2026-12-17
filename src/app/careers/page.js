@@ -16,7 +16,7 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/careers" },
-  openGraph: { title, description, url: "/careers", siteName: "Voltava Energy Systems", locale: "en_IN", type: "website", images: ogDefault },
+  openGraph: { title, description, url: "/careers", siteName: "Voltava Energy", locale: "en_IN", type: "website", images: ogDefault },
 };
 
 const noteHref = `${contact.email.href}?subject=Speculative%20application`;
@@ -39,7 +39,7 @@ export default function CareersPage() {
         text={c.hero.text}
         actions={
           <>
-            <Button href="#openings">See Open Positions</Button>
+            <Button href="#openings">See Role Profiles</Button>
             <Button href={noteHref} variant="ghost">
               {c.speculative.cta.label}
             </Button>
@@ -47,7 +47,7 @@ export default function CareersPage() {
         }
         visual={
           // quick index of the real openings; each row jumps to (and opens) its card below
-          <DeviceScreen title="Open positions" label={null}>
+          <DeviceScreen title="Potential roles" label={null}>
             <ol className={styles.index}>
               {c.openings.map((o, i) => (
                 <li key={o.id}>
@@ -74,7 +74,7 @@ export default function CareersPage() {
           <Reveal>
             <SectionHead
               index="01"
-              label="Perks"
+              label="Focus"
               title={
                 <span id="perks-title">
                   {perksLead}
@@ -103,7 +103,7 @@ export default function CareersPage() {
           <Reveal>
             <SectionHead
               index="02"
-              label="Openings"
+              label="Future roles"
               title={
                 <span id="openings-title">
                   {openLead}
@@ -121,7 +121,7 @@ export default function CareersPage() {
         title={c.speculative.title}
         text={c.speculative.text}
         primary={{ label: c.speculative.cta.label, href: noteHref }}
-        secondary={{ label: "Use the Contact Form", href: "/contact" }}
+        secondary={{ label: "Use the Contact Form", href: "/contact?interest=careers" }}
         lines={[
           { label: "Email", value: contact.email.display, href: contact.email.href },
           { label: "WhatsApp", value: contact.whatsapp.display, href: contact.whatsapp.href },

@@ -19,7 +19,7 @@
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(440px circle at var(--mx) var(--my), rgba(124, 232, 47, 0.17), transparent 62%);
+  background: radial-gradient(440px circle at var(--mx) var(--my), rgba(0, 197, 164, 0.17), transparent 62%);
   opacity: 0;
   transition: opacity var(--d-2) var(--ease);
 }

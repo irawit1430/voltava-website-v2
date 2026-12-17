@@ -89,12 +89,10 @@ export default function Home() {
             </p>
           </div>
           <div>
-            <a href="mailto:gaurav@voltava.in?subject=Dealer%20pilot&body=Location%3A%0AInverter%20model%3A%0AExpected%20volume%3A">
-              Discuss a dealer pilot ↗
-            </a>
-            <a href="mailto:gaurav@voltava.in?subject=Export%20or%20OEM%20enquiry&body=Country%3A%0AApplication%3A%0APower%20and%20capacity%3A%0ALocal%20requirements%3A">
-              OEM and export enquiries ↗
-            </a>
+            <Link href="/contact?interest=dealer">Discuss a dealer pilot →</Link>
+            <Link href="/contact?interest=oem">OEM and export enquiries →</Link>
+            <Link href="/contact?interest=bess">BESS project enquiries →</Link>
+            <Link href="/contact?interest=partnership">Partnership enquiries →</Link>
             <Link href="/contact">Contact Voltava →</Link>
             <Link href="/scooters">Explore electric scooters →</Link>
           </div>

@@ -83,7 +83,7 @@
   inset: -12% -14%;
   z-index: -2;
   pointer-events: none;
-  background: radial-gradient(52% 48% at 62% 46%, rgba(124, 232, 47, 0.16), transparent 72%);
+  background: radial-gradient(52% 48% at 62% 46%, rgba(0, 197, 164, 0.16), transparent 72%);
 }
 
 .art {

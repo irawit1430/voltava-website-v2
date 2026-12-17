@@ -12,7 +12,7 @@ const Arrow = () => (
   </svg>
 );
 
-export default function Button({ href, variant = "primary", size = "md", arrow = true, className = "", children, ...rest }) {
+export default function Button({ href = undefined, variant = "primary", size = "md", arrow = true, className = "", children, ...rest }) {
   const cls = `btn btn-${variant}${size === "sm" ? " btn-sm" : ""}${className ? ` ${className}` : ""}`;
   const inner = (
     <>

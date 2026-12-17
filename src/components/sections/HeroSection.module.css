@@ -8,7 +8,7 @@
   overflow: clip; /* side products bleed off-screen without creating horizontal scroll */
   padding-top: calc(var(--nav-space) + 2px);
   background:
-    radial-gradient(60% 46% at 50% 62%, rgba(124, 232, 47, 0.16), transparent 70%),
+    radial-gradient(60% 46% at 50% 62%, rgba(0, 197, 164, 0.16), transparent 70%),
     radial-gradient(40% 40% at 8% 20%, rgba(11, 42, 111, 0.05), transparent 70%),
     var(--bg);
 }
@@ -94,7 +94,7 @@ h1.title {
   aspect-ratio: 2.4 / 1;
   translate: -50% 0;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(124, 232, 47, 0.3), rgba(124, 232, 47, 0.08) 62%, transparent 100%);
+  background: radial-gradient(closest-side, rgba(0, 197, 164, 0.3), rgba(0, 197, 164, 0.08) 62%, transparent 100%);
 }
 
 .ring {
@@ -226,7 +226,7 @@ h1.title {
   margin: -5.5px 0 0 -5.5px;
   border-radius: 50%;
   background: var(--volt);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 0 14px rgba(124, 232, 47, 0.9);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 0 14px rgba(0, 197, 164, 0.9);
 }
 
 .dot::after {

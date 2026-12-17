@@ -12,9 +12,9 @@
   isolation: isolate;
   overflow: hidden;
   min-width: 0;
-  border: 1px solid rgba(124, 232, 47, 0.24);
+  border: 1px solid rgba(0, 197, 164, 0.24);
   border-radius: var(--r-lg);
-  background: radial-gradient(80% 60% at 0% 0%, rgba(124, 232, 47, 0.09), transparent 62%),
+  background: radial-gradient(80% 60% at 0% 0%, rgba(0, 197, 164, 0.09), transparent 62%),
     radial-gradient(60% 50% at 100% 100%, rgba(11, 42, 111, 0.35), transparent 70%), var(--screen);
   color: var(--ds-text);
   font-size: 0.9375rem;
@@ -67,7 +67,7 @@
 
 .dots i:last-child {
   background: var(--volt);
-  box-shadow: 0 0 10px rgba(124, 232, 47, 0.75);
+  box-shadow: 0 0 10px rgba(0, 197, 164, 0.75);
 }
 
 .title {
@@ -91,9 +91,9 @@
   flex: none;
   margin-left: auto;
   padding: 6px 10px;
-  border: 1px solid rgba(124, 232, 47, 0.32);
+  border: 1px solid rgba(0, 197, 164, 0.32);
   border-radius: var(--r-pill);
-  background: rgba(124, 232, 47, 0.1);
+  background: rgba(0, 197, 164, 0.1);
   font-family: var(--font-mono);
   font-size: 0.66rem;
   line-height: 1;

@@ -10,7 +10,7 @@ import { animate, useInView } from "framer-motion";
 
 const fmt = (n, decimals) => n.toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
-export default function Counter({ value, prefix = "", suffix = "", decimals = 0, duration = 1.6, className }) {
+export default function Counter({ value, prefix = "", suffix = "", decimals = 0, duration = 1.6, className = "" }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
 

@@ -1,0 +1,9 @@
+{
+  "extends": "./jsconfig.json",
+  "compilerOptions": {
+    "maxNodeModuleJsDepth": 0, "allowJs": true, "checkJs": true, "noEmit": true,
+    "jsx": "preserve", "module": "esnext", "moduleResolution": "bundler",
+    "target": "es2022", "skipLibCheck": true, "esModuleInterop": true
+  },
+  "include": ["src/**/*.js", "next-env.d.ts", "src/**/*.d.ts"]
+}

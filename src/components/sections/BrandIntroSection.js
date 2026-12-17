@@ -1,6 +1,6 @@
 /**
  * BrandIntroSection: home section 01. Editorial statement with highlighted phrases, tagline, four pillars as a bento
- * and the values row. Server component (Reveal / SpotlightCard are client islands). Copy from brandIntro in @/data/home.
+ * and the values row. Server component (Reveal / SpotlightCard are client islands). Copy from brandIntro in src/data/home.
  */
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";

@@ -29,7 +29,8 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = productData[slug];
   if (!product) return {};
-  const { title, description } = product.seo;
+  const { title } = product.seo;
+  const description = product.title + " is in development at Voltava Energy. Explore proposed features and design targets for integration.";
   const url = `/products/${slug}`;
   return {
     title: { absolute: title },
@@ -64,7 +65,7 @@ function Sec({ id, tone = "", children }) {
   );
 }
 
-const Head = ({ id, title, lead, className }) => <SectionHead index={num(id)} label={label(id)} title={title} lead={lead} className={className} />;
+const Head = ({ id, title, lead = undefined, className = "" }) => <SectionHead index={num(id)} label={label(id)} title={title} lead={lead} className={className} />;
 
 export default async function ProductDetailPage({ params }) {
   const { slug } = await params;
@@ -82,7 +83,7 @@ export default async function ProductDetailPage({ params }) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
-    description: product.seo.description,
+    description: product.title + " — in development. Specifications are design targets.",
     image: `${seo.url}${product.image}`,
     category: family.title,
     brand: { "@type": "Brand", name: "Voltava" },
@@ -93,12 +94,12 @@ export default async function ProductDetailPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <PageHero
-        eyebrow={`${family.label} / ${family.title}`}
+        eyebrow={`${family.label} / ${family.title} · In development`}
         title={splitTitle(product.title)}
         text={
           <>
             <span className={styles.tagline}>{product.tagline}</span>
-            <span className={styles.overview}>{product.overview}</span>
+            <span className={styles.overview}>Proposed features and specifications are design targets pending testing and approval. {product.overview}</span>
           </>
         }
         crumbs={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: product.title }]}

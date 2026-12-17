@@ -15,7 +15,7 @@
   border: 1px solid rgba(10, 60, 20, 0.14);
   border-radius: var(--r-xl);
   background: radial-gradient(70% 90% at 12% 0%, rgba(255, 255, 255, 0.42), transparent 60%),
-    linear-gradient(135deg, var(--volt) 0%, #6bdc26 52%, #58c41a 100%);
+    linear-gradient(135deg, var(--volt) 0%, #57e1c8 52%, #24c7b0 100%);
   color: var(--ink);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 40px 80px -36px rgba(50, 150, 10, 0.55);
 }
